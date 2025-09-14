@@ -1,0 +1,52 @@
+<form [formGroup]="radiusForm">
+    <div fxLayout="column" fxLayoutAlign="space-between center" fxLayoutGap="10px">
+        <div class="allCorners" fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+            <span fxFlex="19" class="name" class="mainHeading">Radius</span>
+            <mat-icon fxFlex="7.5" (click)="getClicked('allCorners')"
+                [ngClass]="selectedStyle === 'allCorners' ? 'selectedRadius' : ''" class="radius-icons" matTooltip="All Corners">
+                crop_din
+            </mat-icon>
+
+            <mat-icon fxFlex="7.5" (click)="getClicked('singleCorner')"
+                [ngClass]="selectedStyle === 'singleCorner' ? 'selectedRadius' : ''" class="radius-icons"
+                matTooltip="Individual Corners">
+                crop_free
+            </mat-icon>
+            <mat-slider fxFlex="45" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius($event)"
+                class="slider" min="0" max="20" step="2">
+            </mat-slider>
+
+            <app-input-and-unit-select fxFlex="21" formControlName="radius" (blur)="onTouched()">
+            </app-input-and-unit-select>
+        </div>
+
+        <ng-container *ngIf="selectedStyle === 'singleCorner'">
+            <div class="singleCorners" fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50" fxLayoutAlign="start center">
+                    <mat-icon class="corner-icon1" matTooltip="Top Left Corner" [svgIcon]="'radiusTopLeft'"></mat-icon>
+                    <app-input-and-unit-select fxFlex="60" formControlName="radiusTopLeft" (blur)="onTouched()">
+                    </app-input-and-unit-select>
+                </div>
+                <div fxFlex="50" fxLayoutAlign="end center" fxLayoutGap="10px">
+                    <mat-icon fxFlex="20" class="corner-icon" matTooltip="Top Right Corner" [svgIcon]="'radiusTopRight'"></mat-icon>
+                    <app-input-and-unit-select fxFlex="60" formControlName="radiusTopRight" (blur)="onTouched()">
+                    </app-input-and-unit-select>
+                </div>
+            </div>
+
+            <div class="singleCorners" fxFlex="100" fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50" fxLayoutAlign="start center">
+                    <mat-icon class="corner-icon1" matTooltip="Bottom Left Corner" [svgIcon]="'radiusBottomLeft'"></mat-icon>
+                    <app-input-and-unit-select fxFlex="60" formControlName="radiusBottomLeft" (blur)="onTouched()">
+                    </app-input-and-unit-select>
+                </div>
+                <div fxFlex="50" fxLayoutAlign="end center" fxLayoutGap="10px">
+                    <mat-icon fxFlex="20" class="corner-icon" matTooltip="Bottom Right Corner" [svgIcon]="'radiusBottomRight'"></mat-icon>
+                    <app-input-and-unit-select fxFlex="60" formControlName="radiusBottomRight" (blur)="onTouched()">
+                    </app-input-and-unit-select>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</form>
+<hr>

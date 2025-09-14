@@ -1,0 +1,152 @@
+<div class="tab-pane show active" id="toolbox">
+  <app-search (searchValueEmitter)="searchWidgets($event)" style="max-width: 200px;" ></app-search>
+  <mat-accordion multi class="overflow-adjustment" >
+    
+    <mat-expansion-panel *ngIf="pagesArray && pagesArray.length" >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="expTitle">
+          <label  class="valid-font" *ngIf="pagesArray && pagesArray.length">Views</label>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div id="accordion">
+        <div class="card right-bar-bg">
+          <div class="card-body">
+            <mat-list  style="width: 100%;" class="mat-list-base1 ">
+              <div ngxDroppable [model]="pagesArray" [copy]="true" direction="mixed">
+                <div *ngFor="let item of pagesArray" ngxDraggable [model]="item" [dropZones]="['builder-design']">
+                  <div class="draggable-item1">
+                    <mat-list-item>
+                      <div class="dragdraggable-box text-tool ">
+                        <div class="vertical-middle">
+
+                        <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap=10px >
+                          <mat-icon class="material-icons" color="primary">
+                            {{item?.sideBarToolData?.image}}
+                          </mat-icon>
+                          <!-- <img class="png-icon" [src]="item?.sideBarToolData?.image" alt=""/> -->
+                          <span class="list-item-label">{{ item?.sideBarToolData?.label| titlecase}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-list-item>
+                  </div>
+                </div>
+              </div>
+            </mat-list>
+          </div>
+        </div>
+      </div>
+
+    </mat-expansion-panel>
+    <mat-expansion-panel *ngIf="formFieldArray && formFieldArray.length" >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="expTitle">
+          <label class="valid-font" *ngIf="formFieldArray && formFieldArray.length">UI Components</label>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div id="accordion">
+        <div class="card right-bar-bg">
+          <div class="card-body">
+            <mat-list  style="width: 100%;" class="mat-list-base1 ">
+              <div ngxDroppable [model]="formFieldArray" [copy]="true" direction="mixed">
+                <div *ngFor="let item of formFieldArray" ngxDraggable [model]="item" [dropZones]="['builder-design']">
+                  <div class="draggable-item1">
+                    <mat-list-item>
+                      <div class="dragdraggable-box text-tool ">
+                        <div class="vertical-middle">
+
+                        <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap=10px >
+
+                          <mat-icon class="material-icons" color="primary">
+                            {{item?.sideBarToolData?.image}}
+                            </mat-icon>
+                          <span class="list-item-label">{{ item?.sideBarToolData?.label | titlecase}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-list-item>
+                  </div>
+                </div>
+              </div>
+            </mat-list>
+          </div>
+        </div>
+      </div>
+
+    </mat-expansion-panel>
+
+    <mat-expansion-panel *ngIf="layoutArray && layoutArray.length">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="expTitle">
+          <label class="valid-font" *ngIf="layoutArray && layoutArray.length">Layouts</label>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div id="accordion">
+        <div class="card right-bar-bg">
+          <div class="card-body">
+            <mat-list  style="width: 100%;" class="mat-list-base1">
+              <div ngxDroppable [model]="layoutArray" [copy]="true" direction="mixed">
+                <div *ngFor="let item of layoutArray" ngxDraggable [model]="item" [dropZones]="['builder-design']">
+                  <div class="draggable-item2">
+                    <mat-list-item >
+                      <div class="dragdraggable-box text-tool">
+                        <div class="vertical-middle">
+
+                          <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap=10px >
+                            <mat-icon *ngIf="item.type=='flexLayout'" class="material-icons" color="primary">
+                              {{item?.sideBarToolData?.image}}
+                            </mat-icon>
+                          <img *ngIf="item.type!=='flexLayout'" class="png-icon" [src]="item?.sideBarToolData?.image" alt=""/>
+                          <span class="list-item-label">{{ item?.sideBarToolData?.label| titlecase }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-list-item>
+                  </div>
+                </div>
+              </div>
+            </mat-list>
+          </div>
+        </div>
+      </div>
+
+    </mat-expansion-panel>
+    <mat-expansion-panel *ngIf="textArray && textArray.length">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="expTitle">
+          <label class="valid-font" *ngIf="textArray && textArray.length">Text</label>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div id="accordion">
+        <div class="card right-bar-bg">
+          <div class="card-body">
+            <mat-list style="width: 100%;" class="mat-list-base1">
+              <div ngxDroppable [model]="textArray" [copy]="true" direction="mixed">
+                <div *ngFor="let item of textArray" ngxDraggable [model]="item" [dropZones]="['builder-design']">
+                  <div class="draggable-item2">
+                    <mat-list-item >
+                      <div class="dragdraggable-box text-tool">
+                        <div class="vertical-middle">
+
+                          <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap=10px >
+
+                            <mat-icon class="material-icons" color="primary">
+                              {{item?.sideBarToolData?.image}}
+                            </mat-icon>
+                          <span class="list-item-label">{{ item?.sideBarToolData?.label | titlecase }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-list-item>
+                  </div>
+                </div>
+              </div>
+            </mat-list>
+          </div>
+        </div>
+      </div>
+
+    </mat-expansion-panel>
+
+  </mat-accordion>
+</div>

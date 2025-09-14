@@ -1,0 +1,11 @@
+<div *ngIf="property" fxFlex="100" class="toggle-btn-container">
+    <mat-button-toggle-group class="toggleGroup" (change)="changeVal($event)" [value]="property.value">
+        <mat-button-toggle class="toggleButton" style="width:100%" *ngFor="let option of property.options"
+            [value]="option.value"
+            [matTooltip]="option.tooltip">
+            <mat-icon class="toggleIcon" *ngIf="option.icon">{{option.icon}}</mat-icon>
+            <mat-icon class="toggleIcon" *ngIf="option.svgIcon" [svgIcon]="option.svgIcon"></mat-icon>
+            <span class="toggleTitle" *ngIf="option.title">{{option.title | titlecase}}</span>
+        </mat-button-toggle>
+    </mat-button-toggle-group>
+</div>

@@ -1,0 +1,22 @@
+<div class="mainContainer" fxFlex="100" fxLayout="column" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="21.5" style="font-size: 10px; font-weight: 600;">Overflow</mat-label>
+        <app-toggle-button-selection fxFlex="76" [property]="overflowProp"
+            (styleOutput)="changeVal($event,'overflow')">
+        </app-toggle-button-selection>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="24" style="font-size: 10px; font-weight: 600;">Fit</mat-label>
+        <div fxFlex="64">
+            <app-option-selection [property]="objectFitProp" (styleOutput)="changeVal($event,'objectFit')" ></app-option-selection>
+        </div>
+        <mat-icon class="positionPropIcon" [class.menuOpened]="isMenuOpened" (click)="openPositionPropPanel()">more_horiz</mat-icon>
+    </div>
+</div>
+<div #menuItem style="visibility: hidden;" [matMenuTriggerFor]="menu" (menuClosed)="menuClose()"></div>
+<mat-menu #menu="matMenu">
+    <div class="matMenuContainer" (click)="$event.stopPropagation()" fxFlex="100" fxLayoutAlign="space-around center" fxLayout="row">
+        <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Position</mat-label>
+        <app-position-property-menu fxFlex="80" [value]="objectPositionValue" (styleOutput)="changeVal($event,'objectPosition')"></app-position-property-menu>
+    </div>
+</mat-menu>

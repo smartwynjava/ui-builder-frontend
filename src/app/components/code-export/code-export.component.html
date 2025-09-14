@@ -1,0 +1,56 @@
+<h2 mat-dialog-title class="title">Export Options</h2>
+<mat-dialog-content>
+  <div fxLayout="row wrap">
+    <div class="req-url ">
+      <mat-tab-group>
+        <mat-tab label="Components">
+          <div fxLayout = "column">
+            <div fxLayout="row" fxFlex="100" fxLayoutAlign="space-around center">
+              <div fxFlex="45" fxLayout="column">
+                <h2 mat-dialog-title>Select Component(s) to export</h2>
+                <mat-dialog-content fxFlex="100">
+                  <mat-selection-list #list placeholder="Select Components"  [(ngModel)]="selectedComponents" (selectionChange)="getPageDetails($event)" multiple>
+                    <mat-list-option *ngFor="let page of pageList" [value]="page" (click)="onClick($event, page)" >
+                      {{ page?.pageName }}
+                      <mat-icon *ngIf="page?.hasDependency?.length > 0" color="warn"
+                        [matTooltip]="'component has ' +page?.hasDependency + ' dependency(s) which are not selected'" >
+                        error </mat-icon>
+                    </mat-list-option>
+                  </mat-selection-list>
+                </mat-dialog-content>
+              </div>
+              <app-dependency-details fxFlex="35" fxLayout="column"
+              [selectedComponent] = "currentPage"
+              [pageList] = "pageList">
+              </app-dependency-details>
+            </div>
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Services">
+          <div fxFlex="65" fxLayout="column">
+            <h2 mat-dialog-title>Select Service(s) to export</h2>
+              <app-service-list [paramId]="data.paramId" (selectedService)="getServiceList($event)" ></app-service-list>
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Themes/Styles">
+          <div fxFlex="65" fxLayout="column">
+              <app-global-style (style)="getStyle($event)"></app-global-style>
+              <app-theme-list [paramId]="data.paramId" (selectedTheme)="getThemeList($event)"></app-theme-list>
+          </div>
+        </mat-tab>
+
+        
+      </mat-tab-group>
+    </div>
+  </div>
+</mat-dialog-content>
+<div class="spacer"></div>
+<mat-dialog-actions align="end">
+  <button color="accent" mat-raised-button (click)="onNoClick()">Cancel</button>
+  <button color="primary" mat-raised-button [disabled]="isSaveDisabled" (click)="exportCode()" id="add-new-variable">
+    Export
+  </button>
+</mat-dialog-actions>
+

@@ -1,0 +1,406 @@
+<div fxLayout="row" fxLayoutAlign="start center">
+  <span [formGroup]="group"   *ngIf="!field.linkVariable && !field?.special1 && !field?.special2 && service.evaluate(field)" 
+  [ngCustomStyle]="customStyleSpan"
+  [existingStyles]="field?.styleSpan"
+  [ngClass]="field.classSpan"
+  (click)="getEventCB(field,'onClickSpan',$event)"
+  (keyDown)="getEventCB(field,'onKeyDownSpan',$event)"
+  (keyUp)="getEventCB(field,'onKeyUpSpan',$event)"
+  (keyPress)="getEventCB(field,'onKeyPressSpan',$event)"
+  (dblclick)="getEventCB(field,'onDbClickSpan',$event)"
+  (mouseOut)="getEventCB(field,'onMouseOutSpan',$event)"
+  (drag)="getEventCB(field,'onDragSpan',$event)"
+  (contextmenu)="getEventCB(field,'oncontextmenuSpan',$event)"
+  (mousedown)="getEventCB(field,'onMouseDownSpan',$event)"
+  (mousemove)="getEventCB(field,'onMouseMoveSpan',$event)"
+  (mouseout)="getEventCB(field,'onMouseOutSpan',$event)"
+  (mouseup)="getEventCB(field,'onMouseUpSpan',$event)"
+  (mouseover)="getEventCB(field,'onMouseOverSpan',$event)"
+  (mousewheel)="getEventCB(field,'onMouseWheelSpan',$event)"
+  (blur)="getEventCB(field,'onBlurSpan',$event)"
+  (change)="getEventCB(field,'onInputChangeSpan',$event)"
+  (focus)="getEventCB(field,'onFocusSpan',$event)"
+  (input)="getEventCB(field,'onInputSpan',$event)"
+  (copy)="getEventCB(field,'onCopySpan',$event)"
+  (cut)="getEventCB(field,'onCutSpan',$event)"
+  (paste)="getEventCB(field,'onPasteSpan',$event)"
+  (invalid)="getEventCB(field,'oninvalidSpan',$event)"
+  (dragend)="getEventCB(field,'onDragEndSpan',$event)"
+  (dragenter)="getEventCB(field,'onDragEnterSpan',$event)"
+  (dragleave)="getEventCB(field,'onDragLeaveSpan',$event)"
+  (dragover)="getEventCB(field,'onDragOverSpan',$event)"
+  (dragstart)="getEventCB(field,'onDragStartSpan',$event)"
+  (dragdrop)="getEventCB(field,'onDragDropSpan',$event)"
+  (scroll)="getEventCB(field,'onScrollSpan',$event)"
+  >
+    <mat-checkbox #checkbox1 [appIcon]="field?.enterprise"
+    [uiHelp]="field.toolTip"
+      [value]="field?.value"
+      [checked]="field?.checked"
+      [title]="field?.title"
+      [tabindex]="field?.tabindex"
+      [dirname]="field?.dirname"
+      [spellcheck]="field?.spellcheck"
+      [attr.accesskey]="field?.accesskey"
+      [dir]="field.dir"
+      [required]="field.required"
+      [formGroup]="group"
+      [aria-label]="field?.ariaLabel"
+      [aria-labelledby]="field?.ariaLabelledby"
+      [formControlName]="returnFormControl(field)"
+      [contenteditable]="field?.contenteditable"
+      [disableRipple]="field?.disableripple"
+      [draggable]="field?.draggable"
+      [indeterminate]="field?.indeterminate"
+      [labelPosition]="field.labelPosition"
+      [color]="field?.matFormFieldColor"
+      [existingStyles]="field?.style"
+      [ngCustomStyle]="customStyle"
+      [existingStyles]="field?.style"
+      [ngClass]="field.class"
+      (ngModelChange)="changeVal($event, field)"
+      (onindeterminatechange)="getEventCB(field,'onIndeterminateChange',$event)"
+      (change)="getEventCB(field,'change',$event)"
+      (click)="getEventCB(field,'onClick',$event)"
+      (keyDown)="getEventCB(field,'onKeyDown',$event)"
+      (keyUp)="getEventCB(field,'onKeyUp',$event)"
+      (keyPress)="getEventCB(field,'onKeyPress',$event)"
+      (dblclick)="getEventCB(field,'onDbClick',$event)"
+      (mouseOut)="getEventCB(field,'onMouseOut',$event)"
+      (drag)="getEventCB(field,'onDrag',$event)"
+      (contextmenu)="getEventCB(field,'oncontextmenu',$event)"
+      (mousedown)="getEventCB(field,'onMouseDown',$event)"
+      (mousemove)="getEventCB(field,'onMouseMove',$event)"
+      (mouseout)="getEventCB(field,'onMouseOut',$event)"
+      (mouseup)="getEventCB(field,'onMouseUp',$event)"
+      (mouseover)="getEventCB(field,'onMouseOver',$event)"
+      (mousewheel)="getEventCB(field,'onMouseWheel',$event)"
+      (blur)="getEventCB(field,'onBlur',$event)"
+      (change)="getEventCB(field,'onInputChange',$event)"
+      (focus)="getEventCB(field,'onFocus',$event)"
+      (input)="getEventCB(field,'onInput',$event)"
+      (copy)="getEventCB(field,'onCopy',$event)"
+      (cut)="getEventCB(field,'onCut',$event)"
+      (paste)="getEventCB(field,'onPaste',$event)"
+      (invalid)="getEventCB(field,'oninvalid',$event)"
+      (dragend)="getEventCB(field,'onDragEnd',$event)"
+      (dragenter)="getEventCB(field,'onDragEnter',$event)"
+      (dragleave)="getEventCB(field,'onDragLeave',$event)"
+      (dragover)="getEventCB(field,'onDragOver',$event)"
+      (dragstart)="getEventCB(field,'onDragStart',$event)"
+      (dragdrop)="getEventCB(field,'onDragDrop',$event)"
+      (scroll)="getEventCB(field,'onScroll',$event)"
+      >
+        {{field.label}}
+    </mat-checkbox>
+    <mat-error 
+    [ngCustomStyle]="customStyleError"
+    [existingStyles]="field?.styleError"
+    [ngClass]="field.classError"
+    *ngFor="let validation of field.validation; let i=index">
+      <div *ngIf="validationArray.includes(validation.name)">
+        <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+          <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+        <ng-template #other_content>
+          <div *ngIf="field.from==='rightSideBar'">
+            <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </mat-error>
+  </span>
+  <span  [formGroup]="group" *ngIf="field?.special1===true && service.evaluate(field)" 
+  [fxLayout] = "field.fxLayout"
+  [fxLayoutAlign]="field.fxLayoutAlign"
+  (click)="getEventCB(field,'onClickSpan',$event)"
+  (keyDown)="getEventCB(field,'onKeyDownSpan',$event)"
+  (keyUp)="getEventCB(field,'onKeyUpSpan',$event)"
+  (keyPress)="getEventCB(field,'onKeyPressSpan',$event)"
+  (dblclick)="getEventCB(field,'onDbClickSpan',$event)"
+  (mouseOut)="getEventCB(field,'onMouseOutSpan',$event)"
+  (drag)="getEventCB(field,'onDragSpan',$event)"
+  (contextmenu)="getEventCB(field,'oncontextmenuSpan',$event)"
+  (mousedown)="getEventCB(field,'onMouseDownSpan',$event)"
+  (mousemove)="getEventCB(field,'onMouseMoveSpan',$event)"
+  (mouseout)="getEventCB(field,'onMouseOutSpan',$event)"
+  (mouseup)="getEventCB(field,'onMouseUpSpan',$event)"
+  (mouseover)="getEventCB(field,'onMouseOverSpan',$event)"
+  (mousewheel)="getEventCB(field,'onMouseWheelSpan',$event)"
+  (blur)="getEventCB(field,'onBlurSpan',$event)"
+  (change)="getEventCB(field,'onInputChangeSpan',$event)"
+  (focus)="getEventCB(field,'onFocusSpan',$event)"
+  (input)="getEventCB(field,'onInputSpan',$event)"
+  (copy)="getEventCB(field,'onCopySpan',$event)"
+  (cut)="getEventCB(field,'onCutSpan',$event)"
+  (paste)="getEventCB(field,'onPasteSpan',$event)"
+  (invalid)="getEventCB(field,'oninvalidSpan',$event)"
+  (dragend)="getEventCB(field,'onDragEndSpan',$event)"
+  (dragenter)="getEventCB(field,'onDragEnterSpan',$event)"
+  (dragleave)="getEventCB(field,'onDragLeaveSpan',$event)"
+  (dragover)="getEventCB(field,'onDragOverSpan',$event)"
+  (dragstart)="getEventCB(field,'onDragStartSpan',$event)"
+  (dragdrop)="getEventCB(field,'onDragDropSpan',$event)"
+  (scroll)="getEventCB(field,'onScrollSpan',$event)"
+  >
+    <mat-checkbox #matStepperNextCheckbox [appIcon]="field.enterprise"
+      [value]="field?.value"
+      [checked]="field?.checked"
+      [title]="field?.title"
+      [tabindex]="field?.tabindex"
+      [dirname]="field?.dirname"
+      [spellcheck]="field?.spellcheck"
+      [dir]="field.dir"
+      [required]="field.required"
+      [formGroup]="group"
+      [formControlName]="returnFormControl(field)"
+      [contenteditable]="field?.contenteditable"
+      [disableRipple]="field?.disableripple"
+      [draggable]="field?.draggable"
+      [indeterminate]="field?.indeterminate"
+      [labelPosition]="field.labelPosition"
+      [color]="field?.matFormFieldColor"
+      [existingStyles]="field?.style"
+      [aria-label]="field?.ariaLabel"
+      [aria-labelledby]="field?.ariaLabelledby"
+      [ngCustomStyle]="{
+      'height.px': field.height,
+      'min-height.px': field?.minHeight,
+      'max-height.px': field?.maxHeight,
+      'min-width.px': field?.minWidth,
+      'max-width.px': field?.maxWidth,
+      'width.px': field?.width,
+      'margin.px':field?.margin+'',
+      'margin-left.px':field.marginLeft+'',
+      'margin-top.px':field.marginTop+'',
+      'margin-right.px':field.marginRight+'',
+      'margin-bottom.px':field.marginBottom+'',
+      'padding.px':field?.padding+'',
+      'padding-left.px':field.paddingLeft+'',
+      'padding-top.px':field.paddingTop+'',
+      'padding-right.px':field.paddingRight+'',
+      'padding-bottom.px':field.paddingBottom+'', 
+      'font-style': field.fontStyle, 
+      'font-size.px': field?.fontSize,
+      'color': field?.fontColor,
+      'align': field?.align,
+      'background':field?.color,
+      'display':field?.display , 
+      'cursor':field?.cursor, 
+      'font-family':field?.fontFamily }"
+      [uiHelp]="field.toolTip"
+      (ngModelChange)="changeVal($event, field)"
+      (onindeterminatechange)="getEventCB(field,'onIndeterminateChange',$event)"
+      (change)="getEventCB(field,'change',$event)"
+      (click)="getEventCB(field,'onClick',$event)"
+      (keyDown)="getEventCB(field,'onKeyDown',$event)"
+      (keyUp)="getEventCB(field,'onKeyUp',$event)"
+      (keyPress)="getEventCB(field,'onKeyPress',$event)"
+      (dblclick)="getEventCB(field,'onDbClick',$event)"
+      (mouseOut)="getEventCB(field,'onMouseOut',$event)"
+      (drag)="getEventCB(field,'onDrag',$event)"
+      (contextmenu)="getEventCB(field,'oncontextmenu',$event)"
+      (mousedown)="getEventCB(field,'onMouseDown',$event)"
+      (mousemove)="getEventCB(field,'onMouseMove',$event)"
+      (mouseout)="getEventCB(field,'onMouseOut',$event)"
+      (mouseup)="getEventCB(field,'onMouseUp',$event)"
+      (mouseover)="getEventCB(field,'onMouseOver',$event)"
+      (mousewheel)="getEventCB(field,'onMouseWheel',$event)"
+      (blur)="getEventCB(field,'onBlur',$event)"
+      (change)="getEventCB(field,'onInputChange',$event)"
+      (focus)="getEventCB(field,'onFocus',$event)"
+      (input)="getEventCB(field,'onInput',$event)"
+      (copy)="getEventCB(field,'onCopy',$event)"
+      (cut)="getEventCB(field,'onCut',$event)"
+      (paste)="getEventCB(field,'onPaste',$event)"
+      (invalid)="getEventCB(field,'oninvalid',$event)"
+      (dragend)="getEventCB(field,'onDragEnd',$event)"
+      (dragenter)="getEventCB(field,'onDragEnter',$event)"
+      (dragleave)="getEventCB(field,'onDragLeave',$event)"
+      (dragover)="getEventCB(field,'onDragOver',$event)"
+      (dragstart)="getEventCB(field,'onDragStart',$event)"
+      (dragdrop)="getEventCB(field,'onDragDrop',$event)"
+      (scroll)="getEventCB(field,'onScroll',$event)"
+      >
+        {{field.label}}
+    </mat-checkbox>
+    <mat-error *ngFor="let validation of field.validation; let i=index">
+      <div *ngIf="validationArray.includes(validation.name)">
+        <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+          <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+        <ng-template #other_content>
+          <div *ngIf="field.from==='rightSideBar'">
+            <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </mat-error>
+  </span>
+  <span [formGroup]="group" *ngIf="field?.special2===true && service.evaluate(field)" 
+  [fxLayout] = "field.fxLayout"
+  [fxLayoutAlign]="field.fxLayoutAlign"
+  (click)="getEventCB(field,'onClickSpan',$event)"
+  (keyDown)="getEventCB(field,'onKeyDownSpan',$event)"
+  (keyUp)="getEventCB(field,'onKeyUpSpan',$event)"
+  (keyPress)="getEventCB(field,'onKeyPressSpan',$event)"
+  (dblclick)="getEventCB(field,'onDbClickSpan',$event)"
+  (mouseOut)="getEventCB(field,'onMouseOutSpan',$event)"
+  (drag)="getEventCB(field,'onDragSpan',$event)"
+  (contextmenu)="getEventCB(field,'oncontextmenuSpan',$event)"
+  (mousedown)="getEventCB(field,'onMouseDownSpan',$event)"
+  (mousemove)="getEventCB(field,'onMouseMoveSpan',$event)"
+  (mouseout)="getEventCB(field,'onMouseOutSpan',$event)"
+  (mouseup)="getEventCB(field,'onMouseUpSpan',$event)"
+  (mouseover)="getEventCB(field,'onMouseOverSpan',$event)"
+  (mousewheel)="getEventCB(field,'onMouseWheelSpan',$event)"
+  (blur)="getEventCB(field,'onBlurSpan',$event)"
+  (change)="getEventCB(field,'onInputChangeSpan',$event)"
+  (focus)="getEventCB(field,'onFocusSpan',$event)"
+  (input)="getEventCB(field,'onInputSpan',$event)"
+  (copy)="getEventCB(field,'onCopySpan',$event)"
+  (cut)="getEventCB(field,'onCutSpan',$event)"
+  (paste)="getEventCB(field,'onPasteSpan',$event)"
+  (invalid)="getEventCB(field,'oninvalidSpan',$event)"
+  (dragend)="getEventCB(field,'onDragEndSpan',$event)"
+  (dragenter)="getEventCB(field,'onDragEnterSpan',$event)"
+  (dragleave)="getEventCB(field,'onDragLeaveSpan',$event)"
+  (dragover)="getEventCB(field,'onDragOverSpan',$event)"
+  (dragstart)="getEventCB(field,'onDragStartSpan',$event)"
+  (dragdrop)="getEventCB(field,'onDragDropSpan',$event)"
+  (scroll)="getEventCB(field,'onScrollSpan',$event)"
+  >
+    <mat-checkbox #matStepperPrevCheckbox [appIcon]="field.enterprise"
+    [uiHelp]="field.toolTip"
+      [value]="field?.value"
+      [checked]="field?.checked"
+      [title]="field?.title"
+      [tabindex]="field?.tabindex"
+      [dirname]="field?.dirname"
+      [spellcheck]="field?.spellcheck"
+      [dir]="field.dir"
+      [required]="field.required"
+      [formGroup]="group"
+      [formControlName]="returnFormControl(field)"
+      [contenteditable]="field?.contenteditable"
+      [disableRipple]="field?.disableripple"
+      [draggable]="field?.draggable"
+      [indeterminate]="field?.indeterminate"
+      [labelPosition]="field.labelPosition"
+      [color]="field?.matFormFieldColor"
+      [existingStyles]="field?.style"
+      [ngCustomStyle]="{
+      'height.px': field.height,
+      'min-height.px': field?.minHeight,
+      'max-height.px': field?.maxHeight,
+      'min-width.px': field?.minWidth,
+      'max-width.px': field?.maxWidth,
+      'width.px': field?.width,
+      'margin.px':field?.margin+'',
+      'margin-left.px':field.marginLeft+'',
+      'margin-top.px':field.marginTop+'',
+      'margin-right.px':field.marginRight+'',
+      'margin-bottom.px':field.marginBottom+'',
+      'padding.px':field?.padding+'',
+      'padding-left.px':field.paddingLeft+'',
+      'padding-top.px':field.paddingTop+'',
+      'padding-right.px':field.paddingRight+'',
+      'padding-bottom.px':field.paddingBottom+'', 
+      'font-style': field.fontStyle, 
+      'font-size.px': field?.fontSize,
+      'color': field?.fontColor,
+      'align': field?.align,
+      'background':field?.color,
+      'display':field?.display , 
+      'cursor':field?.cursor, 
+      'font-family':field?.fontFamily }"
+      (ngModelChange)="changeVal($event, field)"
+      (onindeterminatechange)="getEventCB(field,'onIndeterminateChange',$event)"
+      (change)="getEventCB(field,'change',$event)"
+      (click)="getEventCB(field,'onClick',$event)"
+      (keyDown)="getEventCB(field,'onKeyDown',$event)"
+      (keyUp)="getEventCB(field,'onKeyUp',$event)"
+      (keyPress)="getEventCB(field,'onKeyPress',$event)"
+      (dblclick)="getEventCB(field,'onDbClick',$event)"
+      (mouseOut)="getEventCB(field,'onMouseOut',$event)"
+      (drag)="getEventCB(field,'onDrag',$event)"
+      (contextmenu)="getEventCB(field,'oncontextmenu',$event)"
+      (mousedown)="getEventCB(field,'onMouseDown',$event)"
+      (mousemove)="getEventCB(field,'onMouseMove',$event)"
+      (mouseout)="getEventCB(field,'onMouseOut',$event)"
+      (mouseup)="getEventCB(field,'onMouseUp',$event)"
+      (mouseover)="getEventCB(field,'onMouseOver',$event)"
+      (mousewheel)="getEventCB(field,'onMouseWheel',$event)"
+      (blur)="getEventCB(field,'onBlur',$event)"
+      (change)="getEventCB(field,'onInputChange',$event)"
+      (focus)="getEventCB(field,'onFocus',$event)"
+      (input)="getEventCB(field,'onInput',$event)"
+      (copy)="getEventCB(field,'onCopy',$event)"
+      (cut)="getEventCB(field,'onCut',$event)"
+      (paste)="getEventCB(field,'onPaste',$event)"
+      (invalid)="getEventCB(field,'oninvalid',$event)"
+      (dragend)="getEventCB(field,'onDragEnd',$event)"
+      (dragenter)="getEventCB(field,'onDragEnter',$event)"
+      (dragleave)="getEventCB(field,'onDragLeave',$event)"
+      (dragover)="getEventCB(field,'onDragOver',$event)"
+      (dragstart)="getEventCB(field,'onDragStart',$event)"
+      (dragdrop)="getEventCB(field,'onDragDrop',$event)"
+      (scroll)="getEventCB(field,'onScroll',$event)"
+      >
+      {{field.label}}
+    </mat-checkbox>
+    <mat-error *ngFor="let validation of field.validation; let i=index">
+      <div *ngIf="validationArray.includes(validation.name)">
+        <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+          <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+        <ng-template #other_content>
+          <div *ngIf="field.from==='rightSideBar'">
+            <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </mat-error>
+  </span>
+  <span [formGroup]="group" *ngIf="field.linkVariable && !field.readonly">
+    <mat-checkbox 
+    [uiHelp]="field.toolTip" [formControlName]="returnFormControl(field)" [appIcon]="field.enterprise"
+    [checked]="field?.value"
+      [color]="'accent'"
+      [ngStyle]="{'font-size.px': field?.fontSize,'color': field?.fontColor, 'background': field?.color}"
+      [disabled]="field.readonly || disableCheck(field)" (ngModelChange)="changeVal($event, field)"><div >{{field.label}}</div></mat-checkbox>
+  </span>
+
+  <mat-form-field *ngIf="field.readonly && field.linkVariable && show">
+    <mat-label>{{field.label}}</mat-label>
+    <input matInput readonly [(ngModel)]="variableBind" />
+  </mat-form-field>
+
+  <button class="linkbtn" (click)="connectVariable()" *ngIf="field.linkVariable">
+    <i class="material-icons">
+      link
+    </i>
+  </button>
+
+  <button class="linkbtn" (click)="clearBinding()" *ngIf="field.readonly && field.linkVariable">
+    <i class="material-icons">
+      link_off
+    </i>
+  </button>
+
+</div>

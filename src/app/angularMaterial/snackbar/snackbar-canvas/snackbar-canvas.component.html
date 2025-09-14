@@ -1,0 +1,13 @@
+<div [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field?.class" [class.h-100-w-100]="true"
+    [class.mat-snack-bar-container]="from!=='preview'" [class.snackbar-canvas]="from!=='preview'">
+    <app-general-components-renderer 
+        [class.containers]="from!=='preview'"
+        [controls]="field?.value"
+        [class.h-100-w-100]="true"
+        [containerStyle]="customStyleFlex"
+        [containerExistingStyles]="field?.style"
+        [containerClass]="field.class"
+        [droppable]="from!=='preview'"
+        [viewport]="viewport"
+        (controlDropped)="onDrop($event)"></app-general-components-renderer>
+</div>

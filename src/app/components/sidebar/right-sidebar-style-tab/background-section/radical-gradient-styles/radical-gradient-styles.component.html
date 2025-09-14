@@ -1,0 +1,17 @@
+<div fxLayout="column" fxLayoutGap="5px">
+    <div class="bgPosition">
+        <mat-label fxFlex="20" class="mainHeading positionHeading">Position</mat-label>
+        <app-position-property-menu fxFlex="80" [value]="backgroundPositionValue"
+            (styleOutput)="setPositionValue($event)">
+        </app-position-property-menu>
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Size</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="size" (styleOutput)="setSizeValue($event)">
+        </app-toggle-button-selection>
+
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <app-color-selection-and-list [formControl]="colors"></app-color-selection-and-list>
+</div>

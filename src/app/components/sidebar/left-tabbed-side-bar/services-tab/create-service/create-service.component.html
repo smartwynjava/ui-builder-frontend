@@ -1,0 +1,140 @@
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'addService'">New Service</h2>
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'editService'">Edit Service</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="addNewServiceForm">
+    <div class="modal-body" style="padding: 10px;">
+      <div class="new-service-info-container" fxLayout="row wrap">
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new service">Name</mat-label>
+          <input matInput formControlName="serviceName"  required pattern="[^\s]+" [errorStateMatcher]="matcher" (input)="onInput()">
+          <mat-error *ngIf="addNewServiceForm.controls['serviceName'].hasError('required')">
+            Text is required.
+          </mat-error>
+          <mat-error *ngIf="addNewServiceForm.controls['serviceName'].hasError('pattern')">
+            Text must not contain spaces.
+          </mat-error>
+          <mat-error *ngIf="addNewServiceForm.controls['serviceName'].hasError('alreadyExists')">
+            Service Name already exists.
+          </mat-error>
+          <mat-error *ngIf="addNewServiceForm.get('serviceName').hasError('firstLetterCapital')">
+            Service Name must starts with capital letter.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+            <mat-label fcHelp="Enter name of the new service">Description</mat-label>
+            <input matInput formControlName="serviceDescription">
+          </mat-form-field>
+
+        
+      </div>
+      <div class="form-group" *ngIf="serviceCreated || data.pagecontent==='editService'" >
+        <h5
+          *ngIf="addNewServiceForm.value.serviceService !== 'serviceService' && addNewServiceForm.value.serviceService !== 'output'">
+          Properties</h5>
+        <div fxLayout="row wrap">
+          <div class="req-url ">
+            <mat-tab-group>
+              <mat-tab label="Datasets">
+                <button class="pull-right" mat-icon-button color="accent" (click)="openMockDataModal()">
+                  <mat-icon>add</mat-icon>
+                </button>
+                <table mat-table *ngIf="elementDataSet.length>0" #table [dataSource]="elementDataSet">
+
+                  <ng-container matColumnDef="dataSet">
+                    <th mat-header-cell *matHeaderCellDef> Dataset </th>
+                    <td mat-cell *matCellDef="let element"> {{element.dataSet}} </td>
+                  </ng-container>
+                
+                  <ng-container matColumnDef="type">
+                    <th mat-header-cell *matHeaderCellDef> Type </th>
+                    <td mat-cell *matCellDef="let element"> {{element.dataType}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="data">
+                    <th mat-header-cell *matHeaderCellDef> Data </th>
+                    <td mat-cell *matCellDef="let element" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"  [matTooltip]="element.dataValue | json "> {{element.dataValue | slice:0:maxLength }} {{ element.dataValue.length > maxLength ? '...' : '' }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="action">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+                    <td mat-cell *matCellDef="let element"> 
+                      <button mat-icon-button color="primary" (click)="editDataSet(element)">
+                        <mat-icon>edit</mat-icon>
+                      </button>  
+                      <button mat-icon-button color="warn" (click)="deleteDataSet(element.id)">
+                        <mat-icon>delete</mat-icon>
+                      </button>   
+                    </td>
+                  </ng-container>
+                
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+              </mat-tab>
+
+              <mat-tab label="Functions">
+                <button class="pull-right" mat-icon-button color="accent" (click)="openFunctionModal()">
+                  <mat-icon>add</mat-icon>
+                </button>
+                <table *ngIf="elementFunction.length>0" mat-table #tableFn [dataSource]="elementFunction">
+
+                  <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef> Name </th>
+                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                  </ng-container>
+                
+                  <ng-container matColumnDef="returnType">
+                    <th mat-header-cell *matHeaderCellDef> Return Type </th>
+                    <td mat-cell *matCellDef="let element"> {{element.returnType}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="parameters">
+                    <th mat-header-cell *matHeaderCellDef> Parameters </th>
+                    <td mat-cell *matCellDef="let element" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"  [matTooltip]="element.parameters | json "> {{element.parameters | slice:0:maxLength }} {{ element.parameters.length > maxLength ? '...' : '' }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef> Description </th>
+                    <td mat-cell *matCellDef="let element" style="text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"  [matTooltip]="element.description"> {{element.description | slice:0:maxLength }} {{ element.description.length > maxLength ? '...' : '' }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="action">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+                    <td mat-cell *matCellDef="let element"> 
+                      <button mat-icon-button color="primary" (click)="editFunction(element)">
+                        <mat-icon>edit</mat-icon>
+                      </button>  
+                      <button mat-icon-button color="warn" (click)="deleteFunction(element.id)">
+                        <mat-icon>delete</mat-icon>
+                      </button>   
+                    </td>
+                  </ng-container>
+                
+                  <tr mat-header-row *matHeaderRowDef="functionColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: functionColumns;"></tr>
+                </table>
+              </mat-tab>
+             
+            </mat-tab-group>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<div class="spacer"></div>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button data-dismiss="modal" (click)="onNoClick()">Cancel</button>
+  <button *ngIf="data.pagecontent==='addService' && !(serviceCreated)" [disabled]="addNewServiceForm.get('serviceName')?.value === ''"
+    color="primary" mat-raised-button (click)="addNewServiceFunc()" id="add-new-service">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editService' || serviceCreated" [disabled]="isSaveDisabled"
+    color="primary" mat-raised-button (click)="editServiceFunc()" id="add-new-service">
+    Update
+  </button>
+</mat-dialog-actions>

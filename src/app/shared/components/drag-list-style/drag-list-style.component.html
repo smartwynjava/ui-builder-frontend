@@ -1,0 +1,29 @@
+<div class="list" *ngIf="properties.length" fxLayout="column" ngxDroppable [model]="properties" (drop)="changePosition()" class="mainContainer">
+    <div *ngFor="let prop of properties; let i=index" fxLayout="column" class="draggableContainer" ngxDraggable [model]="prop">
+        <div [style.opacity]="prop.hidden?'0.5':'1'" fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="5px"
+        class="ngx-dnd-item hoverClass" (click)="onClick($event,prop,i)" >
+        <div fxLayout="row" fxFlex="80" fxLayoutAlign="start center">
+            <mat-icon fxFlex="10" class="listIcons" >reorder</mat-icon>
+            <div fxFlex="10" fxLayoutAlign="start center">
+                <div class="colorContainer" *ngIf="prop.color" [style.background]="prop.color"></div>
+                <mat-icon class="colorContainer arrayIcons" *ngIf="prop.icon && prop.icon != undefined" >{{prop.icon}}</mat-icon>
+                <mat-icon class="colorContainer arrayIcons" *ngIf="prop.svgIcon && prop.svgIcon != undefined" [svgIcon]="prop.svgIcon"></mat-icon>
+                <div class="colorContainer" *ngIf="prop.bgStyle" [style.background-image]="prop.bgStyle"></div>
+                <img class="colorContainer" *ngIf="prop.image && prop.image != undefined && prop.image != 'undefined'" [src]="prop.image">
+            
+            </div>
+            <div fxFlex="80" fxLayoutAlign="start center">
+                <span fxFlex="auto" *ngIf="prop.type && !(excludedTypes.includes(prop.type))" class="mainHeading"> {{prop.type+' '}}</span>
+                <span fxFlex="auto" *ngIf="prop.label" class="mainHeading"> {{prop.label+' '| titlecase}}</span>
+                <span fxFlex="auto" *ngIf="prop.value" class="mainHeading"> {{prop.value}}</span>
+            </div>
+        </div>
+        <div fxFlex="20" fxLayoutAlign="end center" (click)="$event.stopPropagation()">
+            <mat-icon fxFlex="50" *ngIf="propertyName != 'colorsList'" class="listIcons actionIcon" (click)="toggleState(i)" matTooltip="Hide">{{prop.hidden?'visibility_off':'visibility'}}
+            </mat-icon>
+            <mat-icon  fxFlex="40" fxLayoutAlign="end center" class="listIcons actionIcon" (click)="deleteProp(i)" matTooltip="Delete">delete</mat-icon>
+        </div>
+        </div>
+        <mat-divider *ngIf="i<properties?.length" style="margin: 5px 0px;"></mat-divider>
+    </div>
+</div>

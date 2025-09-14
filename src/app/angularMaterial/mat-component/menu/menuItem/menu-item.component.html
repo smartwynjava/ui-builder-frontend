@@ -1,0 +1,93 @@
+<mat-menu
+  #childMenu="matMenu"
+  [aria-describedby]="field.ariaDescribedby"
+  [aria-label]="field.ariaLabel"
+  [aria-labelledby]="field.ariaLabelledby"
+  [backdropClass]="field.backdropClass"
+  [overlapTrigger]="field.overlapTrigger"
+  [yPosition]="field.yPosition"
+  [xPosition]="field.xPosition"
+  [ngCustomStyle]="customStyleMatMenu"
+  [overlayPanelClass]="field.overlayPanelClass"
+  [panelId]="field.panelId"
+  [hasBackdrop]="field.hasBackdrop"
+  [existingStyles]="field?.styleMatMenu"
+  [ngClass]="field.classMatMenu"
+>
+  <span *ngFor="let child of items">
+    <span *ngIf="child.children && child.children.length > 0">
+      <button
+        mat-menu-item
+        [disableRipple]="field.disableripple"
+        [disabled]="evaluate(child, field.disabled)"
+        [ngCustomStyle]="customStyleMatMenuItem"
+        [existingStyles]="field?.styleMatMenuItem"
+        [ngClass]="field.classMatMenuitem"
+        [matMenuTriggerFor]="menu.childMenu"
+      >
+      <mat-icon *ngIf="child.iconName">{{child.iconName}}</mat-icon>
+        <span *ngIf="field.role === 'menuitem'">
+          {{
+            field.optionDisplayItemKey
+              ? evaluate(child, field.optionDisplayItemKey)
+              : child
+          }}
+        </span>
+        <span *ngIf="field.role === 'menuitemcheckbox'">
+          <mat-checkbox class="mat-menu-item">
+            {{
+              field.optionDisplayItemKey
+                ? evaluate(child, field.optionDisplayItemKey)
+                : child
+            }}
+          </mat-checkbox>
+        </span>
+        <span *ngIf="field.role === 'menuitemradio'">
+          <mat-radio-button>
+            {{
+              field.optionDisplayItemKey
+                ? evaluate(child, field.optionDisplayItemKey)
+                : child
+            }}
+          </mat-radio-button>
+        </span>
+      </button>
+      <app-menu-item-component
+        #menu
+        [items]="child.children"
+        [field]="field"
+        [customStyleMatMenu]="customStyleMatMenu"
+        [customStyleMatMenuItem]="customStyleMatMenuItem"
+      ></app-menu-item-component>
+    </span>
+    <span *ngIf="!child.children || child.children.length === 0">
+      <button
+        mat-menu-item
+        [disableRipple]="field.disableripple"
+        [disabled]="evaluate(child, field.disabled)"
+        [ngCustomStyle]="customStyleMatMenuItem"
+        [existingStyles]="field?.styleMatMenuItem"
+        [ngClass]="field.classMatMenuitem"
+      >
+      <mat-icon *ngIf="child.iconName">{{child.iconName}}</mat-icon>
+        <span *ngIf="field.role === 'menuitem'">
+          {{
+            field.optionDisplayItemKey
+              ? evaluate(child, field.optionDisplayItemKey)
+              : child
+          }}
+        </span>
+        <span *ngIf="field.role === 'menuitemcheckbox'">
+          <mat-checkbox class="mat-menu-item">
+            {{ child.displayName }}
+          </mat-checkbox>
+        </span>
+        <span *ngIf="field.role === 'menuitemradio'">
+          <mat-radio-button>
+            {{ child.displayName }}
+          </mat-radio-button>
+        </span>
+      </button>
+    </span>
+  </span>
+</mat-menu>

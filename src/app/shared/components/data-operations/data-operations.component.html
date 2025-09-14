@@ -1,0 +1,16 @@
+<form [formGroup]="propForm">
+    <div class="list" fxLayout="column" ngxDroppable [model]="properties" (drop)="changePosition()">
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" class="ngx-dnd-item" ngxDraggable
+            style="font-size: 10px; font-weight: 600;" *ngFor="let p of prop; let i=index">
+            <mat-icon fxFlex="5" class="drag-icon">reorder</mat-icon>
+            {{p.type + ': ' + p.axis.xAxis+ ', ' + p.axis.yAxis+ ', ' + p.axis.zAxis}}
+            <div fxFlex="10" fxLayoutAlign="center center" (click)="changeState()">
+                <mat-icon class="shadow-icon" *ngIf="state=='show'" (click)="hide(i)" matTooltip="Hide">visibility</mat-icon>
+                <mat-icon class="shadow-icon" *ngIf="state == 'hide'" (click)="show(i)" matTooltip="Show"> visibility_off</mat-icon>
+            </div>
+            <mat-icon fxFlex="10" fxLayoutAlign="end center" class="shadow-icon" (click)="delete(i)">delete</mat-icon>
+        </div>
+        </div>
+
+    
+</form>

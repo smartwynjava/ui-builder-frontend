@@ -1,0 +1,14 @@
+<div [ngClass]="{'mat-bottom-sheet-container mat-bottom-sheet-container-large bottom-sheet-canvas': from!=='preview'}">
+    <div [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field?.class" [class.h-100-w-100]="true">
+        <app-general-components-renderer 
+        [class.containers]="from!=='preview'"
+        [containerStyle]="customStyleFlex"
+        [class.h-100-w-100]="true"
+        [containerExistingStyles]="field?.style"
+        [containerClass]="field.class"
+        [controls]="field?.value"
+        [droppable]="from!=='preview'" 
+        [viewport]="viewport"
+        (controlDropped)="onDrop($event)"></app-general-components-renderer>
+    </div>
+</div>

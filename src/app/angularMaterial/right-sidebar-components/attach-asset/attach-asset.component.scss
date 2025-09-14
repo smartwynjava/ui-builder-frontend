@@ -1,0 +1,41 @@
+.assets-panel_items-row {
+    gap: 0.5rem;
+    margin: 0 1.5rem;
+    padding-top: 0.0625rem;
+    padding-bottom: 0.4375rem;
+    position: relative;
+    overflow: auto;
+}
+
+@import "/src/assets/scss/colors.scss";
+
+.assets-panel_item-image {
+    flex: auto;
+    object-fit: scale-down;
+    height: inherit;
+    width: inherit;
+}
+
+.asset {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0.0625rem solid rgb(214, 216, 220);
+    background-color: #ebedf2;
+    display: flex;
+    border-radius: 0.0625rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.selectedImage {
+    border: 2px solid $primary-color;
+    box-shadow: 1px 1px 1px #1382e1bf;
+}
+
+.attach-asset-dialog {
+    max-height: 10% !important;
+    place-content: center flex-start;
+    align-content: stretch;
+    justify-content: space-between;
+    align-items: center;
+}

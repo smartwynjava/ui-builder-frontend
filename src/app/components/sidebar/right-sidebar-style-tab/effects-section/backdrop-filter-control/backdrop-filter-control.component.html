@@ -1,0 +1,45 @@
+<div class="textShadowContainer" fxLayout="row" fxLayoutAlign="space-between center">
+    <mat-label class="subHeading" matTooltip="Add text shadow">Backdrop Filters</mat-label>
+    <mat-icon class="icon" (click)="openMenuPanel($event,'shadows')">add</mat-icon>
+</div>
+<div>
+    <app-drag-list-style [formControl]="filterList" (openMenu)="openMenuPanel($event,'existing')"
+        (stateChange)="deleteOrHideProp($event)">
+    </app-drag-list-style>
+</div>
+<div #menuItem style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+    [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="closeMenu()">
+    <div class="matMenuContainer" (click)="$event.stopPropagation()">
+        <div [formGroup]="backdropForm" class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="20" class="subHeading">Type</mat-label>
+                <app-option-selection fxFlex="80" [property]="types" [selected]="backdropForm.value.type"
+                    [check]="'filter'" (styleOutput)="changeType($event)">
+                </app-option-selection>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <mat-label *ngIf="backdropForm.value.type ==='blur'" fxFlex="20" class="subHeading">Radius</mat-label>
+                <ng-container *ngIf="backdropForm.value.type ==='hue-rotate'">
+                    <mat-label fxFlex="25" class="subHeading">Angle</mat-label>
+                    <div fxFlex="75" fxLayout="row" fxLayoutAlign="end center">
+                        <div fxFlex="50">
+                            <button mat-icon-button (click)="setAngle('less')">
+                                <mat-icon>undo</mat-icon>
+                            </button>
+                            <button mat-icon-button (click)="setAngle('add')">
+                                <mat-icon>redo</mat-icon>
+                            </button>
+                        </div>
+                        <app-input-and-unit-select fxFlex="36" formControlName="amount" propertyName="angle">
+                        </app-input-and-unit-select>
+                    </div>
+                </ng-container>
+                <mat-label *ngIf="backdropForm.value.type !=='blur' && backdropForm.value.type!=='hue-rotate'" fxFlex="20" class="subHeading">Amount
+                </mat-label>
+                <app-slider-input *ngIf="backdropForm.value.type !== 'hue-rotate'" fxFlex="80" formControlName="amount"
+                    [propertyName]="backdropForm.value.type"></app-slider-input>
+            </div>
+        </div>
+    </div>
+</mat-menu>

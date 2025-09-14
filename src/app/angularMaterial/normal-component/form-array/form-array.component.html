@@ -1,0 +1,54 @@
+<div [ngClass]="{'fieldset':applyOuterClass(field.arrayName)}">
+  <span [ngClass]="{'legend':applyLegendClass(field.arrayName)}">{{returnName(field.arrayName)}}</span>
+  <mat-card *ngFor="let props1 of field.properties; let i = index;" [ngClass]="{'pd-2':applyColumnClass(field.arrayName),'fieldset':applyBkClass(field.arrayName),'bk-color':applyHeaderClass(field.arrayName),'bk-color1':applyColumnClass(field.arrayName)}">
+    
+    <div fxLayout="row" fxLayoutAlign="end end" >
+      <button class="btn legend1" *ngIf="field['changeableKey'] !== 'options'" (click)="remove(field, i)" ><mat-icon>cancel</mat-icon>
+      </button>
+    </div>
+    <div  *ngFor="let prop of props1; let j = index;" >
+      <ng-container appLoadComponent [field]="prop" [group]="formGroupMap[i]" [index]="i" (generateOutputTable)="generateOutput($event,i,j)">
+      </ng-container>
+    </div>
+  </mat-card> 
+  <div fxLayout="row" fxLayoutAlign="center center" >
+    <button mat-raised-button color="primary" style="margin-bottom:10px; margin-right:10px;" *ngIf="field['changeableKey'] !== 'columns' && field.arrayName==='additionalHeadersFooters'" (click)="add(field)" ><mat-icon>add</mat-icon>New Header/Footer Row</button>
+    <button mat-raised-button color="primary" style="margin-bottom:10px; margin-right:10px;" *ngIf="field['changeableKey'] !== 'columns' && field.arrayName==='header'" (click)="add(field)" ><mat-icon>add</mat-icon>New Header/Footer Value</button>
+    <button mat-raised-button color="primary" style="margin-bottom:10px; margin-right:10px;" *ngIf="field['changeableKey'] === 'columns' && field.arrayName!=='additionalHeadersFooters' && field.arrayName!=='header'" (click)="add(field)" ><mat-icon>add</mat-icon>New Column</button>
+  </div>
+</div>
+
+
+
+
+
+<!-- <div [formGroup]="group" class="fieldset">
+    <span class="legend">{{field?.arrayName}}</span>
+    <div [formArrayName]="field.arrayName"
+      *ngFor="let item of group.get(field.arrayName)['controls']; let i = index;" class="pd-14">
+      <div [formGroupName]="i">
+        <mat-form-field>
+            <input type="text" matInput [formControlName]="'keyName'" (ngModelChange)="chnageValue(field)" placeholder="Name">
+        </mat-form-field>
+        <mat-form-field >
+          <input type="text" matInput [formControlName]="'keyValue'" (ngModelChange)="chnageValue(field)" placeholder="Value Key">
+        </mat-form-field>
+        <mat-form-field>
+          <input type="text" matInput [formControlName]="'footerKeyValue'" (ngModelChange)="chnageValue(field)" placeholder="Footer Value Key">
+        </mat-form-field>
+        <mat-form-field>
+          <input type="text" matInput [formControlName]="'cssClassFriendlyName'" (ngModelChange)="chnageValue(field)" placeholder="cssClassFriendlyName">
+        </mat-form-field>
+          <mat-checkbox [formControlName]="'sort'" (ngModelChange)="chnageValue(field)">Sort</mat-checkbox>
+          <mat-checkbox [formControlName]="'draggable'" (ngModelChange)="chnageValue(field)">Draggable</mat-checkbox>
+          <mat-checkbox [formControlName]="'sticky'" (ngModelChange)="chnageValue(field)">Sticky</mat-checkbox>
+          <mat-checkbox [formControlName]="'stickyEnd'" (ngModelChange)="chnageValue(field)">StickyEnd</mat-checkbox>
+        <div fxLayout="row" fxLayoutAlign="end end" >
+        <button class="btn pos-absolute" *ngIf="field['changeableKey'] !== 'options'" (click)="remove(field, i)" ><i class="fa fa-minus" aria-hidden="true"></i></button>
+        </div>
+        </div>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="end end" >
+      <button mat-raised-button color="primary" style="margin-bottom:10px; margin-right:10px;" *ngIf="field['changeableKey'] !== 'options'" (click)="add(field)" ><mat-icon>add</mat-icon> Add New Column</button>
+    </div>
+  </div> -->

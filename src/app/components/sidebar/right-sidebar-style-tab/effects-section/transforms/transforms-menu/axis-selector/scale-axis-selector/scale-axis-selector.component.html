@@ -1,0 +1,26 @@
+<form [formGroup]="axis">
+    <div fxFlex="100" fxLayout="column" *ngFor="let transform of transformCategoriesMap">
+        <div fxLayout="row" fxFlex="100" fxLayoutAlign="start center">
+            <div fxLayout="column" fxFlex="90" fxLayoutAlign="start center">
+                <app-slider-input-unit [propertyName]="propertyName" [allUnits]="transform.units"
+                    [icons]="'moveX'" fxFlex="100" formControlName="xAxis" propertyName="scale">
+                </app-slider-input-unit>
+                <app-slider-input-unit [propertyName]="propertyName" [allUnits]="transform.units"
+                    [icons]="'moveY'" fxFlex="100" formControlName="yAxis" propertyName="scale">
+                </app-slider-input-unit>
+            </div>
+            <div fxLayout="row" fxFlex="10" fxLayoutAlign="center center">
+                <mat-icon class="lock-icon" fxFlex="100" fxLayoutGap="10px" *ngIf="state=='lock'" (click)="changeState()"
+                    matTooltip="Unlock Constraints" [svgIcon]="'scaleLock'"></mat-icon>
+                <mat-icon class="unlock-icon" fxFlex="100" fxLayoutGap="10px" *ngIf="state=='unlock'"
+                    (click)="changeState()" matTooltip="Lock Contraints" [svgIcon]="'scaleUnlock'"></mat-icon>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center">
+            <app-slider-input-unit [propertyName]="propertyName" [allUnits]="transform.units" [icons]="'moveZ'"
+                fxFlex="90" formControlName="zAxis" propertyName="scale">
+            </app-slider-input-unit>
+            <mat-icon class="side-icons" fxFlex="10" fxLayoutGap="10px" [svgIcon]="'info'"></mat-icon>
+        </div>
+    </div>
+</form>

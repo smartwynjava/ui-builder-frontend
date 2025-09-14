@@ -1,0 +1,103 @@
+<header>
+  <div class="site-header theme-bg">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6 align-self-center" fxLayout>
+          <span fxFlex="45" style="color: white; font-size: 20px; cursor: pointer;" [routerLink]="['/uibuilder/home']">
+            <img src="assets/images/fastcodeW.png" class="logo" />
+          </span>
+        </div>
+        <div class="middle-screen align-self-center" *ngIf="currentRouter === 'design'">
+          <app-breakpoint-selection *ngIf="viewSelected" class="viewport-container container-fluid"
+            (viewport)="viewport($event)" [projectId]="projectId" ></app-breakpoint-selection>
+          <!-- <div class="file-name-box">
+            <span title="{{ projectData?.name }}">{{ projectData?.name }}</span>
+          </div> -->
+        </div>
+        <div class="col-md-6 align-self-center">
+          <div class="top-right-options">
+            <ul class="option-wrap">
+              <li class="publish-button" *ngIf="currentRouter === 'design'">
+                <a href="javascript:;" (click)="publish()">
+                  <span>Export
+                    <img src="assets/images/Publish-Icon-new.png" alt="" />
+                  </span>
+                </a>
+              </li>
+              <li class="setting-button">
+                <div class="dropdown">
+                  <button type="button" class="btn" data-toggle="dropdown" (click)="$event.stopPropagation()" mat-icon-button [matMenuTriggerFor]="menu">
+                    <img src="assets/images/cog-icon-new.png" alt="" />
+                  </button>
+                  <mat-menu #menu="matMenu">
+                    <button class="dropdown-item" mat-menu-item (click)="projectSettingModal()" href="javascript:;"
+                            *ngIf="currentRouter === 'design'">
+                            <img src="assets/images/project-setting-icon@3x.png" alt="" />
+                      <span>Project Settings</span>
+                    </button>
+                    <button class="dropdown-item" mat-menu-item (click)="logout()" href="javascript:;">
+                      <i class="fa fa-sign-out signout-icon" aria-hidden="true"></i>
+                      <span>Sign Out</span>
+                    </button>
+                  </mat-menu>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Modal Setting-->
+<div class="modal fade modal-style" id="project-setting-modal" tabindex="-1" role="dialog"
+  aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+        <h2 class="modal-title d-block" id="exampleModalLabel">
+          Edit Project
+        </h2>
+        <form [formGroup]="projectSettingForm">
+          <div class="form-container">
+            <mat-form-field>
+              <input matInput required formControlName="projectName"  placeholder="Project name">
+            </mat-form-field>
+            <div class="text-danger animated bounce delay-1s" *ngIf="projectSettingForm.get('projectName').dirty || projectSettingForm.get('projectName').touched">
+              <span *ngIf="projectSettingForm.get('projectName').hasError('required')">
+                Please enter project name.
+              </span>
+              <span *ngIf="projectSettingForm.get('projectName').hasError('minlength') && !(projectSettingForm.get('projectName').hasError('pattern'))">
+                Minimum length must be 2.
+              </span>
+              <span *ngIf="projectSettingForm.get('projectName').hasError('maxlength')">
+                Maximum length should not more than 32.
+              </span>
+              <span *ngIf="projectSettingForm.get('projectName').hasError('pattern')">
+                Invalid project name.
+              </span>
+            </div>
+            <mat-form-field>
+              <input matInput formControlName="description" placeholder="Description">
+            </mat-form-field>
+            <div class="text-danger animated bounce delay-1s" *ngIf="projectSettingForm.get('description').dirty || projectSettingForm.get('description').touched">
+              <span *ngIf="projectSettingForm.get('description').hasError('required')">
+                Please enter project name.
+              </span>
+              <span *ngIf="projectSettingForm.get('description').hasError('maxlength')">
+                Maximum length should not more than 1000.
+              </span>
+            </div>
+          </div>
+          <mat-dialog-actions class="btn-action" fxLayout="row" fxLayoutAlign="end center">
+            <button style="margin-right: 10px;" mat-raised-button color="accent" type="button"  data-dismiss="modal">Cancel</button>
+            <button mat-raised-button color="primary" type="submit" id="save-project-setting-btn" [disabled]="disabled" 
+                (click)="changeProjectSetting()"> Update</button>
+          </mat-dialog-actions>
+        </form>
+    </div>
+</div>
+
+<ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">
+  <p style="color: white">Please Wait. </p>
+</ngx-spinner>

@@ -1,0 +1,61 @@
+<div fxFlex="100" fxLayout="column" fxLayoutGap="5px">
+
+    <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Direction</mat-label>
+        <app-toggle-button-selection fxFlex="55" fxFlexAlign="end" [property]="directionProp"
+            (styleOutput)="changeVal($event,'flexDirection')">
+        </app-toggle-button-selection>
+        <mat-button-toggle fxFlex="15" [checked]="directionReverse" class="toggleButtonReverse"
+            (change)="changePropType('flexDirection')" [value]="" matTooltip="Reverse">
+            <mat-icon class="toggleIcon" [svgIcon]="'reverse'"></mat-icon>
+        </mat-button-toggle>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Align</mat-label>
+        <app-toggle-button-selection fxLayout="row" fxFlex="75" [property]="alignItemsProp"
+            (styleOutput)="changeVal($event,'alignItems')">
+        </app-toggle-button-selection>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Justify</mat-label>
+        <app-toggle-button-selection fxLayout="row" fxFlex="75" [property]="justifyProp"
+        (styleOutput)="changeVal($event,'justifyContent')">
+    </app-toggle-button-selection>
+    </div>
+ 
+    <form [formGroup]="gapProp"  fxLayout="row" fxLayoutAlign="start baseline" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Gap</mat-label>
+        <div fxLayout="row" fxLayoutAlign="space-between" fxFlex="75">
+            <div fxLayout="column" fxFlex="40">
+                <app-input-and-unit-select formControlName="gridColumnGap">
+                </app-input-and-unit-select>
+                <mat-label class="subHeading">Columns</mat-label>
+            </div>
+            <div>
+                <mat-icon class="gaplockIcon" (click)="toggleGapLock()" [svgIcon]="isLocked ? 'lockSvg' :'unlockSvg'"
+                    [style.color]="isLocked ? '#FF8F00' :'#9d9d9d'">
+                </mat-icon>
+            </div>
+            <div fxLayout="column" fxFlex="40">
+                <app-input-and-unit-select formControlName="gridRowGap">
+                </app-input-and-unit-select>
+                <mat-label class="subHeading">Rows</mat-label>
+            </div>
+        </div>
+    </form>
+    <mat-divider></mat-divider>
+    <div fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Children</mat-label>
+        <app-toggle-button-selection fxFlex="55" fxFlexAlign="end"  [property]="wrapProp" (styleOutput)="changeVal($event,'flexWrap')">
+        </app-toggle-button-selection>
+        <mat-button-toggle  fxFlex="15"  class="toggleButtonReverse" [checked]="wrapReverse" value="wrap-reverse"
+            matTooltip="Wrap-Reverse" (change)="changePropType('flexWrap')">
+            <mat-icon class="toggleIcon" [svgIcon]="'reverse'"></mat-icon>
+        </mat-button-toggle>
+    </div>
+    <div *ngIf="['wrap','wrap-reverse'].includes(flexWrap)" fxLayout="row" fxLayoutAlign="start center" fxFlex="100">
+        <mat-label fxFlex="25" class = "mainHeading">Align</mat-label>
+        <app-toggle-button-selection fxLayout="row" fxFlex="75" [property]="alignContentProp" (styleOutput)="changeVal($event,'alignContent')">
+        </app-toggle-button-selection>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<div fxFlex="100" fxLayout="row" fxLayoutAlign="space-between center" >
+    <div *ngFor="let item of iconList" [matTooltip]="item.tooltip"
+        [ngClass]="{'selectedItem':item.value==selectedValue ,'hoverClass':item.value!=selectedValue}" class="mainContainer">
+        <mat-icon (click)="changeValue(item.value)" class="iconContainer" [svgIcon]="item.icon"></mat-icon>
+        </div>
+</div>

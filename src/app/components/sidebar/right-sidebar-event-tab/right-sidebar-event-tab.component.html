@@ -1,0 +1,404 @@
+<div class="tab-pane" id="properties" role="tabpanel" aria-labelledby="profile-tab">
+  <div class="propertie-option-wrap">
+    <app-search (searchValueEmitter)="onSearch($event)"></app-search>
+
+      <div class="ui-properties-option">
+        <div class="option-1  brder-btm properties-container">
+          <div class="form-group color_picker_box">
+            <form [formGroup]="form" autocomplete="off">
+              <mat-accordion multi >
+                <div *ngIf="selectedevents?.top && selectedevents?.top.length" style="margin: 20px;">
+               
+                  <ng-container appLoadComponent [field]="selectedevents?.top[0]" [group]="form" >
+                  
+                  </ng-container>
+                </div>
+                <mat-expansion-panel *ngIf="(selectedevents?.generalOutputs) && (selectedevents?.generalOutputs).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.generalOutputs && selectedevents?.generalOutputs.length">Outputs</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.generalOutputs ;" appLoadComponent [field]="field" [group]="form" [functions]="functionArray">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.toggleEvent ) && (selectedevents?.toggleEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.toggleEvent && selectedevents?.toggleEvent.length">Mat Toggle Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.toggleEvent " appLoadComponent [field]="field" [group]="form" [functions]="functionArray">
+                  </ng-container>
+                </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.selectEvent ) && (selectedevents?.selectEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.selectEvent && selectedevents?.selectEvent.length">Mat Select
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.selectEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedField.objectType ==='selection') && (selectedevents?.selectionListEvent ) && (selectedevents?.selectionListEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.selectionListEvent && selectedevents?.selectionListEvent.length">Selectection List
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.selectionListEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+                <mat-expansion-panel  *ngIf="(selectedevents?.sideNavEvent) && (selectedevents?.sideNavEvent).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavEvent && selectedevents?.sideNavEvent.length &&  selectedField.sideNavOrDrawer==='sideNav'">SideNav Container Events</label><br>
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavEvent && selectedevents?.sideNavEvent.length &&  selectedField.sideNavOrDrawer==='drawer'">Drawer Container Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.sideNavEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.tabGroupEvent) && (selectedevents?.tabGroupEvent).length && selectedField.tabOrNav=='tabGroup'">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.tabGroupEvent && selectedevents?.tabGroupEvent.length">Tab Group Event</label><br>
+
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.tabGroupEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel  *ngIf="(selectedevents?.sideNavLeftEvents ) && (selectedevents?.sideNavLeftEvents ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavLeftEvents && selectedevents?.sideNavLeftEvents.length && selectedField.sideNavOrDrawer==='sideNav'">Left sideNav Events</label><br>
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavLeftEvents && selectedevents?.sideNavLeftEvents.length && selectedField.sideNavOrDrawer==='drawer'">Left drawer Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.sideNavLeftEvents " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.sideNavRightEvents ) && (selectedevents?.sideNavRightEvents ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavRightEvents && selectedevents?.sideNavRightEvents.length && selectedField.sideNavOrDrawer==='sideNav'">Right sideNav Events</label><br>
+                      <label class="valid-font" *ngIf="selectedevents?.sideNavRightEvents && selectedevents?.sideNavRightEvents.length && selectedField.sideNavOrDrawer==='drawer'">Right drawer Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.sideNavRightEvents " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.chipEvent ) && (selectedevents?.chipEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedevents?.chipEvent && selectedevents?.chipEvent.length">Mat Chip Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.chipEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.menuTriggerEvent ) && (selectedevents?.menuTriggerEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedevents?.menuTriggerEvent && selectedevents?.menuTriggerEvent.length">Menu Trigger Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.menuTriggerEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.chipInputEvent ) && (selectedevents?.chipInputEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedevents?.chipInputEvent && selectedevents?.chipInputEvent.length">Mat
+                      Chip Input Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.chipInputEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.chiplistEvent ) && (selectedevents?.chiplistEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedevents?.chiplistEvent && selectedevents?.chiplistEvent.length">Mat
+                      Chip List</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.chiplistEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.chipAutoEvent ) && (selectedevents?.chipAutoEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedevents?.chipAutoEvent && selectedevents?.chipAutoEvent.length">
+                      Chip Autocomplete Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.chipAutoEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+
+              <mat-expansion-panel *ngIf="(selectedevents?.radioEvent ) && (selectedevents?.radioEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.radioEvent && selectedevents?.radioEvent.length">Radio Button
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.radioEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.radioGroupEvent ) && (selectedevents?.radioGroupEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.radioGroupEvent && selectedevents?.radioGroupEvent.length">Radio Group
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.radioGroupEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+
+              <mat-expansion-panel
+                *ngIf="(selectedevents?.expansionEvent ) && (selectedevents?.expansionEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.expansionEvent && selectedevents?.expansionEvent.length">Expansion Panel
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.expansionEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedevents?.autoComEvent ) && (selectedevents?.autoComEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.autoComEvent && selectedevents?.autoComEvent.length">AutoComplete
+                      Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.autoComEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.fileUploaderEvent ) && (selectedevents?.fileUploaderEvent ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.fileUploaderEvent && selectedevents?.fileUploaderEvent.length">File Uploader Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.fileUploaderEvent " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.calMonthEvents ) && (selectedevents?.calMonthEvents ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.calMonthEvents && selectedevents?.calMonthEvents.length">Month View Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.calMonthEvents " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.calWeekEvents ) && (selectedevents?.calWeekEvents ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.calWeekEvents && selectedevents?.calWeekEvents.length">Week View Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.calWeekEvents " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedevents?.calDayEvents ) && (selectedevents?.calDayEvents ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font"
+                      *ngIf="selectedevents?.calDayEvents && selectedevents?.calDayEvents.length">Day View Events</label><br>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <ng-container *ngFor="let field of selectedevents?.calDayEvents " [functions]="functionArray" appLoadComponent [field]="field"
+                  [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+
+                <mat-expansion-panel  *ngIf="(selectedevents?.checkBoxEvent ) && (selectedevents?.checkBoxEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.checkBoxEvent && selectedevents?.checkBoxEvent.length">CheckBox Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.checkBoxEvent" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.datePickerInputEvents ) && (selectedevents?.datePickerInputEvents ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.datePickerInputEvents && selectedevents?.datePickerInputEvents.length">Datepicker Input Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.datePickerInputEvents" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.datePickerEvents ) && (selectedevents?.datePickerEvents ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.datePickerEvents && selectedevents?.datePickerEvents.length">Datepicker Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.datePickerEvents" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.rangeDatePickerEvent ) && (selectedevents?.rangeDatePickerEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.rangeDatePickerEvent && selectedevents?.rangeDatePickerEvent.length">Date Range Picker Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.rangeDatePickerEvent" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.rangeDatePickerInputEvent ) && (selectedevents?.rangeDatePickerInputEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.rangeDatePickerInputEvent && selectedevents?.rangeDatePickerInputEvent.length && selectedField.tagEvent==='InputEnd'">Input End Events</label><br>
+                      <label class="valid-font" *ngIf="selectedevents?.rangeDatePickerInputEvent && selectedevents?.rangeDatePickerInputEvent.length && selectedField.tagEvent==='InputStart'">Input Start Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.rangeDatePickerInputEvent" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel  *ngIf="(selectedevents?.sliderEvent ) && (selectedevents?.sliderEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.sliderEvent && selectedevents?.sliderEvent.length">Slider Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.sliderEvent" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.progressBarEvent ) && (selectedevents?.progressBarEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.progressBarEvent && selectedevents?.progressBarEvent.length">ProgressBar Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.progressBarEvent" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.tableEvents ) && (selectedevents?.tableEvents ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.tableEvents && selectedevents?.tableEvents.length">Table Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.tableEvents" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+
+                <mat-expansion-panel  *ngIf="selectedField.type==='agGrid'">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedField.type==='agGrid'">Other Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <a style="margin-left:77%; color: blue;background-color: transparent;text-decoration: underline;" color="primary" *ngIf="selectedField.type==='agGrid'" (click)="openPanel()">Advanced</a>
+                </mat-expansion-panel>
+                <mat-expansion-panel  *ngIf="(selectedevents?.generalEvent ) && (selectedevents?.generalEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle">
+                      <label class="valid-font" *ngIf="selectedevents?.generalEvent && selectedevents?.generalEvent.length">General Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.generalEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                
+                <mat-expansion-panel *ngIf="(selectedevents?.keyboardEvent) && (selectedevents?.keyboardEvent).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.keyboardEvent && selectedevents?.keyboardEvent.length">Keyboard Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.keyboardEvent ;" [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel *ngIf="(selectedevents?.mouseEvent ) && (selectedevents?.mouseEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.mouseEvent && selectedevents?.mouseEvent.length">Mouse Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.mouseEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel *ngIf="(selectedevents?.dragEvent ) && (selectedevents?.dragEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.dragEvent && selectedevents?.dragEvent.length">Drag Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.dragEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+                <mat-expansion-panel *ngIf="(selectedevents?.formEvent ) && (selectedevents?.formEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.formEvent && selectedevents?.formEvent.length">Form Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.formEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+               
+                <mat-expansion-panel *ngIf="(selectedevents?.clipboardEvent ) && (selectedevents?.clipboardEvent ).length">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="expTitle1">
+                      <label class="valid-font" *ngIf="selectedevents?.clipboardEvent && selectedevents?.clipboardEvent.length">Clipboard Events</label><br>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <ng-container *ngFor="let field of selectedevents?.clipboardEvent " [functions]="functionArray" appLoadComponent [field]="field" [group]="form">
+                  </ng-container>
+                </mat-expansion-panel>
+              <input formControlName="hiddenField" hidden> <!-- input field just to remove the form control error  -->
+            </mat-accordion>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

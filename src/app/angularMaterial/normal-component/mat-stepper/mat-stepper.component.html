@@ -1,0 +1,170 @@
+
+
+<mat-stepper #stepper *ngIf="service.checkNgIFPresent(field,'ngIF')"
+[class.h-100-w-100]="true"
+[color]="field?.color"
+[disableRipple]="field.disableripple"
+[labelPosition]="field.labelPosition"
+[linear]="field.linear"
+[orientation]="field.orientation"
+[selected]="field?.selected"
+[selectedIndex]="field?.selectedIndex"
+[dir]="field.dir"
+[hidden]="field.hidden"
+[title]="field.title? field.title: ''"
+[dirname]="field.dirname"
+[autofocus]="field.autofocus"
+[attr.contenteditable]="field.contenteditable"
+[tabindex]="field.tabindex"
+[headerPosition]="field.headerPosition"
+[spellcheck]="field.spellcheck"
+[translate]="field.translate"
+[draggable]="field.draggable"
+[ngCustomStyle]="customStyle"
+[existingStyles]="field?.style"
+[ngClass]="field?.class"
+direction="mixed"
+[class.dnd-container-no-space]="preview">
+  <ng-container *ngFor="let controlField of field?.value; let stepIndex = index">
+    <mat-step
+    *ngIf="service.evaluate(controlField)"
+    [field]="controlField"
+    [group]="group"
+    class="rectangle"
+    [state]="controlField.state?controlField.state:undefined"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [optional]="controlField.optional"
+    [editable]="controlField.editable"
+    [active]="controlField.active"
+    [color]="controlField.color"
+    [hasError]="controlField.hasError"
+    [errorMessage]="controlField.errorMessage"
+    [label]="controlField.matStepLabel?'':controlField.label"
+    [stepControl]="controlField.stepControl"
+    [ariaLabel]="controlField.ariaLabel"
+    [ariaLabelledby]="controlField.ariaLabelledby"
+    [dir]="controlField.dir"
+    [hidden]="controlField.hidden"
+    [title]="controlField.title? controlField.title: ''"
+    [dirname]="controlField.dirname"
+    [autofocus]="controlField.autofocus"
+    [attr.contenteditable]="controlField.contenteditable"
+    [tabindex]="controlField.tabindex"
+    [spellcheck]="controlField.spellcheck"
+    [translate]="controlField.translate"
+    [draggable]="controlField.draggable" [ngCustomStyle]="childCustomStyle[stepIndex]"
+    (mouseup)="setMoveOnMouseUp()" [ngClass]="controlField.class" [existingStyles]="controlField?.style"
+    [ngClass]="controlField.class" 
+    [existingStyles]="controlField?.style"
+    >
+    <div (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'h-100-w-100': true, 'field-selected': resize[controlField.id], 'dnd-container-no-space':preview}"
+    class="rectangle"
+    ngxDroppable="builder-design"
+    [model]="controlField.value"
+    (drop)="onDrop($event, stepIndex)"
+    (mouseup)="setMoveOnMouseUp()"
+    direction="mixed"
+    [ngCustomStyle]="childCustomStyle[stepIndex]"
+    >
+    <ng-container *ngIf="controlField?.matStepContent === false">
+      <div 
+      *ngFor="let stepChild of controlField.value; let i = index"
+      ngxDraggable
+      [dropZones]="['builder-design']"
+      [model]="stepChild"
+      (click)="selectControl(stepChild)"
+      (contextmenu)="onRightClick($event,stepChild)"
+      [ngClass]="{'dnd-item':preview}"
+      [moves]="moveItem"
+      (mouseup)="setMoveOnMouseUp()"
+      [ngCustomStyle]="childCustomStyleStep[stepIndex] ? childCustomStyleStep[stepIndex][stepChild.id] : {}">
+        <div (mouseup)="setMoveOnMouseUp()"
+                      [ngClass]="{'h-100-w-100': true,'field-selected': (resize[stepChild.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(stepChild) && from!=='preview') || (!selectedControl[stepChild.id] && container(stepChild) && from!=='preview')  || (selectedControl[stepChild.id] && from!=='preview')}"
+                      mwlResizable (contextmenu)="onRightClick($event,stepChild)"
+                      [enableGhostResize]="(selectedControl[stepChild.id] && container(stepChild) && from!=='preview') || (!selectedControl[stepChild.id] && container(stepChild) && from!=='preview')  || (selectedControl[stepChild.id] && from!=='preview')"
+                      (resizeEnd)="onResizeEnd($event, stepChild)"
+                      >
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-top': resize[stepChild.id]  && service.determineResizableHeight(stepChild)}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-left': resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-right': resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-bottom': resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+          ></div>
+          <ng-container class="draggable-item" appLoadComponent [field]="stepChild" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container matStepContent *ngIf="controlField?.matStepContent">
+      <div 
+      *ngFor="let stepChild of controlField.value; let i = index"
+      ngxDraggable
+      [dropZones]="['builder-design']"
+      [model]="stepChild"
+      (click)="selectControl(stepChild)"
+      (contextmenu)="onRightClick($event,stepChild)"
+      [ngClass]="{'dnd-item':preview}"
+      [moves]="moveItem"
+      (mouseup)="setMoveOnMouseUp()"
+      [ngCustomStyle]="childCustomStyleStep[stepIndex][stepChild.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+                      [ngClass]="{'h-100-w-100': true,'field-selected': (resize[stepChild.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(stepChild) && from!=='preview') || (!selectedControl[stepChild.id] && container(stepChild) && from!=='preview')  || (selectedControl[stepChild.id] && from!=='preview')}"
+                      mwlResizable (contextmenu)="onRightClick($event,stepChild)"
+                      [enableGhostResize]="(selectedControl[stepChild.id] && container(stepChild) && from!=='preview') || (!selectedControl[stepChild.id] && container(stepChild) && from!=='preview')  || (selectedControl[stepChild.id] && from!=='preview')"
+                      (resizeEnd)="onResizeEnd($event, stepChild)"
+                      >
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-top': resize[stepChild.id]  && service.determineResizableHeight(stepChild)}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-left': resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-right': resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[stepChild.id] && service.determineResizableWidth(stepChild)}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-bottom': resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[stepChild.id] && service.determineResizableHeight(stepChild)}"
+          ></div>
+          <ng-container class="draggable-item" appLoadComponent [field]="stepChild" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+    <!-- <ng-template matStepLabel *ngIf="controlField.matStepLabel">{{controlField.label}}</ng-template>         -->
+    <ng-template matStepLabel *ngIf="controlField.matStepLabel && !checkCustomLabel(controlField?.label)">{{controlField.label}}</ng-template>        
+    <ng-template matStepLabel *ngIf="controlField.matStepLabel && checkCustomLabel(controlField?.label)">
+      <ng-container class="draggable-item" appLoadComponent *ngFor="let labelField of controlField.label" [field]="labelField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+      </ng-container>
+    </ng-template>  
+    </div>
+    <ng-template [matStepperIcon]="controlField.state" id="template" *ngIf="controlField.iconIconStep|| controlField.fontSetIconStep ||controlField.svgIconIconStep">
+      <app-form-field-icon [field]="stepIcon[controlField.id]"></app-form-field-icon>
+    </ng-template>
+  </mat-step>
+  </ng-container>
+</mat-stepper>

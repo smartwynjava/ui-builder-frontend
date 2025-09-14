@@ -1,0 +1,67 @@
+<div class="marginContainer">
+    <svg width="224" height="120" style="grid-area: 1 / 1 / -1 / -1;">
+        <g (click)="openMenu('marginTop')" matTooltip="Edit margin top" matTooltipPosition="above">
+            <g>
+                <path fill="currentColor" d=" m1,1 h223 l-36,24 h-151 l-36,-24z" class="marginTB"
+                    aria-label="Margin top button" style="color: rgb(247 247 247);"></path>
+            </g>
+        </g>
+        <g (click)="openMenu('marginRight')" matTooltip="Edit margin right" matTooltipPosition="before">
+            <g style="opacity: 0.3;" (click)="openMenu('marginRight')">
+                <path (click)="openMenu('marginRight')" class="marginLR" fill="currentColor"
+                    d="m223,1 v119 l-36,-24 v-71 l36,-24 z" aria-label="Margin right button"
+                    style="color: rgb(180, 180, 180);"></path>
+            </g>
+        </g>
+        <g (click)="openMenu('marginBottom')" matTooltip="Edit margin bottom" matTooltipPosition="above">
+            <g>
+                <path fill="currentColor" class="marginTB" d=" m1,119 h223 l-36,-24 h-151 l-36,24z"
+                    style="color: rgb(247 247 247);"></path>
+            </g>
+        </g>
+        <g (click)="openMenu('marginLeft')" matTooltip="Edit margin left" matTooltipPosition="before">
+            <g style="opacity: 0.3;">
+                <path class="marginLR" fill="currentColor" d="m1,1 v119 l36,-24 v-71 l-36,-24z"
+                    style="color: rgb(180, 180, 180);"></path>
+            </g>
+        </g>
+        <clipPath id="margin-outer">
+            <rect x="0" y="0" width="224" height="120" fill="transparent" rx="2" ry="2" style="pointer-events: none;">
+            </rect>
+        </clipPath>
+        <rect clip-path="url(#margin-outer)" x="0" y="0" width="224" height="120" fill="transparent" rx="2" ry="2"
+            style="pointer-events: none; stroke-width: 10px; stroke: #aaaaaa;"></rect>
+        <clipPath id="margin-inner">
+            <rect x="36" y="24" width="152" height="72" fill="transparent" rx="2" ry="2" style="pointer-events: none;">
+            </rect>
+        </clipPath>
+        <rect clip-path="url(#margin-inner)" x="36" y="24" width="152" height="72" fill="transparent" rx="2" ry="2"
+            style="pointer-events: none; stroke-width: 10px; stroke: #aaaaaa;"></rect>
+    </svg>
+    <div name="marginTop" class="marginTopValueContainer" (click)="openMenu('marginTop')">
+        {{simpleValues['marginTop']?simpleValues['marginTop']:0}}
+    </div>
+    <div name="marginRight" aria-label="Margin right edit" class="marginRightValueContainer"
+        (click)="openMenu('marginRight')">
+        {{simpleValues['marginRight']?simpleValues['marginRight']:0}}
+    </div>
+    <div name="marginBottom" aria-label="Margin bottom edit" class="marginBottomValueContainer"
+        (click)="openMenu('marginBottom')">
+        {{simpleValues['marginBottom']?simpleValues['marginBottom']:0}}
+    </div>
+    <div name="marginLeft" class="marginLeftValueContainer" (click)="openMenu('marginLeft')">
+        {{simpleValues['marginLeft']?simpleValues['marginLeft']:0}}
+    </div>
+    <svg width="100%" height="100%" class="textSVG">
+        <text x="10" y="4" fill="#000000" font-style="italic" font-weight="bold" font-size="8"
+            dominant-baseline="hanging">
+            MARGIN
+        </text>
+    </svg>
+</div>
+<div #menuItem style="visibility: hidden;" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu">
+    <form [formGroup]="panelForm">
+        <app-menu-panel formControlName="property"></app-menu-panel>
+    </form>
+</mat-menu>

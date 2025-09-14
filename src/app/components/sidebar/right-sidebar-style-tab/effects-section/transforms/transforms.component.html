@@ -1,0 +1,25 @@
+<form [formGroup]="transform">
+    <div fxLayout="column">
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="50" class="subHeading">2D & 3D Transforms</mat-label>
+            <div fxLayoutGap="10px">
+                <mat-button (click)="setType('setting')" [matMenuTriggerFor]="menu1">
+                    <mat-icon class="icon" matTooltip="Transforms settings">more_horiz</mat-icon>
+                </mat-button>
+                <mat-button (click)="setType('menu')" [matMenuTriggerFor]="menu1">
+                    <mat-icon class="icon" matTooltip="Add transforms, to translate, scale, rotate or skew elements">add
+                    </mat-icon>
+                </mat-button>
+            </div>
+        </div>
+        <div>
+            <app-drag-list-style [formControl]="transformList" (click)="setType('menu')" [matMenuTriggerFor]="menu1" (openMenu)="openMenuPanel($event,'existing')"
+                (stateChange)="deleteOrHideProp($event)">
+            </app-drag-list-style>
+        </div>
+    </div>
+    <mat-menu #menu1="matMenu" (closed)="closeMenu();">
+        <app-settings-menu *ngIf="type =='setting'" formControlName="settings"></app-settings-menu>
+        <app-transforms-menu *ngIf="type =='menu'" formControlName="properties" (click)="reset()"></app-transforms-menu>
+    </mat-menu>
+</form>

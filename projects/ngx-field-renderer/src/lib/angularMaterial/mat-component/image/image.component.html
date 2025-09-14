@@ -1,0 +1,114 @@
+<img [src]="field.src" [alt]="field.alt" #img1
+*ngIf="service.evaluate(field)"
+ [class.mat-card-image]="field?.directiveImg === true"
+ [title]="field.title"
+ [dir]="field.dir"
+ [attr.accesskey]="field?.accesskey"
+ [tabindex]="field.tabindex"
+ form="field.forForm"
+ dirname="field.dirname"
+ [hidden]="field.hidden"
+ [draggable]="field.draggable"
+ [attr.role]="field.role"
+ [attr.aria-label]="field.ariaLabel"
+ [attr.aria-labelledby]="field.ariaLabelledby"
+ aria-describedby="field.ariaDescribedby"
+ [ngCustomStyle]="{
+    'width.px': field?.width,
+    'min-width.px': field?.minWidth,
+    'max-width.px': field?.maxWidth,
+    'margin.px': field?.margin+'',
+    'margin-left.px': field.marginLeft+'',
+    'margin-top.px': field.marginTop+'',
+    'margin-right.px': field.marginRight+'',
+    'margin-bottom.px': field.marginBottom+'',
+    'padding.px':field?.padding+'',
+    'padding-left.px': field.paddingLeft+'',
+    'padding-top.px': field.paddingTop+'',
+    'padding-right.px': field.paddingRight+'',
+    'padding-bottom.px':field.paddingBottom+'',
+    'display': field?.display,
+    'cursor': field?.cursor,
+    'border': field?.border + ' ',
+    'border-radius': field.borderRadius,
+    'border-color': field?.borderColor + ' ',
+     'border-width.px': field?.borderWidth,
+    'border-style': field?.borderStyle + ' ',
+    'background': field?.background + ' ',
+    'background-color': field?.backgroundcolor + ' ',
+    'background-image': field?.backgroundimage + ' ',
+    'background-size': field?.backgroundsize + ' ',
+    'background-repeat': field?.backgroundrepeat + ' ',
+    'background-attachment': field?.backgroundattachment + ' ',
+    'background-position': field?.backgroundposition + ' ',
+    'height.px': field.height,
+    'min-height.px': field?.minHeight,
+    'max-height.px': field?.maxHeight,
+    'font-style': field.fontStyle,
+    'font-size.px': field?.fontSize,
+    'color': field?.fontColor,
+    'text-align': field.textAlign,
+    'font-family': field?.fontFamily
+  }"
+  [existingStyles]="field?.style"
+  [fxFlex]="field.fxFlex"
+  [fxFlex.xs]="field.fxFlexXs"
+  [fxFlex.sm]="field.fxFlexSm"
+  [fxFlex.md]="field.fxFlexMd"
+  [fxFlex.lg]="field.fxFlexLg"
+  [fxFlex.xl]="field.fxFlexXl"
+  [fxFlex.lt-sm]="field.fxFlexLtSm"
+  [fxFlex.lt-md]="field.fxFlexLtMd"
+  [fxFlex.lt-lg]="field.fxFlexLtLg"
+  [fxFlex.lt-xl]="field.fxFlexLtXl"
+  [fxFlex.gt-xs]="field.fxFlexGtXs"
+  [fxFlex.gt-sm]="field.fxFlexGtSm"
+  [fxFlex.gt-md]="field.fxFlexGtMd"
+  [fxFlex.gt-lg]="field.fxFlexGtLg"
+
+  [fxFlexOrder]="field.fxFlexOrder"
+  [fxFlexOrder.xs]="field.fxFlexOrderXs"
+  [fxFlexOrder.sm]="field.fxFlexOrderSm"
+  [fxFlexOrder.md]="field.fxFlexOrderMd"
+  [fxFlexOrder.lg]="field.fxFlexOrderLg"
+  [fxFlexOrder.xl]="field.fxFlexOrderXl"
+  [fxFlexOrder.lt-sm]="field.fxFlexOrderLtSm"
+  [fxFlexOrder.lt-md]="field.fxFlexOrderLtMd"
+  [fxFlexOrder.lt-lg]="field.fxFlexOrderLtLg"
+  [fxFlexOrder.lt-xl]="field.fxFlexOrderLtXl"
+  [fxFlexOrder.gt-xs]="field.fxFlexOrderGtXs"
+  [fxFlexOrder.gt-sm]="field.fxFlexOrderGtSm"
+  [fxFlexOrder.gt-md]="field.fxFlexOrderGtMd"
+  [fxFlexOrder.gt-lg]="field.fxFlexOrderGtLg"
+
+  [fxFlexOffset]="field.fxFlexOffset"
+  [fxFlexOffset.xs]="field.fxFlexOffsetXs"
+  [fxFlexOffset.sm]="field.fxFlexOffsetSm"
+  [fxFlexOffset.md]="field.fxFlexOffsetMd"
+  [fxFlexOffset.lg]="field.fxFlexOffsetLg"
+  [fxFlexOffset.xl]="field.fxFlexOffsetXl"
+  [fxFlexOffset.lt-sm]="field.fxFlexOffsetLtSm"
+  [fxFlexOffset.lt-md]="field.fxFlexOffsetLtMd"
+  [fxFlexOffset.lt-lg]="field.fxFlexOffsetLtLg"
+  [fxFlexOffset.lt-xl]="field.fxFlexOffsetLtXl"
+  [fxFlexOffset.gt-xs]="field.fxFlexOffsetGtXs"
+  [fxFlexOffset.gt-sm]="field.fxFlexOffsetGtSm"
+  [fxFlexOffset.gt-md]="field.fxFlexOffsetGtMd"
+  [fxFlexOffset.gt-lg]="field.fxFlexOffsetGtLg"
+
+  [fxFlexAlign]="field.fxFlexAlign"
+  [fxFlexAlign.xs]="field.fxFlexAlignXs"
+  [fxFlexAlign.sm]="field.fxFlexAlignSm"
+  [fxFlexAlign.md]="field.fxFlexAlignMd"
+  [fxFlexAlign.lg]="field.fxFlexAlignLg"
+  [fxFlexAlign.xl]="field.fxFlexAlignXl"
+  [fxFlexAlign.lt-sm]="field.fxFlexAlignLtSm"
+  [fxFlexAlign.lt-md]="field.fxFlexAlignLtMd"
+  [fxFlexAlign.lt-lg]="field.fxFlexAlignLtLg"
+  [fxFlexAlign.lt-xl]="field.fxFlexAlignLtXl"
+  [fxFlexAlign.gt-xs]="field.fxFlexAlignGtXs"
+  [fxFlexAlign.gt-sm]="field.fxFlexAlignGtSm"
+  [fxFlexAlign.gt-md]="field.fxFlexAlignGtMd"
+  [fxFlexAlign.gt-lg]="field.fxFlexAlignGtLg"
+ >
+   

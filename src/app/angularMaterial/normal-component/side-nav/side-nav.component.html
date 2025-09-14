@@ -1,0 +1,498 @@
+<mat-sidenav-container *ngIf="service.checkNgIFPresent(field,'ngIF') && field.sideNavOrDrawer==='sideNav'"
+#sideNav1
+[autosize]="field?.autoSize"
+[postion]="field.position"
+[hasBackdrop]="field?.hasBackdrop"
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+[ngCustomStyle]="customStyle" [ngClass]="field.class" [existingStyles]="field?.style"
+[moves]="false"
+[class.h-100-w-100]="true"
+>  
+<!--side nav left one-->
+  <mat-sidenav *ngIf="field.addSideNavLeft"
+  [mode]="field?.modeLeft" 
+  [opened]="field?.openedLeft"
+  [autoFocus]="field?.autoFocusLeft"
+  [disableClose]="field?.disableCloseLeft"
+  [fixedInViewport]="field?.fixedInViewportLeft"
+  [fixedBottomGap]="field.fixedBottomGapLeft"
+  [fixedTopGap]="field.fixedTopGapLeft"
+  [ngCustomStyle]="customStyleSideNavLeft"  [existingStyles]="field?.styleSideNavLeft"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[1]?.value"
+  [class.dnd-container-sdienav]="preview"
+  [ngClass]="field.classSideNavLeft"
+  (drop)="onDrop($event, 1)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  >   
+    <div *ngFor="let controlField of field?.value[1]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavLeft[controlField.id]"
+    >
+    <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+    [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    
+    </div>
+  <!-- </div> -->
+  </mat-sidenav>
+  <!--right sidenav-->
+  <mat-sidenav  *ngIf="field.addSideNavRight" position="end"
+  [mode]="field?.modeRight" 
+  [opened]="field?.openedRight"
+  [autoFocus]="field?.autoFocusRight"
+  [disableClose]="field?.disableCloseRight"
+  [fixedInViewport]="field?.fixedInViewportRight"
+  [opened]="field?.openedRight"
+  [fixedBottomGap]="field.fixedBottomGapRight"
+  [fixedTopGap]="field.fixedTopGapRight"
+  ngxDroppable="builder-design"
+  [model]="field?.value[2]?.value"
+  [class.dnd-container-sidenav]="preview"
+  [ngClass]="field?.classSideNavRight"
+  [ngCustomStyle]="customStyleSideNavRight"  [existingStyles]="field?.styleSideNavRight"
+  (drop)="onDrop($event, 2)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()">   
+    <div *ngFor="let controlField of field?.value[2]?.value; let i = index" 
+        ngxDraggable
+        [dropZones]="['builder-design']"
+        [model]="controlField"
+        (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)"
+        [ngClass]="{'dnd-item':preview}"
+        [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleSideNavRight[controlField.id]"         
+        >
+        <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+        [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+        mwlResizable (contextmenu)="onRightClick($event,controlField)"
+        [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id]}"
+          ></div>
+          <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+          </ng-container>
+        </div>
+    </div>
+  </mat-sidenav>
+  <!--container-->
+  <mat-sidenav-content *ngIf="!field.addSideNavContent" 
+  [ngCustomStyle]="customStyle" [ngClass]="field.class" [existingStyles]="field?.style"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[0]?.value"
+  [class.dnd-container-sidenav-content]="preview"
+  (drop)="onDrop($event, 0)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  [class.h-100-w-100]="true"
+  >
+    <div *ngFor="let controlField of field?.value[0]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    fxGrow="0"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavContent[controlField.id]"
+    >
+      <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+      [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    </div>
+  </mat-sidenav-content>
+  <mat-sidenav-content *ngIf="field.addSideNavContent" 
+  [ngCustomStyle]="customStyleSideNavContent" 
+  [existingStyles]="field?.styleSideNavContent"
+  [ngClass]="field?.classSideNavContent"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[0]?.value"
+  [class.dnd-container-sidenav-content]="preview"
+  (drop)="onDrop($event, 0)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  >
+    <div *ngFor="let controlField of field?.value[0]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavContent[controlField.id]"
+    >
+      <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+      [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<mat-drawer-container *ngIf="service.checkNgIFPresent(field,'ngIF') && field.sideNavOrDrawer==='drawer'"
+#sideNav1
+[autosize]="field?.autoSize"
+[postion]="field.position"
+[hasBackdrop]="field?.hasBackdrop"
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+[ngCustomStyle]="customStyleDrawer" [ngClass]="field.classDrawer" [existingStyles]="field?.styleDrawer"
+[moves]="false"
+[class.h-100-w-100]="true"
+>  
+<!--side nav left one-->
+  <mat-drawer *ngIf="field.addSideNavLeft"
+  [mode]="field?.modeLeft" 
+  [opened]="field?.openedLeft"
+  [autoFocus]="field?.autoFocusLeft"
+  [disableClose]="field?.disableCloseLeft"
+  [fixedInViewport]="field?.fixedInViewportLeft"
+  [fixedBottomGap]="field.fixedBottomGapLeft"
+  [fixedTopGap]="field.fixedTopGapLeft"
+  [ngCustomStyle]="customStyleDrawerLeft" [existingStyles]="field?.styleDrawerLeft"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[1]?.value"
+  [class.dnd-container-sdienav]="preview"
+  [ngClass]="field.classDrawerLeft"
+  (drop)="onDrop($event, 1)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  >   
+    <div *ngFor="let controlField of field?.value[1]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavLeft[controlField.id]"
+    >
+    <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+    [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    
+    </div>
+  <!-- </div> -->
+  </mat-drawer>
+  <!--right sidenav-->
+  <mat-drawer  *ngIf="field.addSideNavRight" position="end"
+  [mode]="field?.modeRight" 
+  [opened]="field?.openedRight"
+  [autoFocus]="field?.autoFocusRight"
+  [disableClose]="field?.disableCloseRight"
+  [fixedInViewport]="field?.fixedInViewportRight"
+  [opened]="field?.openedRight"
+  [fixedBottomGap]="field.fixedBottomGapRight"
+  [fixedTopGap]="field.fixedTopGapRight"
+  ngxDroppable="builder-design"
+  [model]="field?.value[2]?.value"
+  [class.dnd-container-sidenav]="preview"
+  [ngClass]="field?.classDrawerRight"
+  [ngCustomStyle]="customStyleDrawerRight"  [existingStyles]="field?.styleDrawerRight"
+  (drop)="onDrop($event, 2)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()">   
+    <div *ngFor="let controlField of field?.value[2]?.value; let i = index" 
+        ngxDraggable
+        [dropZones]="['builder-design']"
+        [model]="controlField"
+        (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)"
+        [ngClass]="{'dnd-item':preview}"
+        [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleSideNavRight[controlField.id]"         
+        >
+        <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+        [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+        mwlResizable (contextmenu)="onRightClick($event,controlField)"
+        [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id]}"
+          ></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id]}"
+          ></div>
+          <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+          </ng-container>
+        </div>
+    </div>
+  </mat-drawer>
+  <!--container-->
+  <mat-drawer-content *ngIf="!field.addSideNavContent" 
+  [ngCustomStyle]="customStyle" [ngClass]="field.class" [existingStyles]="field?.style"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[0]?.value"
+  [class.dnd-container-sidenav-content]="preview"
+  (drop)="onDrop($event, 0)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  [class.h-100-w-100]="true"
+  >
+    <div *ngFor="let controlField of field?.value[0]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    fxGrow="0"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavContent[controlField.id]"
+    >
+      <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+      [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    </div>
+  </mat-drawer-content>
+  <mat-drawer-content *ngIf="field.addSideNavContent" 
+  [ngCustomStyle]="customStyleDrawerContent"
+  [ngClass]="field.classDrawerContent" 
+  [existingStyles]="field?.styleDrawerContent"
+  ngxDroppable="builder-design" 
+  [model]="field?.value[0]?.value"
+  [class.dnd-container-sidenav-content]="preview"
+  (drop)="onDrop($event, 0)"
+  (click)="selectControl(field)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  >
+    <div *ngFor="let controlField of field?.value[0]?.value; let i = index" 
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="moveItem"
+    (mouseup)="setMoveOnMouseUp()"
+    [ngCustomStyle]="childCustomStyleSideNavContent[controlField.id]"
+    >
+      <div (mouseup)="setMoveOnMouseUp()" [class.h-100-w-100]="true"
+      [ngClass]="{'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id]}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id]}"
+        ></div>
+        <ng-container class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </ng-container>
+      </div>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

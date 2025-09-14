@@ -1,0 +1,40 @@
+.ngx-dnd-item:hover .shadow-icon {
+    visibility: visible;
+    font-size: 15px;
+    height: 15px;
+    width: 15px;
+}
+.ngx-dnd-item:hover .drag-icon {
+    visibility: visible;
+    font-size: 15px;
+    height: 15px;
+    width: 10px;
+}
+mat-icon{
+    align-items: center;
+}
+.list{
+    display: flex;
+    justify-content: center;
+}
+.ngx-dnd-item{
+    padding: 0px !important;
+    margin: 0px !important;
+    border: 0px !important;
+}
+.shadow-icon:hover {
+    color: #FF8F00;
+    cursor: default;
+}
+.shadow-icon {
+    visibility: hidden;
+    color: #606A7F;
+}
+.drag-icon:hover {
+    color: #FF8F00;
+    cursor: grab;
+}
+.drag-icon {
+    visibility: hidden;
+    color: #606A7F;
+}

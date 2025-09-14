@@ -1,0 +1,25 @@
+<div class="matMenuContainer" (click)="$event.stopPropagation();" fxLayout="column">
+    <form [formGroup]="propertyForm" class="rangeContainer" fxLayout="row">
+        <mat-icon fxFlex="10" style="height:15px;width:15px;font-size:15px" [svgIcon]="svgIcon">
+        </mat-icon>
+        <mat-slider fxFlex="60" formControlName="slider" [value]="sliderValue" fxLayoutAlign="start" class="slider" value="0"
+            min="0" max="+200" step="2"
+            (change)="setPropValue($event.value)">
+        </mat-slider>
+        <app-input-and-unit-select fxFlex="30" class="input-unitSelection" formControlName="property">
+        </app-input-and-unit-select>
+    </form>
+    <div class="selectionButtonContainer" fxLayout="row" fxLayoutGap="10px">
+        <button *ngIf="selectedProp.includes('margin')" mat-raised-button class="autoButton" (click)="setPropValue('auto')">Auto</button>
+        <div class="valueSelectionContainer" fxLayout="column" fxLayoutGap="5px">
+            <div class="buttonLine">
+                <button mat-button (click)="setPropValue(opt)" [ngClass]="selectedProp.includes('margin')?'lineButtonMargin':'lineButtonPadding'"
+                    *ngFor="let opt of matMenuValues1">{{opt}}</button>
+            </div>
+            <div class="buttonLine">
+                <button mat-button (click)="setPropValue(opt)" [ngClass]="selectedProp.includes('margin')?'lineButtonMargin':'lineButtonPadding'"
+                    *ngFor="let opt of matMenuValues2">{{opt}}</button>
+            </div>
+        </div>
+    </div>
+</div>

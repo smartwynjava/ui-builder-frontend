@@ -1,0 +1,11 @@
+.spacer {
+    flex-grow: 1;
+ }
+
+ .preview-container {
+    display: flex;
+    place-content: center;
+    iframe {
+        border-width: 0px;
+    }
+ }

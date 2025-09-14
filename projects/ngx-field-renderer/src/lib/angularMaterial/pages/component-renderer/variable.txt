@@ -1,0 +1,29 @@
+{
+    name: comp1
+}
+
+variables : [
+    {
+        prop1: 
+    },
+    {
+        prop2: 
+    },
+]
+
+{
+    parent: 
+    value: [
+        {
+            name: comp1,
+            prop1: 1,
+            properties: [
+                {
+                    name: prop1,
+                    value: "123",
+                    vai
+                }
+            ]
+        }
+    ]
+}

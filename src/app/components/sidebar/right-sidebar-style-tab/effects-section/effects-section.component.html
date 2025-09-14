@@ -1,0 +1,19 @@
+<form [formGroup]="effects">
+    <app-blending-style formControlName="blending"></app-blending-style>
+    <hr>
+    <app-opacity-control formControlName="opacity"></app-opacity-control>
+    <hr>
+    <app-style-control formControlName="styles"></app-style-control>
+    <hr>
+    <app-box-shadows formControlName="shadows" [value]="boxShadow"> </app-box-shadows>
+    <hr>
+    <app-transforms formControlName="transforms" [value]="transform"></app-transforms>
+    <hr>
+    <app-transition-control formControlName="transitions" [value]="transition"></app-transition-control>
+    <hr>
+    <app-filter-control formControlName="filters" [value]="filter"></app-filter-control>
+    <hr>
+    <app-backdrop-filter-control formControlName="backdropFilters" [value]="backdropFilter"></app-backdrop-filter-control>
+    <hr>
+    <app-cursor-control formControlName="cursorControl"></app-cursor-control>
+</form>

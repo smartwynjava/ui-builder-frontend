@@ -1,0 +1,52 @@
+<div fxFlex="100" fxLayout="column" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayoutAlign="space-between baseline">
+        <mat-label fxFlex="25" class="mainHeading">Sizing</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="flex" (styleOutput)="changeVal($event,'flex')">
+        </app-toggle-button-selection>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="space-between baseline" *ngIf="flexValue == 'custom'">
+        <mat-label fxFlex="25"></mat-label>
+        <div [formGroup]="flexForm" fxFlex="75" fxLayout="row" fxLayoutAlign="space-between" fxLayoutGap="5px">
+            <div fxFlex="32" fxLayout="column">
+                <app-input-and-unit-select formControlName="flexGrow" propertyName="flexGrow">
+                </app-input-and-unit-select>
+                <mat-label class="subHeading">Grow</mat-label>
+            </div>
+            <div fxFlex="64" fxLayout="column">
+                <app-input-and-unit-select formControlName="flexShrink" propertyName="flexShrink">
+                </app-input-and-unit-select>
+                <mat-label class="subHeading">Shrink</mat-label>
+            </div>
+            <div fxFlex="64" fxLayout="column">
+                <app-input-and-unit-select formControlName="flexBasis">
+                </app-input-and-unit-select>
+                <mat-label class="subHeading">Basis</mat-label>
+            </div>
+        </div>
+    </div>
+
+    <div class="showMoreContainer" (click)="showOrHideProps()">
+        <mat-icon>{{showProps?'arrow_drop_down':'arrow_right'}}</mat-icon> <span> Alignment and order</span>
+    </div>
+    <div *ngIf="showProps" fxLayout="column" fxLayoutGap="5px">
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="25" class="mainHeading">Align</mat-label>
+            <app-toggle-button-selection fxFlex="75" [property]="alignSelf"
+                (styleOutput)="changeVal($event,'alignSelf')">
+            </app-toggle-button-selection>
+        </div>
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="25" class="mainHeading">Order</mat-label>
+            <app-input-and-unit-select fxFlex="75" [formControl]="orderCtrl" propertyName="flexOrder">
+            </app-input-and-unit-select>
+            <!-- <app-toggle-button-selection fxFlex="75" [property]="flexOrder"
+                (styleOutput)="changeVal($event,'flexOrder')">
+            </app-toggle-button-selection> -->
+        </div>
+        <!-- <div *ngIf="orderValue == 'custom'" fxFlex="75" fxLayout="row" fxLayoutAlign="end start" fxLayoutGap="5px">
+            <div fxFlex="32" fxLayout="column">
+                <mat-label class="subHeading">Order</mat-label>
+            </div>
+        </div> -->
+    </div>
+</div>

@@ -1,0 +1,9 @@
+@import "../../../../assets/scss/colors.scss";
+.cell-renderer-container{
+    border: 0.5px dashed $accent-color;
+    display: block;
+    height: 250px;
+}
+.table-custom-component-renderer{
+    width: -webkit-fill-available;
+}

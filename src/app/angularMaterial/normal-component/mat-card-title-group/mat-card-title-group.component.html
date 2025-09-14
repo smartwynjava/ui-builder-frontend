@@ -1,0 +1,108 @@
+<mat-card-actions
+[dir]="field.dir"
+[ngCustomStyle]="{
+  'height.px':field.height, 'width.px':field.width,
+  'min-height.px': field?.minHeight,
+  'max-height.px': field?.maxHeight,
+      'font-style': field.fontStyle,
+      'font-size.px': field?.fontSize,
+      'color': field?.fontColor,
+      'font-family':field?.fontFamily,
+      'min-width.px':field.minWidth,
+      'max-width.px':field.maxWidth,
+      'margin.px':field?.margin,
+      'margin-left.px': field?.marginLeft,
+      'margin-top.px': field?.marginTop,
+      'margin-right.px': field?.marginRight,
+      'margin-bottom.px': field?.marginBottom,
+      'padding.px':field?.padding,
+      'padding-left.px': field?.paddingLeft,
+      'padding-top.px': field?.paddingTop,
+      'padding-right.px': field?.paddingRight,
+      'padding-bottom.px': field?.paddingBottom,
+      'cursor': field?.cursor,
+      'border': field?.border + ' ',
+      'border-radius': field.borderRadius,
+      'border-color': field?.borderColor + ' ',
+        'border-width.px': field?.borderWidth,
+      'border-style': field?.borderStyle + ' ',
+      'background': field?.background + ' ',
+      'background-color': field?.backgroundcolor + ' ',
+      'background-image': field?.backgroundimage + ' ',
+      'background-repeat': field?.backgroundrepeat + ' ',
+      'background-attachment': field?.backgroundattachment + ' ',
+      'background-position': field?.backgroundposition + ' '}"
+    [existingStyles]="field?.style"
+    ngxDroppable="builder-design"
+    [fxLayout] = "fxlayout"
+    [fxLayoutAlign]="fxlayoutalign"
+    [model]="field.value"
+    (drop)="onDrop($event)"
+    direction="mixed"
+    class="dnd-container"
+    [fxFlex]="field.fxFlex"
+    fxGrow="0"
+    [fxLayoutGap]="field.fxLayoutGap ? field.fxLayoutGap : '0px'"
+    [fxFlexOffset]="field.fxFlexOffset"
+  [fxFlexOrder]="field.fxFlexOrder"
+  [fxFlexAlign]="field.fxFlexAlign"
+  [attr.fxFlexFill]="field.fxFlexFill ? true : null"
+  >
+  <div 
+    *ngFor="let controlField of field.value; let i = index"
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField"
+    (click)="selectControl(controlField)"
+    class="dnd-item"
+    [fxFlex]="controlField?.fxFlex"
+    fxGrow="0"
+    [fxFlexOffset]="controlField.fxFlexOffset"
+    [fxFlexOrder]="controlField.fxFlexOrder"
+    [fxFlexAlign]="controlField.fxFlexAlign"
+    [attr.fxFlexFill]="controlField.fxFlexFill ? true : null"
+    [ngStyle]="{
+      'width.px': controlField?.width,
+      'min-width.px': controlField?.minWidth,
+      'max-width.px': controlField?.maxWidth,
+      'width': ['flexLayout', 'grid', 'matTable', 'form','header'].includes(controlField.type) ? '100%' : ''
+    }"
+    >
+    <div
+      [ngClass]="{'field-selected': resize[controlField.id]}"
+      class="rectangle"
+      mwlResizable
+      [enableGhostResize]="true"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+      <!-- [resizeEdges]="{ top: true, left: true, right: true, bottom: true }" -->
+     
+      <div [ngClass]="{'resize-handle-top': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-left': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-right': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-bottom': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField.id] }">
+      </div>
+
+      <div 
+        appLoadComponent
+        [field]="controlField"
+        [group]="group"
+        class="draggable-item" >
+        <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+      </div>
+      <div class="edit" *ngIf="from !== 'preview'">
+        <a href="javascript:;" (click)="deleteFormControl(controlField)">
+          <i class="fa fa-trash fa-lg"></i>
+        </a>
+        <!-- <a href="javascript:;" (click)="selectControl(controlField, i, $event)">
+          <i class="fa fa-edit fa-lg"></i>
+        </a> -->
+      </div>
+    </div>
+  </div>
+</mat-card-actions>
+<!-- </div> -->
+

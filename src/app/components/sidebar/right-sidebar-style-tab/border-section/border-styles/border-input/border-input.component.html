@@ -1,0 +1,20 @@
+<form [formGroup]="border">
+    <div fxLayout="column" fxLayoutGap="10px">
+        <div class="inputs" fxLayout="row" fxLayoutGap="15px">
+            <span fxFlex="20" class="subHeading">Style </span>
+            <app-toggle-button-selection fxFlex="80" [property]="borderProp" (styleOutput)="changeVal($event)">
+            </app-toggle-button-selection>
+        </div>
+
+        <div class="inputs" fxLayout="row" fxLayoutGap="15px">
+            <span fxFlex="20" class="subHeading">Width</span>
+            <app-input-and-unit-select fxFlex="80" formControlName="width" (blur)="onTouched()">
+            </app-input-and-unit-select>
+        </div>
+        <div class="inputs" fxLayout="row" fxLayoutGap="15px">
+            <span fxFlex="20" class="subHeading">Color</span>
+            <app-color-picker fxFlex="80" formControlName="color" (blur)="onTouched()">
+            </app-color-picker>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,30 @@
+<div class="current-project">
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="0px">
+        <app-search style="max-width: 100%;"></app-search>
+    </div>
+    <div fxLayout="column">
+        <div class="assets-panel_items-row">
+            <div *ngFor=" let asset of assets">
+                <div class="asset" [title]="asset.name" >
+                    <img class="assets-panel_item-image"  [src]="asset.path" (contextmenu)="onRightClick($event,asset)">
+                    <div #menuItem style="visibility: hidden; position: fixed;" [style.left]="menuTopLeftPosition.x"
+                        [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="rightMenu"></div>
+                    <mat-menu #rightMenu="matMenu" class="dropDown">
+                        <button mat-menu-item class="menuItem" (click)="openDeleteModal(selectedAsset.id)">
+                            <mat-icon class="menuItemIcon">delete_outline</mat-icon><span>Delete</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+        </div>
+        <div fxFlex="40" class="assets-panel_add-file">
+            <div class="uploadSuccess" *ngIf="uploadSuccessMessage?.length > 0"><h3>{{uploadSuccessMessage}}</h3></div>
+            <div class="uploadError" *ngIf="uploadError"><h3>{{uploadErrorMessage}}</h3></div>
+            <div class="progress-cont" *ngIf="progress > 0">
+                <div [ngClass]="{'progress': true, 'progressError': uploadError}" [style.width]="progress + '%'">
+                </div>
+            </div>
+            <app-add-assets (getNewAssets)="getNewAssets($event)"></app-add-assets>
+        </div>
+    </div>
+</div>

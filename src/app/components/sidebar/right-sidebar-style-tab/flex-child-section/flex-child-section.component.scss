@@ -1,0 +1,25 @@
+.mainHeading {
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.subHeading {
+    font-size: 0.6em;
+    font-weight: 600;
+    align-self: center;
+}
+.showMoreContainer {
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: rgb(231, 231, 231);
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    border-radius: 2px;
+
+}
+
+.showMoreContainer:hover {
+    background-color: rgb(215, 215, 215);
+}

@@ -1,0 +1,180 @@
+.project-list-box {
+    // display: none;
+  }
+  .alert.alert-danger.alert-dismissible {
+    margin: 17px;
+  }
+  .create-page-btn:disabled {
+    background-color: #7bb6f7;
+    cursor: not-allowed;
+  }
+  .current-project ul {
+    // margin: -2px;
+  }
+  li {
+    position: relative;
+  }
+  li i {
+    position: absolute;
+    right: 0px;
+    top: 19px;
+    width: 34px;
+    text-align: center;
+    color: #14434e;
+  }
+  .project-list-box {
+    overflow: visible;
+  }
+  .dropdown-toggle::after {
+    display: none;
+  }
+  .dropdown-item.active,
+  .dropdown-item:active {
+    background-color: #f8f9fa;
+    color: #16181b;
+  }
+  .mx-w-442 {
+    max-width: 442px;
+  }
+  a.border-bottom {
+    border-bottom: 1px solid gainsboro;
+  }
+  .help-button {
+    background-color: #fff;
+  }
+  .left-slide-bar .file-option-area .file-options-wrap {
+    // background-color: #151f4b;
+    background-image: linear-gradient(0deg, #236178 0%, #449aa4 100%);
+    height: 100%;
+  }
+  .search-box .search-form .search-icon {
+    left: 30px;
+  }
+  span.icon-span {
+    // background: #55626f!important;
+    background-image: linear-gradient(-90deg, #ff6e04 0%, #f58338 100%);
+  }
+  .project-list-wrap li:hover span {
+    color: #14434e !important;
+  }
+  .project-list-wrap li:hover{
+    background-color: #daf0f4 !important;
+  }
+  .project-list-wrap .dropdown-menu {
+    padding: 0;
+  }
+  .project-list-wrap .dropdown-item {
+    padding: 10px;
+  }
+  .mh-22 {
+    min-height: 22px;
+  }
+  .mb-0 {
+    margin-bottom: 0px;
+  }
+  .sec-wrap.in-active {
+    // border: 1px dotted;
+    opacity: .3;
+  }
+  .sec-wrap {
+    cursor: pointer;
+  }
+
+  .justify-center {
+    justify-content: center;
+  }
+
+  li.nav-item.active {
+    background: #8badb8;
+    color: #fff;
+    border-radius: 6px;
+    box-shadow: 0px 0px 8px 2px #cecece;
+  }
+
+  a.nav-link.btn {
+    font-weight: 500;
+  }
+
+  .nav-tabs {
+    border-bottom: unset;
+    padding: unset;
+  }
+
+  li.nav-item {
+    cursor: pointer;
+  }
+
+  #addnew-page {
+    .modal-dialog {
+      all: initial;
+    }
+    .modal-content {
+      all: initial;
+    }
+
+    .mat-card {
+      max-height: 90%;
+     margin: 2% 20% 0 20%;
+      border: none !important;
+      transition: none !important;
+      box-shadow: none !important;
+      .mat-card-content {
+        // overflow: auto;
+        // max-height: calc(100vh - 170px);
+        height: calc(100% - 100px);
+        overflow-x: hidden;
+      }
+      .mat-card-body {
+        overflow-y: unset;
+      }
+      .mat-card-actions {
+        text-align: right;
+      }
+    }
+  }
+  #edit-page {
+    .modal-dialog {
+      all: initial;
+    }
+    .modal-content {
+      all: initial;
+    }
+    .modal-backdrop {
+      display:none;
+    }
+    .mat-card {
+      max-height: 90%;
+      margin: 2% 20% 0 20%;
+      .mat-card-content {
+        // overflow: auto;
+        // max-height: calc(100vh - 170px);
+        height: calc(100% - 100px);
+        overflow-x: hidden;
+      }
+      .mat-card-body {
+        overflow-y: unset;
+      }
+      .mat-card-actions {
+        text-align: right;
+      }
+    }
+  }
+  .searchBoxx{
+    min-width: 15%;
+    width: 70%;
+    padding: 10px;
+    padding-left: 5px;
+    margin: 10px;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-radius: 8px !important;
+  }
+  .example-button-container {
+    // width: 14%;
+    margin-right: 4px;
+  }
+  .fixActionRow {
+    height: 100%;
+    display: flex !important;
+    flex-direction: column;
+  }

@@ -1,0 +1,68 @@
+<div [class.dialog-canvas]="from!=='preview'">
+    <div 
+    [ngClass]="field?.class"
+    [ngCustomStyle]="customStyle"
+    [class.h-100-w-100]="true"
+    [existingStyles]="field?.style">
+        <ng-container *ngFor="let childField of field?.value; let i = index">
+    
+            <app-general-components-renderer 
+            *ngIf="field?.addTitle && childField.type=='matDialogTitle'"
+            mat-dialog-title
+            [class.containers]="from!=='preview'"  
+            [controls]="childField.value"
+            [droppable]="from!=='preview'"
+            [ngCustomStyle]="customStyleTitle"
+            [containerStyle]="customStyleTitleFlex"
+            [containerExistingStyles]="field?.styleTitle"
+            [containerClass]="field.classTitle"
+            (controlDropped)="onDrop($event, i)"
+            [viewport]="viewport">
+            </app-general-components-renderer>
+    
+            <app-general-components-renderer 
+            *ngIf="field?.addContent && childField.type=='matDialogContent'"
+            mat-dialog-content
+            [class.h-100-w-100]="true"
+            [class.containers]="from!=='preview'" 
+            [class.custom-dialog-content]="from!=='preview'" 
+            [controls]="childField.value"
+            [droppable]="from!=='preview'"
+            [ngCustomStyle]="customStyleContent"
+            [containerStyle]="customStyleContentFlex"
+            [containerExistingStyles]="field?.styleContent"
+            [containerClass]="field.classContent"
+            (controlDropped)="onDrop($event, i)"
+            [viewport]="viewport">
+            </app-general-components-renderer>
+    
+            <app-general-components-renderer 
+            *ngIf="!field?.addContent && childField.type=='matDialogContent'"
+            [class.containers]="from!=='preview'"
+            [class.h-100-w-100]="true" 
+            [controls]="childField.value"
+            [droppable]="from!=='preview'"
+            [ngCustomStyle]="customStyle"
+            [containerStyle]="customStyleFlex"
+            (controlDropped)="onDrop($event, i)"
+            [viewport]="viewport"
+            ></app-general-components-renderer>
+    
+            <app-general-components-renderer
+            *ngIf="field?.addActions && childField.type=='matDialogActions'"
+            mat-dialog-actions
+            [class.containers]="from!=='preview'" 
+            [align]="field.alignActions"
+            [controls]="childField.value"
+            [droppable]="from!=='preview'"
+            [ngCustomStyle]="customStyleActions"
+            [containerStyle]="customStyleActionsFlex"
+            [containerExistingStyles]="field?.styleActions"
+            [containerClass]="actionContainerClass"
+            [viewport]="viewport"
+            (controlDropped)="onDrop($event, i)"></app-general-components-renderer>
+    
+        </ng-container>
+    </div>
+</div>
+

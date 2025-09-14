@@ -1,0 +1,14 @@
+<form [formGroup]="borderForm">
+    <div class="container" fxLayout="column" fxFlex="100" fxLayoutAlign="space-between start">
+        <span class="name" class="mainHeading">Borders</span>
+        <div fxFlex="100" class="container" fxLayout="row" fxLayoutAlign="space-between center">
+
+                <app-border-selection-icons fxFlex="30" formControlName="selectedBorder" (blur)="onTouched()">
+                </app-border-selection-icons>
+            <div class="inputs" fxFlex="60" fxLayoutAlign="end center">
+                <app-border-input [formControl]="borderForm.get(borderForm.get('selectedBorder').value)">
+                </app-border-input>
+            </div>
+        </div>
+    </div>
+</form>

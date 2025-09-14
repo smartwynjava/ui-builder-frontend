@@ -1,0 +1,9 @@
+<form [formGroup]="angleForm">
+    <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+        <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Angle</mat-label>
+        <mat-icon class="icon" fxFlex="24" (click)="leftClick()">rotate_left</mat-icon>
+        <mat-icon class="icon" fxFlex="24" (click)="rightClick()">rotate_right</mat-icon>
+        <app-input-and-unit-select fxFlex="40" propertyName="angle" formControlName="angle">
+        </app-input-and-unit-select>
+    </div>
+</form>

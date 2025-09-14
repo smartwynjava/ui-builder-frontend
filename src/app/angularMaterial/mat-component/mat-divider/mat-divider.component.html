@@ -1,0 +1,15 @@
+<mat-divider  #divider1 [class.h-100-w-100]="true"
+    [attr.accesskey]="field?.accesskey"
+    [title]="field.title"
+    [lang]="field.lang"
+    [tabindex]="field.tabindex"
+    [dir]="field.dir"
+    [attr.dirname]="field.dirname"
+    [attr.form]="field.forForm"
+
+    [inset]="field.inset ?? false"
+    [verticle]="field.vertical ?? false"
+    [existingStyles]="field?.style"
+    [ngCustomStyle]="customStyle"
+    [ngClass]="field.class"
+    ></mat-divider>

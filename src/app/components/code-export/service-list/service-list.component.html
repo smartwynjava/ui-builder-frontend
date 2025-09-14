@@ -1,0 +1,7 @@
+<div fxFlex="65">
+    <mat-selection-list #list placeholder="Select Service"  [(ngModel)]="selectedServices" (selectionChange)="getService($event)" multiple>
+        <mat-list-option *ngFor="let service of serviceList" [value]="service" (click)="onClick($event, service)"  >
+        {{ service?.name }}
+        </mat-list-option>
+    </mat-selection-list>
+</div>

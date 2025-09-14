@@ -1,0 +1,184 @@
+<mat-tab *ngIf="service.checkNgIFPresent(field,'ngIF')"
+#tab1
+[label]="field?.textLabel"
+[disabled]="field.disabled"
+[class.fxflexfillClass]="applyFxFlexFillMap[field.id]"
+[ngCustomStyle]="{
+  'overflow':field?.overflow,
+  'min-width.px': field?.minWidth,
+  'max-width.px': field?.maxWidth,
+  'margin-left.px': field?.marginLeft,
+  'margin-top.px': field?.marginTop,
+  'margin-right.px': field?.marginRight,
+  'margin-bottom.px': field?.marginBottom,
+  'margin.px':field?.margin,
+  'padding-left.px': field?.paddingLeft,
+  'padding-top.px': field?.paddingTop,
+  'padding-right.px': field?.paddingRight,
+  'padding-bottom.px': field?.paddingBottom,
+  'padding.px':field?.padding,
+  'display': field?.display,
+  'cursor': field?.cursor,
+  'border': field?.border + ' ',
+  'border-radius': field.borderRadius,
+  'border-color': field?.borderColor + ' ',
+  'border-width.px': field?.borderWidth,
+  'border-style': field?.borderStyle + ' ',
+  'background': field?.background + ' ',
+  'background-color': field?.backgroundcolor + ' ',
+  'background-image': field?.backgroundimage + ' ',
+  'background-size': field?.backgroundsize + ' ',
+  'background-repeat': field?.backgroundrepeat + ' ',
+  'background-attachment': field?.backgroundattachment + ' ',
+  'background-postion': field?.backgroundposition + ' ',
+  'height.px': field.height,
+  'min-height.px': field?.minHeight,
+  'max-height.px': field?.maxHeight,
+  'font-style': field.fontStyle,
+  'font-size.px': field?.fontSize,
+  'color': field?.fontColor,
+  'text-align': field.textAlign,
+  'font-family':field?.fontFamily
+}"
+[existingStyles]="field?.style"
+>  
+    <ng-template mat-tab-label *ngIf="field?.textLabel?.length<=0">
+    <div 
+    ngxDroppable="builder-design" 
+    [model]="field?.value[0]?.value"
+    [ngClass]="{'dnd-container':preview,'fxflexfillClass': applyFxFlexFillMap[field.id]}"
+    (drop)="onDrop($event)"
+    (click)="selectControl(field)"
+    direction="mixed"
+    fxGrow="0"
+    >    
+        <div *ngFor="let controlField of field?.value[0]?.value; let i = index" 
+        ngxDraggable
+        [dropZones]="['builder-design']"
+        [model]="controlField"
+        (click)="selectControl(controlField)"
+        [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}"
+        [moves]="from!=='preview'"
+        fxGrow="0"
+        >
+
+        <div *ngIf="from!=='preview'"
+        [ngClass]="{'field-selected': resize[controlField.id]}"
+        class="rectangle"
+        mwlResizable
+        [enableGhostResize]="true"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+        <div [ngClass]="{'resize-handle-top': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-left': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-right': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-bottom': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField.id] }">
+        </div>
+        <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+        </div>
+        <!-- *ngIf="from !== 'preview'" -->
+        <div class="edit" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="deleteGridControl(controlField)">
+            <i class="fa fa-trash fa-lg"></i>
+            </a>
+        </div>
+        </div>
+        <div *ngIf="from==='preview'"
+        >
+        <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+        </div>
+        <!-- *ngIf="from !== 'preview'" -->
+        <div class="edit" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="deleteGridControl(controlField)">
+            <i class="fa fa-trash fa-lg"></i>
+            </a>
+        </div>
+        </div>
+        </div>
+    </div>
+    </ng-template>
+    <ng-template matTabContent>
+    <div
+    ngxDroppable="builder-design" 
+    [model]="field?.value[1]?.value"
+    [ngClass]="{'dnd-container':preview,'fxflexfillClass': applyFxFlexFillMap[field.id]}"
+    (drop)="onDrop($event)"
+    (click)="selectControl(field)"
+    direction="mixed"
+    fxGrow="0"
+    >    
+        <div *ngFor="let controlField of field?.value[1]?.value; let i = index" 
+        ngxDraggable
+        [dropZones]="['builder-design']"
+        [model]="controlField"
+        (click)="selectControl(controlField)"
+        [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}"
+        [moves]="from!=='preview'"
+        fxGrow="0"
+        >
+
+        <div *ngIf="from!=='preview'"
+        [ngClass]="{'field-selected': resize[controlField.id]}"
+        class="rectangle"
+        mwlResizable
+        [enableGhostResize]="true"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+        <div [ngClass]="{'resize-handle-top': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-left': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-right': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-bottom': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField.id] }">
+        </div>
+        <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+        </div>
+        <!-- *ngIf="from !== 'preview'" -->
+        <div class="edit" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="deleteGridControl(controlField)">
+            <i class="fa fa-trash fa-lg"></i>
+            </a>
+        </div>
+        </div>
+        <div *ngIf="from==='preview'">
+        <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+        </div>
+        <!-- *ngIf="from !== 'preview'" -->
+        <div class="edit" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="deleteGridControl(controlField)">
+            <i class="fa fa-trash fa-lg"></i>
+            </a>
+        </div>
+        </div>
+        </div>
+    </div>
+    </ng-template>
+
+ 
+  
+  
+</mat-tab>

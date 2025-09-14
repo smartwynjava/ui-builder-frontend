@@ -1,0 +1,180 @@
+<h1 mat-dialog-title><strong>{{data.property?.label}}</strong></h1>
+<mat-dialog-content fxLayout="row" fxLayoutGap="16px" style="margin: 0 ; padding: 0; ">
+
+    <form fxFlex [formGroup]="variableForm">
+      <div *ngIf="variableForm?.value.expressionOrVariable === 'variable' ">
+
+      <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="30px">
+        <mat-form-field style="width: 450px; display: block;">
+          <mat-label>Select Variable</mat-label>
+          <mat-select formControlName="variable" (selectionChange)="selectVariable()">
+            <mat-option *ngFor="let variable of variableData" [value]="variable.id">
+              {{ variable?.variableName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+
+
+
+      <div *ngIf="dataSourceData">
+        <h4>Select Node:</h4>
+        <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="example-tree">
+          <mat-tree-node *matTreeNodeDef="let node" 
+            matTreeNodeToggle (click)="currentSelectedNode(node, $event)">
+            <li [ngClass]="{'mat-tree-node': true,'mat-tree-node-leaf':true,'selected-node': currentSelectedNodeValue == node}">
+              <!-- use a disabled button to provide padding for tree leaf -->
+              <!-- <button mat-icon-button disabled></button> -->
+              
+              <span [matTooltip]="node.value | json"
+                *ngIf="!(node.valueType === 'string' || node.valueType === 'number' || node.valueType === 'boolean' || node.valueType==='date' || node.valueType==='serviceVariable' || node.valueType==='restApi')">
+                {{ node.name }}
+              </span>
+
+              <span [matTooltip]="node.value | json"
+                *ngIf="node.valueType === 'string' || node.valueType === 'number' || node.valueType === 'boolean' || node.valueType==='date' || node.valueType==='serviceVariable' || node.valueType==='restApi'">
+                <mat-icon style="font-size: 10px;">
+                  stop
+                </mat-icon>
+                {{ node.name }}: {{node.value}}
+              </span>
+              <!-- - {{node.value | json}} -->
+            </li>
+          </mat-tree-node>
+          <!-- This is the tree node template for expandable nodes -->
+          <mat-nested-tree-node *matTreeNodeDef="let node; when: hasChild" (click)="currentSelectedNode(node, $event)" >
+            <li>
+              <!-- (click)="selectNode(node)" -->
+              <div [ngClass]="{'mat-tree-node': true,'mat-tree-node-leaf':true,'selected-node': currentSelectedNodeValue == node}">
+                <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'toggle ' + node.name">
+                  <mat-icon class="mat-icon-rtl-mirror">
+                    {{ treeControl.isExpanded(node) ? "expand_more" : "chevron_right" }}
+                  </mat-icon>
+                </button>
+                <span [matTooltip]="node.value | json">
+                  {{ node.name }}
+                </span>
+                <!-- {{ node.name }} - {{node.value | json}} -->
+              </div>
+              <ul [class.example-tree-invisible]="!treeControl.isExpanded(node)">
+                <ng-container matTreeNodeOutlet></ng-container>
+              </ul>
+            </li>
+          </mat-nested-tree-node>
+        </mat-tree>
+      </div>
+      <mat-error *ngIf="selectNodeError.error">
+        {{ selectNodeError?.msg }}
+      </mat-error>
+      <!-- <div *ngIf="variableForm.value.option === 'dbVariable'">
+          <select class="form-control" formControlName="selectedApiUrl">
+            <option value="" selected style="display: none;">
+              select api url
+            </option>
+            <option value="project/28">project/28</option>
+          </select>
+          <div class="d-flex justify-content-between mtb-13">
+            <select class="form-control" formControlName="requestMethod">
+              <option value="get">Get</option>
+            </select>
+            <button class="blue-bg btn-custom white-t create-page-btn" (click)="getSelectedApiResponse()">
+              Apply
+            </button>
+          </div>
+        </div>
+        <div class="db-content" *ngIf="variableForm.value.option === 'serviceVariable'">
+          <select class="form-control" *ngIf="serviceFileList.length" (change)="onserviceFileSelect()"
+            formControlName="serviceName">
+            <option value="" selected style="display: none;">select service</option>
+            <option *ngFor="let serviceData of serviceFileList" [ngValue]="serviceData">{{ serviceData?.fileName }}
+            </option>
+          </select>
+          <select class="form-control" *ngIf="methodList.length" formControlName="methodName" (change)="selectMethod()">
+            <option value="" selected style="display: none;">select method</option>
+            <option *ngFor="let methodData of methodList" [ngValue]="methodData">{{ methodData?.methodName }}</option>
+          </select>
+          <div formArrayName="parameter" *ngFor="
+              let item of variableForm.get('parameter')['controls'];
+              let i = index
+            ">
+            <div [formGroupName]="i">
+              <div class="row">
+                <div class="col-md-6">
+                  {{ item?.value?.parameterName }}
+                </div>
+                <div class="col-md-6">
+                  <input class="form-control" formControlName="parameterValue" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+     </div>
+     <div *ngIf="variableForm?.value.expressionOrVariable === 'expression' ">
+        <app-expression-input fxFlex formControlName="expressionValue" [variables]="variableData"></app-expression-input>
+     </div>
+
+  </form>
+  <div fxLayout="column" fxLayoutAlign="start center" >
+
+  <div class="space-btw">
+    <form [formGroup]="variableForm">
+      <mat-button-toggle-group name="fontStyle" formControlName="expressionOrVariable" class="space-btw" aria-label="Font Style">
+        <mat-button-toggle value="expression">Use Expression</mat-button-toggle>
+        <mat-button-toggle value="variable">Use Variable</mat-button-toggle>
+      </mat-button-toggle-group>
+    </form>
+
+  </div>
+  <div *ngIf="(currentSelectedNodeValue || piped) && variableForm?.value.expressionOrVariable==='variable' " fxFlex='25'>
+    <div fxLayout="row" fxLayoutAlign="start center" >
+      <form [formGroup]="pipesForm">
+        <div fxLayout="row" fxLayoutAlign="start start" >
+            <h6 style="float: left; margin-top: 15px;">Add Pipe</h6>
+            <h6><button mat-button style="float: right;" mat-icon-button color="accent" (click)="addPipes('')">
+              <mat-icon>add</mat-icon>
+            </button>
+
+            </h6>
+        </div>
+          
+        <div fxLayout="row" fxLayoutAlign="start start" >
+            <div formArrayName="pipes"
+              *ngFor="let item of pipesForm.get('pipes')['controls'];let i = index">
+              <div [formGroupName]="i" fxLayout="row wrap">
+                <div fxLayout="row" fxLayoutAlign="start center" >
+                <mat-form-field fxFlex="4" style="float: left; width:195px">
+                  <mat-label>Pipe#{{i+1}}</mat-label>
+                  <input matInput formControlName="pipeName" />
+                </mat-form-field>
+                <button style="float: right;" mat-button *ngIf="pipesForm.value.pipes.length > 0"  mat-icon-button color="accent" (click)="removePipes(i)">
+                  <mat-icon>close</mat-icon>
+                </button>
+               
+                </div>
+              </div>
+            </div>
+            
+        </div>
+
+      </form>
+        <!-- <input matInput placeholder="capitilize : input1"/> -->
+        <!-- <button mat-outline-button><mat-icon>add</mat-icon></button> -->
+      
+    </div>
+  </div>
+  </div>
+</mat-dialog-content>
+<div class="spacer"></div>
+<mat-dialog-actions class="fc-text-right" align="end">
+  <button color="accent" mat-raised-button (click)="closeModal()">Cancel</button>
+  <button color="primary" mat-raised-button (click)="actionFunction()"  *ngIf="variableForm?.value.expressionOrVariable==='variable'"
+   [disabled]="!currentSelectedNodeValue" id="add-new-variable">
+    <i class="fa fa-refresh fa-spin" *ngIf="disableButton"></i>Save
+  </button>
+  <button color="primary" mat-raised-button (click)="actionFunction()" *ngIf="variableForm?.value.expressionOrVariable==='expression'"
+   [disabled]="!variableForm?.value.expressionValue" id="add-new-variable">
+    <i class="fa fa-refresh fa-spin" *ngIf="disableButton"></i>Save
+  </button>
+</mat-dialog-actions>

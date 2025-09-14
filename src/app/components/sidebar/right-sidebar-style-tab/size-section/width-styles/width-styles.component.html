@@ -1,0 +1,7 @@
+<div [formGroup]="propertyForm" fxLayout="column" fxLayoutGap="5px">
+    <div *ngFor="let prop of propArray" fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="35" style="font-size: 10px; font-weight: 600;">{{prop.label}}</mat-label>
+        <app-input-and-unit-select fxFlex="50" [formControlName]="prop.control">
+        </app-input-and-unit-select>
+    </div>
+</div>

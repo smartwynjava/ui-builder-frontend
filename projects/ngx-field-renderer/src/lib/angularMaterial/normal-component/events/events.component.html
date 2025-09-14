@@ -1,0 +1,51 @@
+<mat-form-field class="demo-full-width margin-top">
+  <mat-label [uiHelp]="field.toolTip">{{ field.label }}</mat-label>
+  <mat-select-trigger *ngIf="field?.matSelectTrigger">{{
+    field?.matSelectTrigger
+  }}</mat-select-trigger>
+  <mat-select
+    #select1
+    [title]="field.title ? field.title : ''"
+    [placeholder]="field.label"
+    [(ngModel)]="selectedFunction"
+    (selectionChange)="selectFunction()"
+  >
+    <mat-option *ngFor="let function of functions; let i = index" [value]="function">
+      {{function.name}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+<form *ngIf="selectedFunction" [formGroup]="functionInfoForm">
+  <div *ngFor="let argument of selectedFunction.arguments; let i = index">
+    <div>
+      <div>
+        <mat-form-field>
+          <mat-label>{{ argument.name }}</mat-label>
+          <input
+            matInput
+            [formControlName]="argument.name"
+            (change)="argumentValueChange(argument.name, i)"
+            placeholder="Enter the value"/>
+        </mat-form-field>
+      </div>
+      <div fxLayout="row">
+        <mat-form-field>
+          <mat-label>Argument Type</mat-label>
+          <input
+            matInput
+            readonly
+            [value]="returnType(argument?.type?.basicName)"
+          />
+        </mat-form-field>
+        <mat-checkbox
+          style="margin-top: 14px; margin-left: -78px"
+          [checked]="isOptional(argument.text)"
+          [disabled]="true"
+        >
+          Optional?
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+</form>

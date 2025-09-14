@@ -1,0 +1,21 @@
+<div fxLayout="row" fxLayoutAlign="start center">
+  <button
+    fxFlex="100"
+    mat-raised-button
+    [matTooltipDisabled]="field.matTooltipDisabled"
+    [matTooltipHideDelay]="field.matTooltipHideDelay"
+    [matTooltip]="field.matTooltip"
+    [matTooltipPosition]="field.matTooltipPosition"
+    [attr.matTooltipPositionAtOrigin]="field.matTooltipPositionAtOrigin"
+    [matTooltipShowDelay]="field.matTooltipShowDelay"
+    [matTooltipClass]="field.matTooltipClass"
+    [matTooltipTouchGestures]="field.matTooltipTouchGestures"
+    [attr.aria-label]="field.ariaLabel"
+    [attr.aria-labelledby]="field.ariaLabelledby"
+    [ngCustomStyle]="customStyle"
+    [existingStyles]="field?.style"
+    [ngClass]="field.class"
+  >
+    {{ field.label }}
+  </button>
+</div>

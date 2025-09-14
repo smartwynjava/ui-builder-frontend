@@ -1,0 +1,123 @@
+<mat-table-ext
+    [columns] = "columns"
+    [dataSource] = "dataSource" 
+    [loadingIndicator] = "field.loadingIndicator"
+    [sorting] = "field.sorting"
+    [enableDelete] = "field.enableDelete"
+    [showFooterRow] = "field.showFooterRow"
+    [stickyHeader] = "field.stickyHeader"
+    [stickyFooter] = "field.stickyFooter"
+    [globalSearch] = "field.globalSearch"
+    [scrollbarH] = "field.scrollbarH"
+    [tableHeight] = "field.tableHeight"
+    [tableWidth] = "field.tableWidth"
+
+    [columnHidable] = "field.columnHidable"
+    [columnPinnable] = "field.columnPinnable"
+    [columnResizable] = "field.columnResizable"
+    [dndColumns] = "field.dndColumns"
+    [columnFilter] = "field.columnFilter"
+
+    [showPaginator] = "field.showPaginator"
+    [showFirstLastButtons] = "field.showFirstLastButtons"
+    [pageSizeOptions] = "field.pageSizeOptions"
+
+    [expandRows] = "field.expandRows"
+    [expansionTemplateRef] = "field.expansionTemplateRef ? dndRowExpansionTemplate: undefined"
+
+    [multiRowSelection] = "field.multiRowSelection"
+    [rowSelection] = "field.rowSelection"
+
+    [showToolbar] = "field.showToolbar"
+    [toolbarTitle] = "field.toolbarTitle"
+    [toolbarHeight] = "field.toolbarHeight"
+    [exportButtonEnable] = "field.exportButtonEnable"
+    [toolbarTemplateRef] = "field?.toolbarTemplateRef ? dndToolbarTemplate: undefined"
+
+    [rowHover] = "field.rowHover"
+    [stripedRows] = "field.stripedRows"
+    
+    [inlineRowEditing] = "field.inlineRowEditing"
+    [inlineEditingTemplateRef] = "field?.inlineEditingTemplateRef ? dndInlineEditingTemplate : undefined"
+    [inCellEditing] = "field.inCellEditing"
+    [cellEditingTemplateRef] = "field?.cellEditingTemplateRef ? dndCellEditingTemplate:undefined"
+    [popupRowEditing] = "field.popupRowEditing"
+
+    [ngCustomStyle] = "customStyle"
+    [existingStyles] = "field?.style"
+    [ngClass] = "field.class"
+
+    *ngIf="service.checkNgIFPresent(field,'ngIF')"
+    #[{{field.templateRef}}]
+    [title] = "field.title"
+    [name] = "field.customName"
+    [attr.accesskey] = "field?.accesskey"
+    [dir] = "field.dir"
+    [attr.form] = "field.forForm"
+    [tabindex] = "field.tabindex"
+    [lang] = "field.lang"
+    [translate] = "field.translate"
+    [spellcheck] = "field.spellcheck"
+    [direction] = "field.direction"
+>
+</mat-table-ext>
+<ng-template #dndCellTemplate let-row="row" let-index="index" let-column="column" style="height:fit-content">
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+        [tableField]="field" [column]="column" [rowIndex]="index" [preview]="from"
+        (controlDropped)="addControlsInField($event)"
+        [templateRef]="'cellTemplateRef'"
+        [componentToChange]="'column'"
+        [viewport]="viewport"
+        [scopeVariables]="{'row': row, 'column':column, 'index':index}">
+    </app-table-custom-components-renderer>
+</ng-template>
+<ng-template #dndHeaderTemplate let-column="data" style="height:fit-content">
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+        [tableField]="field" [column]="column" [preview]="from"
+        (controlDropped)="addControlsInField($event)"
+        [templateRef]="'headerTemplateRef'"
+        [scopeVariables]="{'column': column}"
+        [componentToChange]="'column'"
+        [viewport]="viewport"
+        >
+    </app-table-custom-components-renderer>
+</ng-template>
+<ng-template #dndToolbarTemplate>
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+    [tableField]="field" [preview]="from"
+    (controlDropped)="addControlsInField($event)"
+    [templateRef]="'toolbarTemplateRef'"
+    [componentToChange]="'table'"
+    [viewport]="viewport"
+    ></app-table-custom-components-renderer>
+</ng-template>
+<ng-template #dndRowExpansionTemplate let-row="row" let-index="index">
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+    [tableField]="field" [preview]="from"
+    (controlDropped)="addControlsInField($event)"
+    [templateRef]="'expansionTemplateRef'"
+    [componentToChange]="'table'"
+    [viewport]="viewport"
+    [scopeVariables]="{'row': row, 'index': index}">
+    ></app-table-custom-components-renderer>
+</ng-template>
+<ng-template #dndInlineEditingTemplate let-row="data.row" let-column="data.column" let-updateData="data.updateFunc">
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+    [tableField]="field" [preview]="from"
+    (controlDropped)="addControlsInField($event)"
+    [templateRef]="'inlineEditingTemplateRef'"
+    [componentToChange]="'table'"
+    [viewport]="viewport"
+    [scopeVariables]="{'row': row, 'column': column}">
+</app-table-custom-components-renderer>
+</ng-template>
+<ng-template #dndCellEditingTemplate let-row="data.row" let-column="data.column" let-updateData="data.updateFunc">
+    <app-table-custom-components-renderer [ngClass]="{'table-custom-component-renderer': from!=='preview'}"
+    [tableField]="field" [preview]="from"
+    (controlDropped)="addControlsInField($event)"
+    [templateRef]="'cellEditingTemplateRef'"
+    [componentToChange]="'table'"
+    [viewport]="viewport"
+    [scopeVariables]="{'row': row, 'column': column}">
+    </app-table-custom-components-renderer>
+</ng-template>

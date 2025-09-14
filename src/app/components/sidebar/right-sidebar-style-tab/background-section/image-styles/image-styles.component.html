@@ -1,0 +1,44 @@
+<div fxLayout="column" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayout="row" >
+        <mat-label fxFlex="25" class="mainHeading">Image</mat-label>
+        <input class="imageInput" fxFlex="75" [(ngModel)]="backgroundImage" (ngModelChange)="changeVal($event,'backgroundImage')">
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Size</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="backgroundSize" (styleOutput)="setBgImageSizeProp($event)">
+        </app-toggle-button-selection>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="end center">
+        <div [formGroup]="bgSizeForm" fxFlex="75"  fxLayout="row" fxLayoutAlign="space-between center">
+            <div fxLayout="column" fxFlex="47">
+                <app-input-and-unit-select formControlName="bgWidth"></app-input-and-unit-select>
+                <mat-label class="subHeading">Width</mat-label>
+            </div>
+            <div fxLayout="column" fxFlex="47">
+                <app-input-and-unit-select formControlName="bgHeight"></app-input-and-unit-select>
+                <mat-label class="subHeading">Height</mat-label>
+            </div>
+        </div>
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <div class="bgPosition">
+        <mat-label fxFlex="20" class="mainHeading positionHeading">Position</mat-label>
+        <app-position-property-menu fxFlex="80" [value]="backgroundPositionValue" (styleOutput)="changeVal($event,'backgroundPosition')">
+        </app-position-property-menu>
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Tile</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="backgroundRepeat"
+            (styleOutput)="changeVal($event,'backgroundRepeat')">
+        </app-toggle-button-selection>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Fixed</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="backgroundAttachment"
+            (styleOutput)="changeVal($event,'backgroundAttachment')">
+        </app-toggle-button-selection>
+    </div>
+
+</div>

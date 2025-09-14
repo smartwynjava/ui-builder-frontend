@@ -1,0 +1,98 @@
+<div [formGroup]="typoFormGroup" class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Font</mat-label>
+        <div fxFlex="75">
+            <app-option-selection [property]="fontFamily" (styleOutput)="changeVal($event,'fontFamily')">
+            </app-option-selection>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Weight</mat-label>
+        <div fxFlex="75">
+            <app-option-selection [property]="fontWeight" (styleOutput)="changeVal($event,'fontWeight')">
+                </app-option-selection>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center" fxLayout="row">
+        <mat-label fxFlex="25" class="mainHeading">Size</mat-label>
+        <app-input-and-unit-select fxFlex="25" formControlName="fontSize"></app-input-and-unit-select>
+        <mat-label fxFlex="22" class="mainHeading" style="margin-left: auto;">Height</mat-label>
+        <app-input-and-unit-select fxFlex="25" formControlName="lineHeight"></app-input-and-unit-select>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Color</mat-label>
+        <app-color-picker fxFlex="75" formControlName="fontColor">
+        </app-color-picker>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Align</mat-label>
+        <app-toggle-button-selection fxFlex="75" [property]="textAlign"
+            (styleOutput)="changeVal($event,'textAlign')">
+        </app-toggle-button-selection>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="space-between baseline">
+        <mat-label fxFlex="25" class="mainHeading">Style</mat-label>
+        <div fxFlex="75" fxLayout="row" fxLayoutAlign="space-between">
+            <div fxFlex="32" fxLayout="column">
+                <app-toggle-button-selection [property]="fontStyle" (styleOutput)="changeVal($event,'fontStyle')">
+                </app-toggle-button-selection>
+                <mat-label class="subHeading">Italicize</mat-label>
+            </div>
+            <div fxFlex="64" fxLayout="column">
+                <app-toggle-button-selection [property]="decoration" (styleOutput)="changeVal($event,'textDecoration')">
+                </app-toggle-button-selection>
+                <mat-label class="subHeading">Decoration</mat-label>
+            </div>
+        </div>
+    </div>
+    <div class="showMoreContainer" (click)="showOrHideProps()">
+        <mat-icon>{{showProps?'arrow_drop_down':'arrow_right'}}</mat-icon> <span> More type options</span>
+    </div>
+    <div *ngIf="showProps" fxLayout="column" fxLayoutGap="5px">
+        <div fxFlex="100" fxLayout="row" fxLayoutGap="3px">
+            <div fxLayout="column" fxFlex="35">
+                <app-input-and-unit-select formControlName="letterSpacing"></app-input-and-unit-select>
+                <mat-label class="subHeading">Letter spacing</mat-label>
+            </div>
+            <div fxLayout="column" fxFlex="35">
+                <app-input-and-unit-select formControlName="textIndent"></app-input-and-unit-select>
+                <mat-label class="subHeading">Text indent</mat-label>
+            </div>
+            <div fxLayout="column" fxFlex="25">
+                <app-input-and-unit-select formControlName="columnCount" propertyName="columnCount"></app-input-and-unit-select>
+                <mat-label class="subHeading">Columns</mat-label>
+            </div>
+            <mat-icon class="columnPropIcon" [class.menuOpened]="isMenuOpenedColumn" (click)="openMenuPanel($event,'column')">
+                more_horiz</mat-icon>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-between">
+            <div fxLayout="column" fxFlex="60">
+                <app-toggle-button-selection [property]="textTransform" (styleOutput)="changeVal($event,'textTransform')">
+                </app-toggle-button-selection>
+                <mat-label class="subHeading">Capitalize</mat-label>
+            </div>
+            <div fxLayout="column" fxFlex="30">
+                <app-toggle-button-selection [property]="direction" (styleOutput)="changeVal($event,'direction')">
+                </app-toggle-button-selection>
+                <mat-label class="subHeading">Direction</mat-label>
+            </div>
+        </div>
+        <div fxFlex="100" fxLayoutAlign="start center">
+            <mat-label fxFlex="25" class="mainHeading">Breaking</mat-label>
+            <div fxFlex="75">
+                <app-option-selection [property]="whiteSpace" (styleOutput)="changeVal($event,'whiteSpace')">
+                </app-option-selection>
+            </div>
+        </div>
+        <mat-divider style="margin: 5px 0px;"></mat-divider>
+        <app-text-shadow-styles [value]="textShadow" (styleOutput)="changeVal($event,'textShadow')"></app-text-shadow-styles>
+
+    </div>
+</div>
+<div #menuItem style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+    [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="closeMenu()">
+    <div class="matMenuContainer" (click)="$event.stopPropagation()">
+        <app-text-column-styles [properties]="textColumnProps" (styleOutput)="changeVal($event)"></app-text-column-styles>
+    </div>
+</mat-menu>

@@ -1,0 +1,230 @@
+<mat-expansion-panel *ngIf="service.checkNgIFPresent(field,'ngIF')" [hideToggle]="field.hideToggle"
+  [displayMode]="field.displayMode" [togglePosition]="field.togglePosition" [dir]="field.dir"
+  [expanded]="field.expanded" [disabled]="field.disabled" [hidden]="field.hidden" [title]="field.title? field.title: ''"
+  [dirname]="field.dirname" [autofocus]="field.autofocus" [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex" [spellcheck]="field.spellcheck" [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style" [ngClass]="field?.class" [class.dnd-container-no-space]="preview"
+  [class.h-100-w-100]="true" [translate]="field.translate" [draggable]="field.draggable">
+  <!-- header -->
+  <mat-expansion-panel-header [ngCustomStyle]="customStylePanelHeader" [existingStyles]="field?.stylePanelHeader"
+    [ngClass]="field.classPanelHeader" [accesskey]="field.accesskey">
+    <mat-panel-title [ngCustomStyle]="customStylePanelTitle" [existingStyles]="field?.stylePanelTitle"
+      [ngClass]="field.classPanelTitle" *ngIf="field.matPanelTitle || field?.addCustomTitle">
+      <ng-container *ngIf="!field?.addCustomTitle">
+        {{field.matPanelTitle}}
+      </ng-container>
+      <ng-container *ngIf="field?.addCustomTitle">
+        <div ngxDroppable="builder-design" [model]="field.value[2].value[0].value" [ngCustomStyle]="customStylePanelTitleFlex"
+          (drop)="onDrop($event, 2,'title')" direction="mixed" [ngClass]="{'dnd-container1':preview}">
+          <div *ngFor="let controlField of field?.value[2]?.value[0]?.value; let i = index" ngxDraggable
+            [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+            (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+            [moves]="from!=='preview'"  [ngCustomStyle]="childCustomStyleTitle[controlField.id]">
+            <div
+              [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+              mwlResizable (contextmenu)="onRightClick($event,controlField)"
+              [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+              (resizeEnd)="onResizeEnd($event, controlField)">
+              <div
+                [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+              </div>
+              <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+                [sizeViewport]="sizeViewport">
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </mat-panel-title>
+    <mat-panel-description [ngCustomStyle]="customStylePanelDescription" [existingStyles]="field?.stylePanelDescription"
+      [ngClass]="field.classPanelDescription" *ngIf="field.matPanelDescription || field?.addCustomDescription">
+      <ng-container *ngIf="!field?.addCustomDescription">
+        {{field.matPanelDescription}}
+      </ng-container>
+      <ng-container *ngIf="field?.addCustomDescription">
+        <div ngxDroppable="builder-design" [model]="field.value[2].value[1].value" [ngCustomStyle]="customStylePanelDescriptionFlex"
+          (drop)="onDrop($event, 2,'description')" direction="mixed" [ngClass]="{'dnd-container1':preview}">
+          <div *ngFor="let controlField of field.value[2].value[1].value; let i = index" ngxDraggable
+            [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+            (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+            [moves]="from!=='preview'"  [ngCustomStyle]="childCustomStyleDescription[controlField.id]">
+            <div
+              [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+              mwlResizable (contextmenu)="onRightClick($event,controlField)"
+              [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+              (resizeEnd)="onResizeEnd($event, controlField)">
+              <div
+                [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+              </div>
+              <div
+                [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+                mwlResizeHandle
+                [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+              </div>
+              <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+                [sizeViewport]="sizeViewport">
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+  <!-- header ends-->
+  <!-- content -->
+  <ng-container *ngIf="field.lazyRendering">
+    <ng-template matExpansionPanelContent>
+      <div ngxDroppable="builder-design" [model]="field.value[0].value" (drop)="onDrop($event, 0)"
+        direction="mixed" [class.dnd-container-no-space]="preview" [ngCustomStyle]="customStyleFlex">
+
+        <div *ngFor="let controlField of field.value[0].value; let i = index" ngxDraggable
+          [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+          (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="from!=='preview'"
+          [ngCustomStyle]="childCustomStyleContent[controlField.id]">
+          <div
+            [ngClass]="{'h-100-w-100': true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+            mwlResizable (contextmenu)="onRightClick($event,controlField)"
+            [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+            (resizeEnd)="onResizeEnd($event, controlField)">
+            <div
+              [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+            <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+              [sizeViewport]="sizeViewport">
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ng-container>
+
+  <ng-container *ngIf="!field.lazyRendering">
+    <div ngxDroppable="builder-design" [model]="field.value[0].value" (drop)="onDrop($event, 0)"
+        direction="mixed" [class.dnd-container-no-space]="preview" [ngCustomStyle]="customStyleFlex">
+
+        <div *ngFor="let controlField of field.value[0].value; let i = index" ngxDraggable
+          [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+          (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="from!=='preview'"
+          [ngCustomStyle]="childCustomStyleContent[controlField.id]">
+          <div
+            [ngClass]="{'h-100-w-100': true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+            mwlResizable (contextmenu)="onRightClick($event,controlField)"
+            [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+            (resizeEnd)="onResizeEnd($event, controlField)">
+            <div
+              [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+            <div
+              [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+              mwlResizeHandle
+              [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+            <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+              [sizeViewport]="sizeViewport">
+            </div>
+          </div>
+        </div>
+      </div>
+  </ng-container>
+  <!-- content ends-->
+  <!-- row action -->
+  <mat-action-row [ngCustomStyle]="customStylePanelActions" [existingStyles]="field?.stylePanelActions"
+    [ngClass]="field.classPanelActions" style="width:100%;">
+    <div ngxDroppable="builder-design" [model]="field.value[1].value" (drop)="onDrop($event, 1)" direction="mixed" [ngCustomStyle]="customStylePanelActionsFlex"
+      [ngClass]="{'dnd-container-action-row':preview}">
+
+      <div *ngFor="let controlField of field.value[1].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (contextmenu)="onRightClick($event,controlField)"
+        [ngCustomStyle]="childCustomStyleActions[controlField.id]" (click)="selectControl(controlField)" [ngClass]="{'dnd-item':preview}" [moves]="from!=='preview'">
+        <div
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </mat-action-row>
+
+  <!-- row action ends-->
+
+</mat-expansion-panel>

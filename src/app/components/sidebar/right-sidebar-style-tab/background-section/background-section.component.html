@@ -1,0 +1,48 @@
+<div fxLayout="column" fxLayoutGap="5px">
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label class="mainHeading" matTooltip="Add a background image , gradiend, or overlay">Image & gradient
+        </mat-label>
+        <mat-icon class="addIcon" (click)="openMenuPanel($event)">add</mat-icon>
+    </div>
+    <app-drag-list-style [formControl]="backgroundStyleListCtrl" (openMenu)="openExisitingProp($event)"
+        (stateChange)="deleteOrHideProp($event)">
+    </app-drag-list-style>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Color</mat-label>
+        <app-color-picker fxFlex="75" [formControl]="backgroundColor">
+        </app-color-picker>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Clipping</mat-label>
+        <div fxFlex="75">
+            <app-option-selection [property]="backgroundClip" (styleOutput)="changeVal($event,'backgroundClip')">
+            </app-option-selection>
+        </div>
+    </div>
+</div>
+
+<div #menuItem style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+    [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="closeMenu()">
+    <div class="matMenuContainer" fxLayout="column" (click)="$event.stopPropagation()">
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">Type</mat-label>
+            <app-toggle-button-selection fxFlex="75" [property]="backgroundTypeSelection"
+                (styleOutput)="setBgType($event)">
+            </app-toggle-button-selection>
+        </div>
+        <mat-divider style="margin: 5px 0px;"></mat-divider>
+        <app-image-styles *ngIf="bgType=='image'" [properties]="imageStyles" (styleOutput)="updateImageStyles($event)">
+        </app-image-styles>
+        <app-linear-gradient-styles *ngIf="bgType=='linear'" [formControl]="linearStylesCtrl"></app-linear-gradient-styles>
+        <app-radical-gradient-styles *ngIf="bgType=='radical'" [formControl]="radicalStylesCtrl"></app-radical-gradient-styles>
+        <div *ngIf="bgType=='overlay'">
+            <div fxLayout="row" fxLayoutAlign="space-between center">
+                <mat-label fxFlex="25" class="mainHeading">Color</mat-label>
+                <app-color-picker fxFlex="75" [formControl]="colorOverlay">
+                </app-color-picker>
+            </div>
+        </div>
+    </div>
+</mat-menu>

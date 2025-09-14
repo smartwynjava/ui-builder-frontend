@@ -1,0 +1,12 @@
+@import "../../../../../../assets/scss/colors.scss";
+
+.droppable-container-column{
+    border: 0.5px dashed $accent-color;
+    display: block;
+    height: 250px;
+}
+.droppable-container-table{
+    border: 0.5px dashed $accent-color;
+    display: block;
+    height: 100px;
+}

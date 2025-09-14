@@ -1,0 +1,22 @@
+<div fxLayout="row" fxLayoutAlign="start center" style="height: '50px'">
+  <span style="margin-top: 5px; margin-left: 25px">
+    <div
+      fxFlex="100"
+      [matBadge]="field.matBadge"
+      [matBadgeSize]="field.matBadgeSize"
+      [matBadgeColor]="field.matBadgeColor"
+      [matBadgePosition]="field?.matBadgePosition"
+      [matBadgeOverlap]="field.matbadgeoverlap"
+      [attr.aria-label]="field.ariaLabel"
+      [attr.aria-labelledby]="field.ariaLabelledby"
+      [matBadgeDisabled]="field.disabled"
+      [matBadgeHidden]="field.matbadgehidden"
+      [ngClass]="field.class"
+      [hidden]="field.hidden"
+      [ngCustomStyle]="customStyle"
+      [existingStyles]="field?.style"
+    >
+      {{ field.label }}
+    </div>
+  </span>
+</div>

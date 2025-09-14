@@ -1,0 +1,23 @@
+<div fxLayout="column wrap" fxFlex="100">
+  <mat-label>{{field.label |titlecase}}</mat-label>
+  <mat-form-field class="select" appearance="standard" fxFlexAlign="auto">
+    <mat-label>Source type</mat-label>
+    <mat-select [formControl]="selectControl">
+      <mat-option *ngFor="let item of selectOptions" [value]="item">{{ item }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <button *ngIf="urlOrAsset==='Asset' && !selectedAsset" type="button" color="primary" fxFlexAlign="auto"
+    (click)="attachAsset()" mat-raised-button>Pick Image</button>
+  <mat-chip-list *ngIf="urlOrAsset==='Asset' && selectedAsset"  fxFlexAlign="auto">
+    <mat-chip color="primary" (click)="attachAsset()">
+      <span class="assetName">
+        {{selectedAsset.name}}
+      </span>
+      <button matChipRemove (click)="removeSelectedAsset()" class="buttonChip">
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+  </mat-chip-list>
+  <ng-container *ngIf="urlOrAsset==='Url'" appLoadComponent [field]="urlField" [group]="group">
+  </ng-container>
+</div>

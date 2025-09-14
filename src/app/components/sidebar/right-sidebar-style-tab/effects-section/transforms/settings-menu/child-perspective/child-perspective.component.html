@@ -1,0 +1,12 @@
+<form [formGroup]="cpForm">
+<div fxFlex="100" fxLayout="column " fxLayoutAlign="start center" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+        <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Distance</mat-label>
+        <app-slider-input fxFlex="80" formControlName="cpDistance" propertyName="settingDistance">
+        </app-slider-input>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <app-coordinate-selector formControlName="cpCoordinate"></app-coordinate-selector>
+    </div>
+</div>
+</form>

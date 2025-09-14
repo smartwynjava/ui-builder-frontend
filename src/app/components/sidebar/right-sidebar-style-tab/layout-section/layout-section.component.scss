@@ -1,0 +1,12 @@
+.toggleButton {
+    mat-button-toggle-label-content {
+        padding: 0 !important;
+        margin: 0;
+        line-height: 36px;
+
+    }
+}
+
+mat-button-toggle-group {
+    width: "webkit-fill-available";
+}

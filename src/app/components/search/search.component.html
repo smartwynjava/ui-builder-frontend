@@ -1,0 +1,11 @@
+<mat-form-field class="search" appearance="outline">
+  <mat-label>Search</mat-label>
+
+  <input matInput type="text" [(ngModel)]="searchValue" (ngModelChange)="searchValueChanged($event)" autocomplete="off">
+  <button mat-button *ngIf="searchValue" matSuffix mat-icon-button aria-label="Clear" (click)="clearValue()">
+    <mat-icon>close</mat-icon>
+  </button>
+  <button mat-button matPrefix mat-icon-button aria-label="Clear">
+    <mat-icon>search</mat-icon>
+  </button>
+</mat-form-field>

@@ -1,0 +1,56 @@
+<div class="optionSelectionMainContainer">
+    <ng-container *ngIf="(check)">
+        <mat-select matNativeControl #selectRef [value]="selected" class="matSelectionContainer"
+            (selectionChange)="changeVal($event.value)">
+            <mat-select-trigger *ngIf="icon && value" class="selectTrigger">
+                <mat-icon class="triggerIcon" [svgIcon]="icon" >
+                    
+                </mat-icon>
+                <span class="triggerText">
+                    {{value | titlecase}}
+                </span>
+            </mat-select-trigger>
+            
+            <mat-optgroup *ngFor="let group of property" [label]="group.label" [disabled]="group.disabled">
+                <mat-option *ngFor="let options of group.options" [value]="options.value"
+                    (click)="setTriggerData((options.value=='' || options.value != undefined) ? options.value: opt,options.svgIcon)">
+                    <mat-icon class="optionIcon" *ngIf="(options.icon)">{{options.icon}}</mat-icon>
+                    <mat-icon class="optionIcon" *ngIf="(options.svgIcon)" [svgIcon]="options.svgIcon"></mat-icon>
+                    {{' ' + options.value | titlecase}}
+                </mat-option>
+            </mat-optgroup>
+        </mat-select>
+        <div matSuffix fxLayout="column" (click)="selectRef.open()" style="cursor: default">
+            <i class="fa fa-caret-up " style="height: 10px; margin-top: 3px;"></i>
+            <i class="fa fa-caret-down" style="margin-bottom: 3px;"></i>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="!(check)">
+        <mat-select matNativeControl #selectRef [value]="property?.value" class="matSelectionContainer"
+            (selectionChange)="changeVal($event.value)">
+            <mat-select-trigger *ngIf="icon && value" class="selectTrigger">
+                <mat-icon class="triggerIcon" [svgIcon]="icon">
+                    
+                </mat-icon>
+                <span class="triggerText">
+                    {{value | titlecase}}
+                </span>
+            </mat-select-trigger>
+            <mat-option *ngFor="let opt of property?.options" [disabled]="opt.disabled"
+                [value]="(opt.value=='' || opt.value != undefined) ? opt.value: opt"
+                (click)="setTriggerData((opt.value=='' || opt.value != undefined) ? opt.value: opt,opt.svgIcon)"
+                [matTooltip]="opt.tooltip">
+                <mat-icon *ngIf="opt.icon" class="optionIcon">{{opt.icon}}</mat-icon>
+                <mat-icon *ngIf="opt.svgIcon" [svgIcon]="opt.svgIcon" class="optionIcon"></mat-icon>
+                <span *ngIf=" !(opt.value) && opt.value == undefined"> {{opt | titlecase}} </span>
+                <span *ngIf="opt.value || opt.value==''"> {{(opt.displayValue ? opt.displayValue : opt.value) |
+                    titlecase}} </span>
+            </mat-option>
+        </mat-select>
+        <div matSuffix fxLayout="column" (click)="selectRef.open()" style="cursor: default">
+            <i class="fa fa-caret-up " style="height: 10px; margin-top: 3px;"></i>
+            <i class="fa fa-caret-down" style="margin-bottom: 3px;"></i>
+        </div>
+    </ng-container>
+    
+</div>

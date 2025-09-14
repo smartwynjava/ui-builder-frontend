@@ -1,0 +1,100 @@
+<mat-toolbar *ngIf="service.checkNgIFPresent(field,'ngIF')"
+  [class.h-100-w-100]="true"
+  [color]="field.matFormFieldColor"
+  [dir]="field.dir"
+  [hidden]="field.hidden"
+  [lang]="field?.lang"
+  [name]="field?.name"
+  [attr.form]="field?.forForm"
+  [title]="field.title? field.title: ''"
+  [dirname]="field.dirname"
+  [selectedIndex]="field?.selectedIndex"
+  [selected]="field?.selected"
+  [autofocus]="field.autofocus"
+  [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  fxLayout="column"
+  [translate]="field.translate"
+  [draggable]="field.draggable"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  ngxDroppable="builder-design"
+  [model]="field.value"
+  (drop)="onDrop($event, 'value')"
+  direction="mixed"
+  [ngClass]="field.class"
+  [class.dnd-container-no-space]="preview"
+  [attr.aria-labelledby]="field.ariaLabelledby"
+  [attr.aria-label]="field.ariaLabel"
+  id="draggable1"
+>
+    <mat-toolbar-row *ngFor="let controlField of field?.value; let rowIndex = index"
+      [field]="controlField"
+      [group]="group"
+      [color]="controlField.matFormFieldColor"
+      [state]="controlField.state?controlField.state:undefined"
+      (click)="selectControl(controlField)"
+      (contextmenu)="onRightClick($event,controlField)"
+      [dir]="controlField.dir"
+      [hidden]="controlField.hidden"
+      [title]="controlField.title? controlField.title: ''"
+      [dirname]="controlField.dirname"
+      [selectedIndex]="controlField?.selectedIndex"
+      [autofocus]="controlField.autofocus"
+      [attr.contenteditable]="controlField.contenteditable"
+      [tabindex]="controlField.tabindex"
+      [spellcheck]="controlField.spellcheck"
+      [class.h-100-w-100]="true"
+      [translate]="controlField.translate"
+      [draggable]="controlField.draggable"
+      [ngCustomStyle]="childCustomStyle[controlField.id]"
+      [existingStyles]="controlField?.style"
+      ngxDroppable="builder-design"
+      [model]="controlField.value"
+      (drop)="onDrop($event, 'nestedValue', rowIndex)"
+      direction="mixed"
+      [class]="controlField.class"
+      [ngClass]="{'hoverEffect':from!=='preview','field-selected': (selectedField?.id == controlField?.id && from!=='preview')}"
+      >
+      <div *ngFor="let controlField1 of controlField.value; let i = index"
+        ngxDraggable
+        [dropZones]="['builder-design']"
+        [model]="controlField"
+        (click)="selectControl(controlField1)"
+        (contextmenu)="onRightClick($event,controlField1)"
+        [ngClass]="{'dnd-item':preview}"
+        [ngCustomStyle]="childCustomStyleToolbarRow[rowIndex][controlField1.id]">
+        <div  (contextmenu)="onRightClick($event,controlField1)"
+          [class.h-100-w-100]="true"
+          [ngClass]="{'hoverEffect':from!=='preview','field-selected': (resize[controlField1.id] && from!=='preview'),'rectangle':(selectedControl[controlField1.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')}"
+          mwlResizable
+          [enableGhostResize]="(selectedControl[controlField1.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField1)"
+        >
+          <div
+            [ngClass]="{'resize-handle-top': resize[controlField1.id]  && service.determineResizableHeight(controlField1)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField1.id] && service.determineResizableHeight(controlField1)}"
+          ></div>
+          <div
+            [ngClass]="{'resize-handle-left': resize[controlField1.id] && service.determineResizableWidth(controlField1)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField1.id] && service.determineResizableWidth(controlField1)}"
+          ></div>
+          <div
+            [ngClass]="{'resize-handle-right': resize[controlField1.id] && service.determineResizableWidth(controlField1)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField1.id] && service.determineResizableWidth(controlField1)}"
+          ></div>
+          <div
+            [ngClass]="{'resize-handle-bottom': resize[controlField1.id] && service.determineResizableHeight(controlField1)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField1.id] && service.determineResizableHeight(controlField)}"
+          ></div>
+          <ng-container class="draggable-item" appLoadComponent [field]="controlField1" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+          </ng-container>
+        </div>
+      </div>
+    </mat-toolbar-row>
+</mat-toolbar>

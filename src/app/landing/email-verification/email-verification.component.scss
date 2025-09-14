@@ -1,0 +1,24 @@
+.mh-22 {
+  height: 22px;
+}
+.login-form .form-control {
+  border-radius: 8px;
+  background-color: #eff5fb;
+  border: none;
+  height: 47px;
+}
+.btnSubmit:disabled {
+  background-color: #7bb6f7;
+  cursor: not-allowed;
+}
+.l-name{
+  flex: 1
+}
+.f-name{
+  flex: 1; 
+  margin-right: 10px;
+}
+.form-name{
+  display: flex; 
+  flex-wrap: wrap;
+}

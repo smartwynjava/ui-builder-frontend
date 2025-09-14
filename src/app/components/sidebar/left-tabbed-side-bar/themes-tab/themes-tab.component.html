@@ -1,0 +1,47 @@
+
+<div fxLayout="row wrap" class="variable-form">
+    <div fxFlex="130" class="variable-left"> 
+        <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="0px">
+
+            <app-search style="max-width: 200px;"></app-search>
+            <div class="example-button-container" fxFlex="10">
+              <button mat-mini-fab color="accent" (click)="openDialogTheme()" >
+                <mat-icon inline="true" >add</mat-icon>
+              </button>
+            </div>
+          </div>
+        <mat-list *ngIf="themeList">
+        <mat-list-item *ngFor="let item of themeList">
+                <div mat-line>
+                    <span class="cursor-hover" style="cursor:pointer">{{item?.name}}</span>
+                </div>
+                <mat-divider></mat-divider>
+                <i class="fa fa-ellipsis-v" id="dropdownMenuButton" data-toggle="dropdown"
+                  aria-haspopup="true" aria-expanded="false"></i>
+        
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                  <a class="dropdown-item border-bottom"  (click)="openEditDialog(item)" href="javascript:;">
+                    <mat-icon>edit</mat-icon>
+                    <span class="menuText">Edit</span>
+                  </a>
+                  <a class="dropdown-item border-bottom"  (click)="applyTheme(item, true)" href="javascript:;">
+                    <mat-icon>filter_none</mat-icon>
+                    <span class="menuText">Apply</span>
+                  </a>
+                  <!-- <a class="dropdown-item border-bottom"  (click)="exportTheme(item)" href="javascript:;">
+                    <mat-icon>download</mat-icon>
+                    <span class="menuText">Export</span>
+                  </a> -->
+                  <div [matTooltip]="selectedProject.themeId==item.id ? appliedThemeTooltip: ''">
+                    <a class="dropdown-item border-bottom" [ngClass]="{'disabledLink':selectedProject.themeId==item.id}"
+                      (click)="openDeleteDialog(item)" href="javascript:;">
+                      <mat-icon>delete</mat-icon>
+                      <span class="menuText">Delete</span>
+                    </a>
+                  </div>
+                </div>
+              </mat-list-item>
+        </mat-list>
+    </div>
+</div>
+  

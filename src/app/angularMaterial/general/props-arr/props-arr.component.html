@@ -1,0 +1,25 @@
+<div [ngClass]="{'fieldset':true}">
+    <span [ngClass]="{'legend':true}">{{field.arrayName}}</span>
+    <mat-card *ngFor="let col of field.columnDefs; let i = index;"
+        [ngClass]="{'pd-2':true,'fieldset':false,'bk-color':false,'bk-color1':true}">
+        <div fxLayout="row" fxLayoutAlign="end end">
+            <button class="btn legend1" (click)="remove(field, i)">
+                <mat-icon>cancel</mat-icon>
+            </button>
+        </div>
+        <div fxLayout="row" fxLayoutAlign="space-around center">
+            <div (click)="openExtendedProps(col.extendedProps,i)">{{col.name}}</div>
+            <div 
+            appLoadComponent 
+            [field]="getAdvancedField(col.extendedProps,i)"
+             [group]="createControl(getAdvancedField(col.extendedProps,i))"
+             (advancedPropChanged)="changeAdvancedProp($event)"></div>
+        </div>
+    </mat-card>
+    <div fxLayout="row" fxLayoutAlign="center center">
+        <button mat-raised-button color="primary" style="margin-bottom:10px; margin-right:10px;" 
+         (click)="add(field)">
+            <mat-icon>add</mat-icon> New {{field.arrayName}}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="login-form">
+  <h3 class="heading">SIGN IN</h3>
+  <div class="alert alert-danger alert-dismissible" id="signup-error" *ngIf="apiError.show" role="alert">
+    {{ apiError.msg }}
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <form [formGroup]="loginForm" #g="ngForm">
+    <div class="form-group">
+      <input type="text" formControlName="email" class="form-control" placeholder="Email" />
+      <div class="text-danger mh-22 animated bounce delay-1s">
+        <div *ngIf="loginForm.get('email').dirty || loginForm.get('email').touched || g.submitted">
+          <span *ngIf="loginForm.get('email').hasError('required')">
+            Please enter email.
+          </span>
+          <span *ngIf="loginForm.get('email').hasError('maxlength')">
+            Maximum length should not more than 256.
+          </span>
+          <span *ngIf="loginForm.get('email').hasError('pattern')">
+            Invalid email.
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <input type="password" class="form-control" placeholder="Password" formControlName="password"/>
+      <div class="text-danger mh-22 animated bounce delay-1s">
+        <div *ngIf="loginForm.get('password').dirty || loginForm.get('password').touched || g.submitted">
+          <span *ngIf="loginForm.get('password').hasError('required')">
+            Please enter password.
+          </span>
+          <span *ngIf="loginForm.get('password').hasError('minlength')">
+            Minimum length must be 8.
+          </span>
+          <span *ngIf="loginForm.get('password').hasError('maxlength')">
+            Maximum length should not more than 16.
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="form-group">
+      <a href="javascript:;" class="ForgetPwd">Forgot your Password? </a>
+    </div> -->
+    <div class="form-group">
+      <!-- <input type="submit" (click)="login()" class="btnSubmit" id="login-btn" value="Log In" /> -->
+      <button type="submit" [disabled]="disabled" class="btnSubmit" (click)="login()" id="login-btn">
+        <i class="fa fa-refresh fa-spin" *ngIf="disabled"></i>Log In
+      </button>
+      <!-- <button class="btn-success ">
+        <span class="spinner"></span> Foo
+      </button> -->
+    </div>
+    <div class="form-group">
+      <span class="Signup" [routerLink]="['signup']">
+        Don’t have an Account? <a href="javascript:;">Sign Up</a>
+      </span>
+    </div>
+  </form>
+</div>
+<ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">  
+  <p style="color: white">Please Wait. </p>  
+  </ngx-spinner>   

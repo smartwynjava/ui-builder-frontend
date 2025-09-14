@@ -1,0 +1,536 @@
+<mat-card *ngIf="service.checkNgIFPresent(field,'ngIF') && field.addContent" id="card outer content" #cardd
+  [attr.accesskey]="field?.accesskey" [title]="field.title" [lang]="field.lang" [tabindex]="field.tabindex"
+  [dir]="field.dir" [attr.dirname]="field.dirname" [attr.form]="field.forForm" [role]="field?.role" [class.h-100-w-100]="true"
+  [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field.class">
+
+  <mat-card-header *ngIf="field.addHeader && field.withHeader" [ngClass]="{'header':preview}"
+    [ngCustomStyle]="customStyleHeader" [existingStyles]="field?.styleHeader" [ngClass]="field.classHeader">
+
+    <img [src]="field.srcAvatar?.url" [alt]="field.altAvatar?.url" #img1 mat-card-avatar
+      *ngIf="field.srcAvatar?.url && service.checkNgIFPresent(field,'ngIFAvatar')"
+      [class.mat-card-image]="field?.directiveImgAvatar === true" [title]="field.titleAvatar" [dir]="field.dirAvatar"
+      [attr.accesskey]="field?.accesskeyAvatar" [tabindex]="field.tabindexAvatar" form="field.forFormAvatar"
+      dirname="field.dirnameAvatar" [hidden]="field.hiddenAvatar" [draggable]="field.draggableAvatar"
+      [attr.role]="field.roleAvatar" [attr.aria-label]="field.ariaLabelAvatar"
+      [attr.aria-labelledby]="field.ariaLabelledbyAvatar" aria-describedby="field.ariaDescribedbyAvatar"
+      [ngCustomStyle]="customStyleAvatar" [existingStyles]="field?.styleAvatar">
+
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+
+    <div *ngIf="field.customHeader && showDroppable(field.value[3].value)" ngxDroppable="builder-design" [model]="field.value[3].value" [ngCustomStyle]="customStyleHeaderFlex" [class.dnd-container2]="preview"
+      [class.wrapping-container]="!preview" (drop)="onDrop($event, 3)" (click)="selectControl(field)" direction="mixed"
+      (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[3].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleHeader[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-header>
+  <ng-container *ngIf="field.addHeader && !field.withHeader">
+    <img [src]="field.srcAvatar?.url" [alt]="field.altAvatar?.url" #img1 mat-card-avatar
+      *ngIf="field.srcAvatar?.url && service.checkNgIFPresent(field,'ngIFAvatar')"
+      [class.mat-card-image]="field?.directiveImgAvatar === true" [title]="field.titleAvatar" [dir]="field.dirAvatar"
+      [attr.accesskey]="field?.accesskeyAvatar" [tabindex]="field.tabindexAvatar" form="field.forFormAvatar"
+      dirname="field.dirnameAvatar" [hidden]="field.hiddenAvatar" [draggable]="field.draggableAvatar"
+      [attr.role]="field.roleAvatar" [attr.aria-label]="field.ariaLabelAvatar"
+      [attr.aria-labelledby]="field.ariaLabelledbyAvatar" aria-describedby="field.ariaDescribedbyAvatar"
+      [ngCustomStyle]="customStyleAvatar" [existingStyles]="field?.styleAvatar">
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <div ngxDroppable="builder-design" [model]="field.value[3].value" [class.h-100-w-100]="true" [ngCustomStyle]="customStyleFlex"
+      [ngClass]="{'dnd-container2':preview,'wrapping-container':!preview}" (drop)="onDrop($event, 3)"
+      (click)="selectControl(field)" direction="mixed" (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[3].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleHeader[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <mat-card-title-group *ngIf="field.addTitleGroup" [ngCustomStyle]="customStyleGroup" [ngClass]="field.classGroup"
+    [existingStyles]="field?.styleGroup">
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <img [src]="field?.srcGroupImage?.url" [alt]="field.altGroupImage?.url"
+      *ngIf="field.srcGroupImage?.url && service.checkNgIFPresent(field,'ngIFGroupImage')"
+      [class.mat-card-image]="field?.groupDirectiveGroupImage === ' '"
+      [class.mat-card-sm-image]="field?.groupDirectiveGroupImage === 'sm'"
+      [class.mat-card-md-image]="field?.groupDirectiveGroupImage === 'md'"
+      [class.mat-card-lg-image]="field?.groupDirectiveGroupImage === 'lg'"
+      [class.mat-card-xl-image]="field?.groupDirectiveGroupImage === 'xl'" [title]="field.titleGroupImage"
+      [dir]="field.dirGroupImage" [attr.accesskey]="field?.accesskeyGroupImage" [tabindex]="field.tabindexGroupImage"
+      form="field.forFormGroupImage" dirname="field.dirnameGroupImage" [hidden]="field.hiddenGroupImage"
+      [draggable]="field.draggableGroupImage" [attr.role]="field.roleGroupImage"
+      [attr.aria-label]="field.ariaLabelGroupImage" [attr.aria-labelledby]="field.ariaLabelledbyGroupImage"
+      aria-describedby="field.ariaDescribedbyGroupImage" [ngCustomStyle]="customStyleGroupImage"
+      [existingStyles]="field?.styleGroupImage">
+  </mat-card-title-group>
+  <img [src]="field.srcCardImage?.url" [alt]="field.altCardImage?.url" #img1
+    *ngIf="field.srcCardImage?.url && service.checkNgIFPresent(field,'ngIF')"
+    [class.mat-card-image]="field?.headerDirectiveCardImage === ' '"
+    [class.mat-card-sm-image]="field?.headerDirectiveCardImage === 'sm'"
+    [class.mat-card-md-image]="field?.headerDirectiveCardImage === 'md'"
+    [class.mat-card-lg-image]="field?.headerDirectiveCardImage === 'lg'"
+    [class.mat-card-xl-image]="field?.headerDirectiveCardImage === 'xl'" [title]="field.titleCardImage"
+    [dir]="field.dirCardImage" [attr.accesskey]="field?.accesskeyCardImage" [tabindex]="field.tabindexCardImage"
+    form="field.forFormCardImage" dirname="field.dirnameCardImage" [hidden]="field.hiddenCardImage"
+    [draggable]="field.draggableCardImage" [attr.role]="field.roleCardImage"
+    [attr.aria-label]="field.ariaLabelCardImage" [attr.aria-labelledby]="field.ariaLabelledbyCardImage"
+    aria-describedby="field.ariaDescribedbyCardImage" [ngCustomStyle]="customStyleCardImage"
+    [existingStyles]="field?.styleCardImage">
+  <mat-card-content *ngIf="field.addContent" [ngCustomStyle]="customStyleContent" [ngClass]="field.classContent"
+    [existingStyles]="field?.styleContent">
+    <div ngxDroppable="builder-design" [model]="field.value[0].value" [class.dnd-container-card]="preview"
+      [ngCustomStyle]="customStyleContentFlex"
+      (drop)="onDrop($event, 0)" (click)="selectControl(field)" direction="mixed">
+      <div *ngFor="let controlField of field.value[0].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (contextmenu)="onRightClick($event,controlField)"
+        (click)="selectControl(controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleContent[controlField.id]">
+
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+          </div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+          </div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}">
+          </div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}">
+          </div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </mat-card-content>
+  <mat-card-actions *ngIf="field.addActions" [ngCustomStyle]="customStyleAction" [ngClass]="field.classAction"
+    [existingStyles]="field?.styleAction">
+    <div ngxDroppable="builder-design" [model]="field.value[1].value" [class.dnd-container-card]="preview" [ngCustomStyle]="customStyleActionFlex" 
+      [class.alignCardAction]="field.alignbutton=='end'" (drop)="onDrop($event, 1)" (click)="selectControl(field)"
+      direction="mixed" (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[1].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+        (mouseup)="setMoveOnMouseUp()" [moves]="moveItem" [ngCustomStyle]="childCustomStyleAction[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </mat-card-actions>
+  <mat-card-footer *ngIf="field.addFooter" [ngCustomStyle]="customStyleFooter" [ngClass]="field.classFooter"
+    [existingStyles]="field?.styleFooter">
+
+    <div ngxDroppable="builder-design" [model]="field.value[2].value" [class.dnd-container-card]="preview" (drop)="onDrop($event, 2)" [ngCustomStyle]="customStyleFooterFlex"
+      (click)="selectControl(field)" direction="mixed" (mouseup)="setMoveOnMouseUp()">
+
+      <div *ngFor="let controlField of field.value[2].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+        (mouseup)="setMoveOnMouseUp()" [moves]="moveItem" [ngCustomStyle]="childCustomStyleFooter[controlField.id]">
+
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-footer>
+</mat-card>
+<mat-card *ngIf="service.checkNgIFPresent(field,'ngIF') && !field.addContent" id="card outer" #cardd [class.h-100-w-100]="true"
+  [attr.accesskey]="field?.accesskey" [title]="field.title" [lang]="field.lang" [tabindex]="field.tabindex"
+  [dir]="field.dir" [attr.dirname]="field.dirname" [attr.form]="field.forForm" [role]="field?.role"
+  [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field.class" ngxDroppable="builder-design"
+  [model]="field.value[0].value" [class.dnd-container-card]="preview" (drop)="onDrop($event, 0)"
+  (click)="selectControl(field)" direction="mixed">
+  <mat-card-header *ngIf="field.addHeader && field.withHeader" [ngClass]="{'header':preview}"
+    [ngCustomStyle]="customStyleHeader" [existingStyles]="field?.styleHeader" [ngClass]="field.classHeader">
+
+    <img [src]="field.srcAvatar?.url" [alt]="field.altAvatar?.url" #img1 mat-card-avatar
+      *ngIf="field.srcAvatar && service.checkNgIFPresent(field,'ngIFAvatar')"
+      [class.mat-card-image]="field?.directiveImgAvatar === true" [title]="field.titleAvatar" [dir]="field.dirAvatar"
+      [attr.accesskey]="field?.accesskeyAvatar" [tabindex]="field.tabindexAvatar" form="field.forFormAvatar"
+      dirname="field.dirnameAvatar" [hidden]="field.hiddenAvatar" [draggable]="field.draggableAvatar"
+      [attr.role]="field.roleAvatar" [attr.aria-label]="field.ariaLabelAvatar"
+      [attr.aria-labelledby]="field.ariaLabelledbyAvatar" aria-describedby="field.ariaDescribedbyAvatar"
+      [ngCustomStyle]="customStyleAvatar" [existingStyles]="field?.styleAvatar">
+
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+
+    <div *ngIf="field.customHeader && showDroppable(field.value[3].value)"  ngxDroppable="builder-design" [model]="field.value[3].value" [ngCustomStyle]="customStyleHeaderFlex" [class.dnd-container2]="preview"
+      [class.wrapping-container]="!preview" (drop)="onDrop($event, 3)" (click)="selectControl(field)" direction="mixed"
+      (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[3].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleHeader[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-header>
+  <ng-container *ngIf="field.addHeader && !field.withHeader">
+    <img [src]="field.srcAvatar?.url" [alt]="field.altAvatar?.url" #img1 mat-card-avatar
+      *ngIf="field.srcAvatar && service.checkNgIFPresent(field,'ngIFAvatar')"
+      [class.mat-card-image]="field?.directiveImgAvatar === true" [title]="field.titleAvatar" [dir]="field.dirAvatar"
+      [attr.accesskey]="field?.accesskeyAvatar" [tabindex]="field.tabindexAvatar" form="field.forFormAvatar"
+      dirname="field.dirnameAvatar" [hidden]="field.hiddenAvatar" [draggable]="field.draggableAvatar"
+      [attr.role]="field.roleAvatar" [attr.aria-label]="field.ariaLabelAvatar"
+      [attr.aria-labelledby]="field.ariaLabelledbyAvatar" aria-describedby="field.ariaDescribedbyAvatar"
+      [ngCustomStyle]="customStyleAvatar" [existingStyles]="field?.styleAvatar">
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <div ngxDroppable="builder-design" [model]="field.value[3].value"
+      [ngClass]="{'dnd-container2':preview,'wrapping-container':!preview}" (drop)="onDrop($event, 3)"
+      (click)="selectControl(field)" direction="mixed" (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[3].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+        [ngCustomStyle]="childCustomStyleHeader[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <mat-card-title-group *ngIf="field.addTitleGroup" [ngCustomStyle]="customStyleGroup" [ngClass]="field.classGroup"
+    [existingStyles]="field?.styleGroup">
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='before'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <mat-card-subtitle *ngIf="field.cardSubtitle" [ngCustomStyle]="customStyleSubTitle" [ngClass]="field.classSubTitle"
+      [existingStyles]="field?.styleSubTitle">{{field.cardSubtitle}}</mat-card-subtitle>
+    <mat-card-title *ngIf="field.cardTitle && field.titlePosition=='after'" [ngCustomStyle]="customStyleTitle"
+      [ngClass]="field.classTitle" [existingStyles]="field?.styleTitle">{{field.cardTitle}}</mat-card-title>
+    <img [src]="field.srcGroupImage?.url" [alt]="field.altGroupImage?.url"
+      *ngIf="field.srcGroupImage?.url && service.checkNgIFPresent(field,'ngIFGroupImage')"
+      [class.mat-card-image]="field?.groupDirectiveGroupImage === ' '"
+      [class.mat-card-sm-image]="field?.groupDirectiveGroupImage === 'sm'"
+      [class.mat-card-md-image]="field?.groupDirectiveGroupImage === 'md'"
+      [class.mat-card-lg-image]="field?.groupDirectiveGroupImage === 'lg'"
+      [class.mat-card-xl-image]="field?.groupDirectiveGroupImage === 'xl'" [title]="field.titleGroupImage"
+      [dir]="field.dirGroupImage" [attr.accesskey]="field?.accesskeyGroupImage" [tabindex]="field.tabindexGroupImage"
+      form="field.forFormGroupImage" dirname="field.dirnameGroupImage" [hidden]="field.hiddenGroupImage"
+      [draggable]="field.draggableGroupImage" [attr.role]="field.roleGroupImage"
+      [attr.aria-label]="field.ariaLabelGroupImage" [attr.aria-labelledby]="field.ariaLabelledbyGroupImage"
+      aria-describedby="field.ariaDescribedbyGroupImage" [ngCustomStyle]="customStyleGroupImage"
+      [existingStyles]="field?.styleGroupImage">
+  </mat-card-title-group>
+  <img [src]="field.srcCardImage?.url" [alt]="field.altCardImage?.url" #img1
+    *ngIf="field.srcCardImage?.url && service.checkNgIFPresent(field,'ngIF')"
+    [class.mat-card-image]="field?.headerDirectiveCardImage === ' '"
+    [class.mat-card-sm-image]="field?.headerDirectiveCardImage === 'sm'"
+    [class.mat-card-md-image]="field?.headerDirectiveCardImage === 'md'"
+    [class.mat-card-lg-image]="field?.headerDirectiveCardImage === 'lg'"
+    [class.mat-card-xl-image]="field?.headerDirectiveCardImage === 'xl'" [title]="field.titleCardImage"
+    [dir]="field.dirCardImage" [attr.accesskey]="field?.accesskeyCardImage" [tabindex]="field.tabindexCardImage"
+    form="field.forFormCardImage" dirname="field.dirnameCardImage" [hidden]="field.hiddenCardImage"
+    [draggable]="field.draggableCardImage" [attr.role]="field.roleCardImage"
+    [attr.aria-label]="field.ariaLabelCardImage" [attr.aria-labelledby]="field.ariaLabelledbyCardImage"
+    aria-describedby="field.ariaDescribedbyCardImage" [ngCustomStyle]="customStyleCardImage"
+    [existingStyles]="field?.styleCardImage">
+  <div *ngFor="let controlField of field.value[0].value; let i = index" id="inner" ngxDraggable
+    [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}" [moves]="moveItem"
+    (mouseup)="setMoveOnMouseUp()" [ngCustomStyle]="childCustomStyleContent[controlField.id]">
+    <div (mouseup)="setMoveOnMouseUp()"
+      [ngClass]="{'h-100-w-100':true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)">
+      <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+      <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+      <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+      <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+      <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+        [sizeViewport]="sizeViewport">
+      </div>
+    </div>
+  </div>
+  <mat-card-actions *ngIf="field.addActions" [ngCustomStyle]="customStyleAction" [ngClass]="field.classAction"
+    [existingStyles]="field?.styleAction">
+    <div ngxDroppable="builder-design" [model]="field.value[1].value" [class.dnd-container-card]="preview" [ngCustomStyle]="customStyleActionFlex" 
+      [class.alignCardAction]="field.alignbutton=='end'" (drop)="onDrop($event, 1)" (click)="selectControl(field)"
+      direction="mixed" (mouseup)="setMoveOnMouseUp()">
+      <div *ngFor="let controlField of field.value[1].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+        (mouseup)="setMoveOnMouseUp()" [moves]="moveItem" [ngCustomStyle]="childCustomStyleAction[controlField.id]">
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </mat-card-actions>
+  <mat-card-footer *ngIf="field.addFooter" [ngCustomStyle]="customStyleFooter" [ngClass]="field.classFooter"
+    [existingStyles]="field?.styleFooter">
+
+    <div ngxDroppable="builder-design" [model]="field.value[2].value" [class.dnd-container-card]="preview" (drop)="onDrop($event, 2)" [ngCustomStyle]="customStyleFooterFlex"
+      (click)="selectControl(field)" direction="mixed" (mouseup)="setMoveOnMouseUp()">
+
+      <div *ngFor="let controlField of field.value[2].value; let i = index" ngxDraggable
+        [dropZones]="['builder-design']" [model]="controlField" (click)="selectControl(controlField)"
+        (contextmenu)="onRightClick($event,controlField)" [ngClass]="{'dnd-item':preview}"
+        (mouseup)="setMoveOnMouseUp()" [moves]="moveItem" [ngCustomStyle]="childCustomStyleFooter[controlField.id]">
+
+        <div (mouseup)="setMoveOnMouseUp()"
+          [ngClass]="{'h-100-w-100': true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+          mwlResizable (contextmenu)="onRightClick($event,controlField)"
+          [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+          (resizeEnd)="onResizeEnd($event, controlField)">
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"></div>
+          <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"></div>
+
+
+
+          <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [selectedViewport]="viewport"
+            [sizeViewport]="sizeViewport">
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-footer>
+</mat-card>

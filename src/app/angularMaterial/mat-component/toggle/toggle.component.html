@@ -1,0 +1,101 @@
+  <div fxLayout="row" fxLayoutAlign="start center" [class.h-100-w-100]="true">
+    <span  [class.h-100-w-100]="true" [formGroup]="group" *ngIf="(!field.linkVariable) || (field.from!='rightSideBar' && service.checkNgIFPresent(field,'ngIF'))"
+    [ngCustomStyle]="customStyleSpan" [ngClass]="field.classSpan" [existingStyles]="field?.styleSpan" >
+      <mat-slide-toggle #toggle1
+        [title]="field.title"
+        [checked]="field?.checked"
+        [tabindex]="field?.tabindex"
+        [title]="field?.title"
+        [hidden]="field?.hidden"
+        [accesskey]="field?.accesskey"
+        [dirname]="field?.dirname"
+        [dir]="field.dir"
+        [required]="field.required"
+        [formGroup]="group"
+        [disableRipple]="field?.disableripple"
+        [disabled]="field?.disabled"
+        [contenteditable]="field?.contenteditable"
+        [draggable]="field?.draggable"
+        [labelPosition]="field.labelPosition"
+        [color]="field?.matFormFieldColor"
+        [existingStyles]="field?.style"
+        [attr.role]="field?.role"
+        [attr.aria-label]="field?.ariaLabel"
+        [attr.aria-labelledby]="field?.ariaLabelledby"
+        [ngCustomStyle]="customStyle"
+        [existingStyles]="field?.style"
+        [ngClass]="field.class"
+        (ngModelChange)="changeVal($event, field)">
+        {{field.label}}
+      </mat-slide-toggle>
+      <mat-error *ngFor="let validation of field.validation; let i=index"
+      [ngCustomStyle]="customStyleError" [ngClass]="field.classError" [existingStyles]="field?.styleError"
+      >
+        <div *ngIf="validationArray.includes(validation.name)">
+          <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+            <div *ngIf="field.required && showErr">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+          <ng-template #other_content>
+            <div *ngIf="field.from==='rightSideBar'">
+              <div *ngIf="field.required && showErr">
+                {{field.validation[i+1].value}}
+              </div>
+            </div>
+          </ng-template>
+  
+        </div>
+      </mat-error>
+    </span>
+    <span  [class.h-100-w-100]="true" [formGroup]="group" *ngIf="(field.from==='rightSideBar' && !field.linkVariable)"
+    [ngCustomStyle]="customStyleSpan" [ngClass]="field.classSpan" [existingStyles]="field?.styleSpan" >
+      <mat-slide-toggle #toggle1
+        [title]="field.title"
+        [checked]="field?.checked"
+        [tabindex]="field?.tabindex"
+        [title]="field?.title"
+        [hidden]="field?.hidden"
+        [accesskey]="field?.accesskey"
+        [dirname]="field?.dirname"
+        [dir]="field.dir"
+        [required]="field.required"
+        [formGroup]="group"
+        [formControlName]="field.formControl? field.formControl : field.name"
+        [disableRipple]="field?.disableripple"
+        [disabled]="field?.disabled"
+        [contenteditable]="field?.contenteditable"
+        [draggable]="field?.draggable"
+        [labelPosition]="field.labelPosition"
+        [color]="field?.matFormFieldColor"
+        [existingStyles]="field?.style"
+        [attr.role]="field?.role"
+        [attr.aria-label]="field?.ariaLabel"
+        [attr.aria-labelledby]="field?.ariaLabelledby"
+        [ngCustomStyle]="customStyle"
+        [existingStyles]="field?.style"
+        [ngClass]="field.class"
+        (ngModelChange)="changeVal($event, field)">
+        {{field.label}}
+      </mat-slide-toggle>
+      <mat-error *ngFor="let validation of field.validation; let i=index"
+      [ngCustomStyle]="customStyleError" [ngClass]="field.classError" [existingStyles]="field?.styleError"
+      >
+        <div *ngIf="validationArray.includes(validation.name)">
+          <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+            <div *ngIf="field.required && showErr">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+          <ng-template #other_content>
+            <div *ngIf="field.from==='rightSideBar'">
+              <div *ngIf="field.required && showErr">
+                {{field.validation[i+1].value}}
+              </div>
+            </div>
+          </ng-template>
+  
+        </div>
+      </mat-error>
+    </span>
+  </div>

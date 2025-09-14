@@ -1,0 +1,42 @@
+<div fxLayout="rows" fxLayoutAlign="end">
+  <div class="right-side-bar">
+    <!-- UIChanges: added custom-right-sidebar class  -->
+    <div id="vd-nav-right" class="custom-right-sidebar">
+      <div class="tab-wrap">
+        <!-- UIChanges: added custom-nav-tabs -->
+        <ul class="nav nav-tabs custom-nav-tabs justify-content-between" id="myTab" role="tablist">
+          <!-- <li class="nav-item" (click)="getClickedTab('tools')">
+            <a class="nav-link" [ngClass]="selectedTab === 'tools' ? 'active' : ''" id="home-tab" matTooltip="Tools"><i
+                class="fa fa-gavel" aria-hidden="true"></i>
+            </a>
+          </li> -->
+          <li class="nav-item" (click)="getClickedTab('property')">
+            <a class="nav-link" [ngClass]="selectedTab === 'property' ? 'active' : ''" id="profile-tab"
+              matTooltip="Property"><i class="fa fa-tasks" aria-hidden="true"></i></a>
+          </li>
+          <li class="nav-item" (click)="getClickedTab('style')">
+            <a class="nav-link" [ngClass]="selectedTab === 'style' ? 'active' : ''" id="profile-tab" matTooltip="Style"><i
+                class="fa fa-paint-brush" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li class="nav-item" (click)="getClickedTab('event')">
+            <a class="nav-link" matTooltip="Event" [ngClass]="selectedTab === 'event' ? 'active' : ''" id="profile-tab">
+              <i class="fa fa-calendar" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li class="nav-item" (click)="getClickedTab('notes')">
+            <a class="nav-link" matTooltip="Notes" [ngClass]="selectedTab === 'notes' ? 'active' : ''" id="contact-tab"><i
+                class="fa fa-sticky-note" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent" fxLayout="column">
+          <app-right-sidebar-property-tab *ngIf="selectedTab === 'property'"></app-right-sidebar-property-tab>
+          <app-right-sidebar-style-tab *ngIf="selectedTab === 'style'" [viewport]="selectedViewPort"></app-right-sidebar-style-tab>
+          <app-right-sidebar-event-tab *ngIf="selectedTab === 'event'"></app-right-sidebar-event-tab>
+          <app-right-sidebar-notes-tab *ngIf="selectedTab === 'notes'"></app-right-sidebar-notes-tab>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

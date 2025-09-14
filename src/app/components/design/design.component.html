@@ -1,0 +1,246 @@
+<app-header (viewPort)="viewport($event)" [viewSelected]="!!pageData?.pid"></app-header>
+<div class="d-flex" [ngClass]="{'design-content-wrapper' : !noViews}">
+  <!-- <app-left-sidebar></app-left-sidebar> -->
+  
+  <app-left-tabbed-side-bar [selectedProject]="selectedProject"></app-left-tabbed-side-bar>
+  <div class="sample-data no-view-container" *ngIf="viewsFetched && noViews">
+    <div class="no-proj">
+      <img src="assets/images/noView.png">
+      <div class="content">
+        <h2>No Views Found!</h2>
+        <p>Please Add View.</p>
+        <!-- <button mat-raised-button color="accent" matTooltipPosition="after" matTooltip="Import Figma Project" (click)="addView()">
+          <mat-icon>add</mat-icon>
+          Add View
+        </button> -->
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="viewsFetched && !noViews">
+    <div class="main-canvas theme-bg" id="flexible-canvas">
+      <div class="menu-header">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12 align-self-center rm-border">
+              <div fxLayout="row" fxFlexAlign="center center" style="justify-content: space-between;
+              align-items: center;">
+                <ul class="nav nav-tabs" id="myTab" role="tablist" fxFlex="70">
+                  <li class="nav-item">
+                    <a class="nav-link active" (click)="goToHome(); " id="home-tab" data-toggle="tab" href="#design"
+                      role="tab" aria-controls="home" aria-selected="true">
+                      {{ pageData?.pageName || "Design" }}
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" (click)="createHTML();createCssWrapper();getScriptWrapper();" id="html-tab" data-toggle="tab" href="#html" role="tab"
+                      aria-controls="html" aria-selected="true">
+                      Markup
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" (click)="createHTML();createCssWrapper();getScriptWrapper();" id="css-tab" data-toggle="tab" href="#css" role="tab"
+                      aria-controls="css" aria-selected="true">
+                      Style
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" (click)="createHTML();createCssWrapper();getScriptWrapper();" id="js-tab" data-toggle="tab" href="#js" role="tab"
+                      aria-controls="js" aria-selected="true">
+                      Script
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" (click)="createHTML();createCssWrapper();getScriptWrapper();" id="global-css-tab" data-toggle="tab" href="#globalCss" role="tab"
+                      aria-controls="globalCss" aria-selected="true">
+                      Global Styles
+                    </a>
+                  </li>
+                  <li class="nav-item" *ngIf="pageData?.viewType === 'form'">
+                    <a class="nav-link" (click)="setOutComeList()" id="oc-tab" data-toggle="tab" href="#oc" role="tab"
+                      aria-controls="oc" aria-selected="true">
+                      Outcomes
+                    </a>
+                  </li>
+                </ul>
+                  <button mat-raised-button color="primary" (click)="openPreviewModal()">Preview</button>
+                  <!-- <button mat-raised-button color="primary" (click)="refreshDA()">Refresh</button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="workarea"  #workarea class="work-area-wrapper custom-theme custom-global-css" >
+        <div *ngIf="pagefound" class="work-area" 
+          [ngStyle]="{'zoom': currentZoom, 'height': currentVportheight, 'width': currentVportwidth }" >
+          <form class="card white-bg">
+            <div  class="tab-content h-100" id="myTabContent" (click)="deSelectItem();" >
+              <div class="tab-pane fade show active h-100" id="design" role="tabpanel" aria-labelledby="home-tab">
+                <form *ngIf="pageData?.viewType==='page'" [formGroup]="form"  class="h-100">
+                  <div ngxDroppable="builder-design" [model]="draggedArray" (drop)="onDrop($event)" direction="mixed"
+                    class="h-100 m-0" id="mainDrag">
+                    <div id="innerDrag"
+                      *ngFor="let field of draggedArray; let i = index"
+                      ngxDraggable
+                      [dropZones]="['builder-design']"
+                      [model]="field"
+                      (click)="getSelectedData($event,field)"
+                      (contextmenu)="onRightClick($event,field)"
+                      [moves]="moveItem"
+                      [class.dnd-item]="true"
+                      [ngCustomStyle]="getCustomStyle(field, selectedViewPort)">
+                    <ng-container></ng-container>
+                    <ng-container (contextmenu)="onRightClick($event,field)" (mouseup)="setMoveOnMouseUp()">
+                        <div [class.h-100-w-100]="true"  [class.hoverEffect]="true"
+                        [ngClass]="{'field-selected': resize[field.id],'rectangle':(selectedControl[field.id] && container(field)) || (!selectedControl[field.id] && container(field))  || (selectedControl[field.id])}"
+                        mwlResizable   (mouseup)="setMoveOnMouseUp()"
+                        [enableGhostResize]="(selectedControl[field.id] && container(field)) || (!selectedControl[field.id] && container(field))  || (selectedControl[field.id])"
+                        (resizeEnd)="onResizeEnd($event, field)"
+                        >
+                        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'resize-handle-top': resize[field.id] && service.determineResizableHeight(field)}"
+                        mwlResizeHandle
+                        [resizeEdges]="{top: resize[field.id] && service.determineResizableHeight(field)}"
+                        ></div>
+                        <div  (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'resize-handle-left': resize[field.id] && service.determineResizableWidth(field)}"
+                          mwlResizeHandle
+                          [resizeEdges]="{left: resize[field.id] && service.determineResizableWidth(field)}"
+                        ></div>
+                        <div  (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'resize-handle-right': resize[field.id] && service.determineResizableWidth(field)}"
+                          mwlResizeHandle
+                          [resizeEdges]="{right: resize[field.id] && service.determineResizableWidth(field)}"
+                        ></div>
+                        <div  (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'resize-handle-bottom': resize[field.id] && service.determineResizableHeight(field)}"
+                          mwlResizeHandle
+                          [resizeEdges]="{bottom: resize[field.id] && service.determineResizableHeight(field)}"
+                        ></div>
+    
+    
+    
+                        <ng-container class="draggable-item" appLoadComponent [field]="field" [group]="form" [selectedViewport]="selectedViewPort">
+                          <!-- <span ngxDragHandle class="column-drag-handle">&#x2630;</span> -->
+                        </ng-container>
+                        </div>
+                        <div #menuItem style="visibility: hidden; position: fixed;" 
+                            [style.left]="menuTopLeftPosition.x" 
+                            [style.top]="menuTopLeftPosition.y" 
+                            [matMenuTriggerFor]="rightMenu"></div> 
+                        <mat-menu #rightMenu="matMenu" class="dropDown"> 
+                            <button mat-menu-item class="menuItem" (click)="delete(selectedField?.id); resetItems()"><mat-icon class="menuItemIcon">delete_outline</mat-icon><span>Delete</span></button>
+                        </mat-menu> 
+
+                    </ng-container>
+                    </div>
+                  </div>
+                </form>
+                <div *ngIf="['dialog','bottomSheet','snackbar'].includes(pageData?.viewType) && draggedArray && draggedArray[0]" 
+                (click)="getSelectedData($event,draggedArray[0])" 
+                [class.hoverEffect]="true" 
+                [class.field-selected]="resize[draggedArray[0].id]"
+                [ngCustomStyle]="getCustomStyle(draggedArray[0], selectedViewPort)"
+                >
+                  <ng-container appLoadComponent [field]="draggedArray[0]" [selectedViewport]="selectedViewPort"></ng-container>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="html" role="tabpanel" aria-labelledby="html-tab" style="height: 100%;">
+                <ngx-monaco-editor 
+                  name="htmlcode"
+                  [options]="editorOptionsHtml"
+                  (init)="onHtmlEditorInit($event)">
+                </ngx-monaco-editor>
+              </div>
+              <!-- style[0] k liye monaco editor -->
+              <div class="tab-pane" id="css" role="tabpanel" aria-labelledby="css-tab" style="height: 100%;">
+                <ngx-monaco-editor 
+                  name="csscode"
+                  [options]="editorOptionsCSS"
+                  (init)="onCssEditorInit($event)">
+                </ngx-monaco-editor>
+              </div>
+
+              <div class="tab-pane" id="js" role="tabpanel" aria-labelledby="js-tab" style="height: 100%;">
+                <ngx-monaco-editor
+                  name="jscode"
+                  [options]="editorOptionsJS"
+                  (init)="onScriptEditorInit($event)">
+                </ngx-monaco-editor>
+              </div>
+
+              <div class="tab-pane" id="globalCss" role="tabpanel" aria-labelledby="global-css-tab" style="height: 100%;">
+                <ngx-monaco-editor
+                  name="globalCsscode"
+                  [options]="editorOptionsGlobalCss"
+                  (init)="onGlobalCssEditorInit($event)">
+                </ngx-monaco-editor>
+              </div>
+
+              <div class="tab-pane fade hight-88vh otl-none" aria-labelledby="oc-tab" id="oc" *ngIf="pageData?.viewType === 'form'">
+                <p class="m-15">You can define multiple outcomes for this task.When completing a task, the users selects one of the available outcomes, which can be used in eg. condition further on in the process.</p>
+                <form [formGroup]="outComeForm">
+                  <div class="row m-0">
+                    <div class="col-12">
+                      <!-- (change)="changeOutComeType()" -->
+                      <input type="radio" formControlName="outComeType" value="predefine"> Don't use custom outcomes, only show a 'complete' button.
+                      <br>
+                      <input type="radio" formControlName="outComeType" value="custom"> Use custom outcomes for this form.
+                    </div>
+                  </div>
+                  <div class="row" *ngIf="outComeForm.value.outComeType === 'custom'">
+                    <div class="col-12">
+                      <div class="row margin-outcome-heading">
+                        <div class="col-5">
+                          <h6>Possible outcomes</h6>
+                        </div>
+                        <div class="col-7">
+                          <button class="blue-bg btn-custom add-rm-btn white-t create-page-btn" (click)="addOutCome({id: '', name: ''})">
+                            <!-- Add outcomes -->
+                            <i class="fa fa-plus"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="outcome-margin" formArrayName="outComeList" *ngFor="let outCome of outComeForm.get('outComeList')['controls'];let i = index">
+                        <div [formGroupName]="i">
+                          <div class="row">
+                            <div class="col-5">
+                              <input type="text" formControlName="name" class="form-control" placeholder="outcome">
+                              <div *ngIf="outCome.get('name').hasError('required') && outCome.get('name').dirty">
+                                Please enter outcome.
+                              </div>
+                            </div>
+                            <div class="col-7" *ngIf="outComeForm.get('outComeList')['controls'].length > 1">
+                              <button class="blue-bg btn-custom add-rm-btn white-t create-page-btn" (click)="removeOutCome(i)">
+                                <!-- Remove outcomes -->
+                                <i class="fa fa-minus"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-6 mh-16">
+                      <button class="blue-bg btn-custom white-t create-page-btn pull-right" (click)="saveOutComes()">
+                        Save
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="nopage" *ngIf="!pagefound">
+          <span>No page selected! Please select or create page.</span>
+        </div>
+      </div>
+    </div>
+    <app-right-sidebar  [selectedViewPort]="selectedViewPort"></app-right-sidebar>
+  </ng-container>
+</div>
+<ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">  
+  <p style="color: white">Please Wait. </p>
+</ngx-spinner>

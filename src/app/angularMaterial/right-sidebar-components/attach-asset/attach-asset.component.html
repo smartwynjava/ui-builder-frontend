@@ -1,0 +1,14 @@
+<div fxLayout="row" class="attach-asset-dialog">
+    <h1 mat-dialog-title fxFlex="95">Pick Image From Assets</h1>
+    <mat-icon style="cursor: pointer;" (click)="closeModal()" fxFlex="5">close</mat-icon>
+</div>
+<mat-dialog-content style="max-height:90% !important;" >
+    <div class="assets-panel_items-row" fxLayout="row wrap" fxFlex="60">
+        <div *ngFor=" let asset of assets">
+            <div class="asset" [title]="asset.name">
+                <img [ngClass]="{'assets-panel_item-image':true, 'selectedImage': data?.selectedAsset?.id === asset.id}"
+                    [src]="asset.path" (click)="selectImage(asset)">
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>

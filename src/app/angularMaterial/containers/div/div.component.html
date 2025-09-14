@@ -1,0 +1,13 @@
+<app-general-components-renderer  
+    [controls]="field?.value"
+    [droppable]="from!=='preview'"
+    (controlDropped)="onDrop($event)"
+    [containerStyle]="customStyleFiltered"
+    [containerExistingStyles]="field?.style"
+    [containerClass]="field?.class"
+    [ngCustomStyle]="customStyle"
+    [droppable]="from!=='preview'"
+    [class.containers]="from!=='preview'"
+    [class.h-100-w-100]="true"
+    [viewport]="viewport"
+    ></app-general-components-renderer>

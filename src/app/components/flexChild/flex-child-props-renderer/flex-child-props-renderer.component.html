@@ -1,0 +1,13 @@
+<ng-container *ngIf="flexArray && flexArray.length>0">
+    <div fxLayout="row" *ngIf="selector" >
+        <div fxFlex="75">
+            <ng-container appLoadComponent [field]="selector" [group]="form">
+            </ng-container>
+        </div>
+        <button fxFlex="25" mat-button (click)="addfurtherProps()"><mat-icon *ngIf="!expand">expand_more</mat-icon><mat-icon *ngIf="expand">expand_less</mat-icon></button>
+    </div>
+    <div *ngIf="(flexArray) && (flexArray).length && flexArrayExpanded && flexArrayExpanded.length" fxLayout="column" fxLayoutAlign="start start">
+        <ng-container *ngFor="let field of flexArrayExpanded " appLoadComponent [field]="field" [group]="form">
+        </ng-container>
+    </div>
+</ng-container>

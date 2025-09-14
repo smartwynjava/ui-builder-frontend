@@ -1,0 +1,23 @@
+<ng-container *ngIf="field">
+<mat-icon [aria-hidden]="field.ariaHidden" *ngIf="service.checkNgIFPresent(field,'ngIF')"
+#icon1
+matSuffix
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+[color]='field.matFormFieldColor'
+[fontSet]='field.fontSet'
+[fontIcon]='field.fontIcon'
+[svgIcon]='field.svgIcon'
+[inline]='field.inline'
+[ngCustomStyle]="field.customStyle"
+[existingStyles]="field?.style"
+[ngClass]="field.class"
+>
+    {{field.icon}}
+</mat-icon>
+</ng-container>

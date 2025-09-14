@@ -1,0 +1,32 @@
+.viewport-contaier {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #22303c;
+}
+
+.viewport-toggle {
+    background: transparent;
+    border: 0;
+
+}
+
+.viewport-button {
+    background: transparent;
+    border: 0 !important;
+    color: white;
+}
+
+.viewport-button.mat-button-toggle-checked {
+    background-color: #3a4753;
+}
+
+.action-container {
+    display: flex;
+    color: white;
+
+    .viewport-menu-button.mat-button-disabled {
+        color: rgba(255, 255, 255, .3);
+    }
+}

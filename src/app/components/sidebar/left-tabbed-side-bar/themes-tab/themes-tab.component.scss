@@ -1,0 +1,120 @@
+h4 {
+  cursor: pointer !important;
+  outline: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.alert {
+  margin-bottom: unset;
+  margin: 12px 30px;
+}
+.mx-w-442 {
+  max-width: 442px;
+}
+.blog-wrap .info-para p {
+  word-break: break-all;
+  height: 58px;
+}
+.no-proj {
+  text-align: center;
+  font-size: 31px;
+  color: #666666;
+  border: 1px solid #e1e0e0;
+  border-radius: 20px;
+  margin-top: 39px;
+  box-shadow: 3px 3px #cecece;
+  padding: 10px;
+}
+.modal-footer-buttons{
+  padding: 15px 30px;
+  position: relative;
+}
+.mat-button-toggle-checked {
+  border-radius: 3px !important;
+  background-color: #22303c !important;
+  color: white;
+}
+
+.margin-40 {
+  margin-left: 40px;
+}
+.margin-80 {
+  margin-left: 80px;
+  margin-bottom: 20px;
+}
+.color-buttons {
+  margin-bottom: 20px;
+}
+.container-1 {
+  margin-top: 20px;
+  padding-bottom: 100px;
+}
+.container-2 {
+  margin-top: 20px;
+}
+.colors label{
+  margin-right: 10px;
+ 
+}
+.colors{
+  margin-bottom: 10px;
+}
+.color-input{
+  border: none;
+}
+.text-table tr td{
+  padding-right: 54px;
+  padding-bottom: 20px;
+}
+.toggle-font{
+  font-family: Montserrat;
+}
+
+#dropdownMenuButton {
+  cursor: pointer;
+  position: absolute;
+  right: 0px;
+  top: 19px;
+  width: 34px;
+  text-align: center;
+  color: #14434e;
+}
+.dropdown-menu {
+  padding: 0;
+}
+
+.dropdown-item {
+  padding: 10px;
+  display: flex;
+  span {
+    font-weight: 500;
+    color: #606a7f;
+    position: relative;
+    padding-left: 10px;
+    display: inline-block;
+    word-break: break-all;
+    padding-right: 15px;
+  }
+  mat-list-item:hover{
+    color: #14434e !important;
+  }
+}
+.disabledLink {
+  pointer-events: none;
+  color: #919191;
+
+  span {
+    color: #919191
+  }
+}
+
+.mat-form-field {
+  display: block;
+  position: relative;
+  flex: auto;
+  min-width: 0;
+  width: 100%;
+}

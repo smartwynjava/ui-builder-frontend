@@ -1,0 +1,213 @@
+<app-header></app-header>
+<ng-container *ngIf="!projectList?.length">
+  <ngx-spinner></ngx-spinner>
+</ng-container>
+<ng-container *ngIf="projectFetched">
+  <div class="top-button-head">
+      <div class="container-fluid">
+          <div class="row home-screen-heading">
+              <h3>Projects</h3>
+              <button *ngIf="projectList?.length" mat-raised-button color="accent" matTooltipPosition="after" matTooltip="Create New Project!" (click)="openCreateProjectModal()">
+                <mat-icon>add</mat-icon>
+                Create Project
+              </button>
+          </div>
+      </div>
+  </div>
+</ng-container>
+
+<div class="theme-bg full-vh">
+    <div class="container vd-container">
+        <div class="profle-blog">
+            <div class="cards-holding-container" [ngStyle]="{'justify-content':projectList?.length > 0?'flex-start':'center'}">
+              <ng-container *ngIf="projectList?.length && projectList?.length > 0">
+                <mat-card class="card card-margin" *ngFor="let projectData of projectList" (click)="resetProjectData(projectData);">
+                  <div class="white-bg">
+                    <div class="title-and-icon">
+                      <div fxLayout="row" class="create-date-container">
+                        <div class="time"> <mat-icon class="dateIcon">access_time</mat-icon>&nbsp;{{ projectData?.createdAt | date: 'MMM d, y'
+                          }}</div>
+                        <div class="time"> &nbsp;&nbsp;&nbsp;{{ projectData?.createdAt | date: 'hh:mm a' }}</div>
+                      </div>
+                      <button class="project-menu-button" (click)="$event.stopPropagation()" mat-icon-button [matMenuTriggerFor]="menu">
+                        <mat-icon class="project-menu-icon">more_vert</mat-icon>
+                      </button>
+                      <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="resetProjectData(projectData);">
+                          <mat-icon>launch</mat-icon>
+                          <span>Open</span>
+                        </button>
+                        <button mat-menu-item (click)="openEditProjectModal(projectData)">
+                          <img class="list-img" src="assets/images/project-setting-icon@3x.png" alt="" />
+                          <span>Settings</span>
+                        </button>
+                        <button mat-menu-item (click)="openDeleteProjectModal(projectData);">
+                          <mat-icon>delete_outline</mat-icon>
+                          <span>Delete</span>
+                        </button>
+                      </mat-menu>
+                    </div>
+                    <mat-divider class="divider-class"></mat-divider>
+                    <div class="card-content">
+                      <h4 class="title" title="{{projectData?.name}}">{{projectData?.name || '--'}}</h4>
+                      <p class="description">{{projectData?.description | slice:0:75}}{{projectData?.description ?
+                        ((projectData?.description.length > 76) ? '...' : '') : ''}}</p>
+                    </div>
+                  </div>
+                  <mat-divider></mat-divider>
+                  <mat-card-footer class="project-card-footer" matRipple>
+                      <button disableRipple="true" mat-flat-button class="open-project-button">
+                        <span>
+                          Open Project
+                        </span>
+                      </button>
+                  </mat-card-footer>
+                </mat-card>  
+              </ng-container>
+              
+              <ng-container *ngIf="projectFetched && !(projectList?.length > 0)">
+                <div class="no-proj">
+                  <div class="content">
+                    <h2>No Projects Found!</h2>
+                    <p>Unleash your ideas and bring them to life! We're excited to witness your creativity in action</p>
+                    <button mat-raised-button color="accent" matTooltipPosition="after" matTooltip="Create New Project!" (click)="openCreateProjectModal()">
+                      <mat-icon>add</mat-icon>
+                      Create Project
+                    </button>
+                  </div>
+                </div>
+              </ng-container>            
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal Add New Project -->
+<div class="modal fade modal-style " id="addnew-project" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+        <h2 mat-dialog-title class="modal-title d-block" id="exampleModalLabel">New Project</h2>
+      <form [formGroup]="addProjectForm">
+        <div class="form-container">
+          
+              <mat-form-field>
+                <input matInput required formControlName="projectName"  placeholder="Project name">
+              </mat-form-field>
+              <div class="text-danger animated bounce delay-1s" *ngIf="addProjectForm.get('projectName').dirty || addProjectForm.get('projectName').touched || invalidForm">
+                <span *ngIf="addProjectForm.get('projectName').hasError('required')">
+                  Please enter project name.
+                </span>
+                <span *ngIf="addProjectForm.get('projectName').hasError('minlength') && !(addProjectForm.get('projectName').hasError('pattern'))">
+                  Minimum length must be 2.
+                </span>
+                <span *ngIf="addProjectForm.get('projectName').hasError('maxlength')">
+                  Maximum length should not more than 32.
+                </span>
+                <span *ngIf="addProjectForm.get('projectName').hasError('pattern')">
+                  Invalid project name.
+                </span>
+              </div>
+            
+
+          
+              <mat-form-field>
+                <input matInput formControlName="description" placeholder="Description">
+              </mat-form-field>
+              <div class="animated bounce delay-1s" *ngIf="addProjectForm.get('description').dirty || addProjectForm.get('description').touched || invalidForm">
+                <mat-error *ngIf="addProjectForm.get('description').hasError('required')">
+                  Please enter project name.
+                </mat-error>
+                <mat-error *ngIf="addProjectForm.get('description').hasError('maxlength')">
+                  Maximum length should not more than 1000.
+                </mat-error>
+              </div>
+            
+        </div>
+        <div class="btn-action">
+          <button style="margin-right: 10px;" mat-raised-button type="button"  data-dismiss="modal">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" id="create-project" 
+            (click)="createProject()">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal To Delete Project -->
+<div class="modal fade modal-style " id="delete-project" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg mx-w-442" role="document">
+    <div class="modal-content">
+      <h2 class="modal-title d-block" id="exampleModalLabel">
+        <div class="delete-title">
+          <mat-icon color="warn">warning</mat-icon>
+          <span>Delete Project</span>
+        </div>
+      </h2>
+      <div class="">
+          <p style="padding-left: 24px;">Are you sure, you want to delete this project?</p>
+      </div>
+      <mat-dialog-actions class="btn-action" fxLayout="row" fxLayoutAlign="end center">
+        <button style="margin-right: 10px;" mat-raised-button type="button" data-dismiss="modal">No</button>
+        <button mat-raised-button type="submit" color="warn" id="delete-project-yes" (click)="deleteYes()">Yes</button>
+      </mat-dialog-actions>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Edit Project -->
+<div class="modal fade modal-style " id="edit-project" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <h2 class="modal-title d-block dialog-heading" id="exampleModalLabel">Edit Project</h2>
+      <form [formGroup]="editProjectForm">
+        <div class="form-container">
+         
+              <mat-form-field>
+                <input matInput required formControlName="projectName"  placeholder="Project name">
+              </mat-form-field>
+              <div class="text-danger animated bounce delay-1s" *ngIf="editProjectForm.get('projectName').dirty || editProjectForm.get('projectName').touched || invalidForm">
+                <span *ngIf="editProjectForm.get('projectName').hasError('required')">
+                  Please enter project name.
+                </span>
+                <span *ngIf="editProjectForm.get('projectName').hasError('maxlength')">
+                  Maximum length should not more than 32.
+                </span>
+                <span *ngIf="editProjectForm.get('projectName').hasError('pattern')">
+                  Invalid project name.
+                </span>
+              </div>
+           
+
+              <mat-form-field>
+                <input matInput formControlName="description" placeholder="Description">
+              </mat-form-field>
+              <div class="text-danger animated bounce delay-1s" *ngIf="editProjectForm.get('description').dirty || editProjectForm.get('description').touched || invalidForm">
+                <span *ngIf="editProjectForm.get('description').hasError('required')">
+                  Please enter project name.
+                </span>
+                <span *ngIf="editProjectForm.get('description').hasError('minlength')">
+                  Minimum length must be 2.
+                </span>
+                <span *ngIf="editProjectForm.get('description').hasError('maxlength')">
+                  Maximum length should not more than 1000.
+                </span>
+              </div>
+            
+        </div>
+      </form>
+      <div class="btn-action">
+        <button style="margin-right: 10px;" mat-raised-button type="button"  data-dismiss="modal">Cancel</button>
+        <button mat-raised-button color="primary" type="submit" id="edit-project" 
+          (click)="editProject()">Update</button>
+      </div>
+    </div>
+  </div>
+</div>

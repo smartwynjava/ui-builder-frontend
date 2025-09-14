@@ -1,0 +1,44 @@
+.selectionContainer {
+    height: 60px;
+    width: 60px;
+    background-color: rgb(215, 215, 215);
+}
+
+.propertyLabel {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.postionSelection {
+    font-size: 10px;
+}
+
+.positionInput {
+    margin-top: 15px;
+    align-items: center;
+}
+
+.hoverClass:hover {
+    color: rgb(44, 44, 44) !important;
+}
+
+.selectedCorner {
+    color: rgb(44, 44, 44) !important;
+
+}
+
+.selectionContainer {
+    grid-column-start: 1;
+    grid-row: 1 / span 3;
+    width: 64px;
+    height: 64px;
+    background: rgb(231, 231, 231);
+    display: inline-grid;
+    overflow: hidden;
+    justify-items: center;
+    border-width: 1px;
+    box-sizing: border-box;
+    gap: 0px;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+}

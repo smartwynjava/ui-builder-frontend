@@ -1,0 +1,157 @@
+<mat-form-field 
+  [ngCustomStyle]="customStyleFilter" [existingStyles]="field?.styleFilter" [ngClass]="field.classFilter"
+
+  appearance="standard"
+ *ngIf="field.addFiltering" style="padding:5px;">
+  <mat-label>Filter</mat-label>
+  <input  matInput (keyup)="applyFilter($event)" #input>
+</mat-form-field>     
+
+<mat-table *ngIf="field?.mainHeaders?.length>0"
+  [color]="field.color"
+  [dir]="field.dir"
+  [hidden]="field.hidden"
+  [title]="field.title? field.title: ''"
+  [dirname]="field.dirname"
+  [autofocus]="field.autofocus"
+  [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  [translate]="field.translate"
+  [draggable]="field.draggable"
+  [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field.class"
+      [dataSource]="dataSource" 
+      [fixedLayout]="field.fixedLayout"
+      matSort
+      cdkDropList
+      cdkDropListOrientation="horizontal"
+      (cdkDropListDropped)="drop($event)"
+      >
+    <!-- Columns -->
+    <ng-container *ngIf="field?.mainColumns?.length>0 && field?.mainHeaders?.length>0">
+      <ng-container *ngFor="let column of field?.mainColumns;let i = index">
+        <ng-container
+        [matColumnDef]="column.colDef"
+        [sticky]="column?.sticky" 
+        [stickyEnd]="column?.stickyEnd"
+        >
+            <mat-header-cell
+            [ngCustomStyle]="customStyleMatHeaderCell" [existingStyles]="field?.styleMatHeaderCell" [ngClass]="field.classMatHeaderCell"
+             *matHeaderCellDef mat-sort-header [disabled]="!column?.sort" cdkDrag [cdkDragDisabled]="!column?.draggable"
+            [ngStyle]="{'color': field?.headerFontColor, 'font-size': field?.headerFontSize}">
+            {{column.headerText}}
+            </mat-header-cell>
+        
+            <mat-cell
+            [ngCustomStyle]="customStyleMatCell" [existingStyles]="field?.styleMatCell" [ngClass]="field.classMatCell"
+            *matCellDef="let row;let i = index" 
+            [ngStyle]="{'color': field?.rowFontColor, 'font-size': field?.rowFontSize}">
+            {{row[column?.cellValue]}}
+            </mat-cell>
+              <ng-container *ngIf="column?.footerText">
+                <mat-footer-cell 
+                [ngCustomStyle]="customStyleMatFooterCell" [existingStyles]="field?.styleMatFooterCell" [ngClass]="field.classMatFooterCell"
+                *matFooterCellDef>  
+                {{column?.footerText}}
+                </mat-footer-cell>
+             </ng-container>
+
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <!-- additional columns-->
+    <ng-container *ngIf="field?.mainHeadersFooters?.length>0">
+
+      <ng-container *ngFor="let rows of field?.mainHeadersFooters">
+        <ng-container *ngIf="rows?.headerColumn?.length>0">
+          <ng-container *ngFor="let header of rows?.headerColumn">
+            <ng-container *ngIf="header.colDef" [matColumnDef]="header.colDef"
+            [sticky]="header.stickyHeaderCol || header.stickyFooterCol"
+            [stickyEnd]="header.stickyEndHeaderCol || header.stickyEndFooterCol" 
+            >
+              <ng-container *ngIf="header.headerText">
+                <mat-header-cell class="mat-header-cell" *matHeaderCellDef
+                  >{{header.headerText}}
+                </mat-header-cell>
+              </ng-container>
+              <ng-container *ngIf="header.footerText">
+                <mat-footer-cell class="mat-header-cell" *matFooterCellDef
+                  >{{header.footerText}}
+                </mat-footer-cell>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="field?.mainHeaders?.length>0">
+        <mat-header-row 
+        *matHeaderRowDef="field?.mainHeaders; sticky:field.matHeaderRowDefSticky" 
+        [ngStyle]="{'background': field?.headerRowColor}">
+        </mat-header-row>
+    </ng-container>
+    <ng-container *ngIf="field?.mainHeadersRow?.length>0">
+      <ng-container *ngFor="let header of field?.mainHeadersRow">
+        <mat-header-row 
+          class="matTable-1636977963432 mat-header-row"
+          *matHeaderRowDef="header?.headers;sticky:header?.stickyHeader"
+        >
+        </mat-header-row>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="field?.mainFootersRow?.length>0">
+      <ng-container *ngFor="let footer of field?.mainFootersRow">
+        <ng-container *ngIf="footer.footers.length>0">
+          <mat-footer-row *matFooterRowDef="footer?.footers;sticky: footer?.stickyFooter"> </mat-footer-row>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="field.matRipple">
+      <mat-row matRipple
+      *matRowDef="let row; columns: field?.mainHeaders;" 
+      [ngStyle]="{'background': field?.rowColor}">
+      </mat-row>
+    </ng-container>
+    <ng-container *ngIf="!field.matRipple">
+      <mat-row
+      *matRowDef="let row; columns: field?.mainHeaders;" 
+      [ngStyle]="{'background': field?.rowColor}">
+      </mat-row>
+    </ng-container>
+    <ng-container *ngIf="field?.mainFooters?.length>0">
+      <mat-footer-row 
+      *matFooterRowDef="field?.mainFooters; sticky:field?.matFooterRowDefSticky" >
+      </mat-footer-row>
+    </ng-container>
+     <!-- Row shown when there is no matching data. -->
+     <div *ngIf="field.matNoDataRowMessage" >
+        <tr class="mat-row" *matNoDataRow colspan="4">
+        <td class="mat-cell" [ngCustomStyle]="customStyleMatNoDataRow" [existingStyles]="field?.styleMatNoDataRow" [ngClass]="field.classMatNoDataRow">{{field.matNoDataRowMessage}}</td>
+        </tr>
+     </div>
+</mat-table>
+<div *ngIf="field?.mainHeaders?.length<=0" 
+[dir]="field.dir"
+[hidden]="field.hidden"
+[title]="field.title? field.title: ''"
+[attr.contenteditable]="field.contenteditable"
+[tabindex]="field.tabindex"
+[spellcheck]="field.spellcheck"
+[translate]="field.translate"
+[draggable]="field.draggable"
+[ngCustomStyle]="customStyleMatNoDataRow" [existingStyles]="field?.styleMatNoDataRow" [ngClass]="field.classMatNoDataRow"
+>
+{{field.matNoDataRowMessage}}
+</div>
+<mat-paginator *ngIf="field.addPagination" 
+  [ngCustomStyle]="customStyleMatPaginator" [existingStyles]="field?.styleMatPaginator" [ngClass]="field.classMatPaginator"
+  [pageSizeOptions]="field?.pageSizeOptions"
+  [ngStyle]="{'background':field?.paginationRowBgColor}"
+  [showFirstLastButtons]="field?.showFirstLastButtons"
+  [disabled]="field?.pageDisabled"
+  [hidePageSize]="field?.hidePageSize"
+  [length]="field.pageLength"
+  [pageSize]="field.pageSize"
+  [pageIndex]="field.pageIndex"
+  [aria-label]="field?.paginatorAriaLabel">
+</mat-paginator>

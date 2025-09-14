@@ -1,0 +1,376 @@
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'addVariable'">New Variable</h2>
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'editVariable'">Edit Variable</h2>
+<mat-dialog-content>
+  <form [formGroup]="addNewVariableForm">
+    <div class="modal-body" style="padding: 10px;">
+      <div class="new-variable-info-container" fxLayout="row wrap">
+        <mat-form-field class="new-variable-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new variable">Name</mat-label>
+          <input matInput formControlName="variableName" required pattern="[^\s]+">
+          <mat-error *ngIf="addNewVariableForm.controls['variableName'].hasError('required')">
+            Text is required.
+          </mat-error>
+          <mat-error *ngIf="addNewVariableForm.controls['variableName'].hasError('pattern')">
+            Text must not contain spaces.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="new-variable-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="variableService" (selectionChange)="changeVariableService()">
+            <mat-option value="model">Model</mat-option>
+            <!-- <mat-option value="restApi">Rest API</mat-option> -->
+            <mat-option value="serviceVariable">Typescript Service Variable</mat-option>
+            <mat-option value="input">@Input()</mat-option>
+            <mat-option value="output">@Output()</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div class="spacer">
+        
+        </div>
+        <mat-form-field *ngIf="addNewVariableForm.value.variableService == 'restApi'" class="new-variable-info-item"
+          fxFlex.gt-sm="30" fxFlex="40">
+          <mat-label fcHelp="Enter name of the function you want to create in selected service">Function Name
+          </mat-label>
+          <input matInput formControlName="methodName">
+        </mat-form-field>
+
+        <mat-form-field
+          *ngIf="addNewVariableForm.value.variableService == 'restApi' ||  addNewVariableForm.value.variableService == 'serviceVariable'"
+          class="new-variable-info-item" fxFlex.gt-sm="30" fxFlex="40">
+          <mat-label>Select Service</mat-label>
+          <mat-select formControlName="serviceData"
+            (selectionChange)="getMethods(addNewVariableForm.value.serviceData)">
+            <mat-option *ngFor="let serviceData of serviceFileList" [value]="serviceData">
+              {{ serviceData.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field *ngIf=" addNewVariableForm.value.variableService == 'serviceVariable'"
+          class="new-variable-info-item" fxFlex.gt-sm="30" fxFlex="40">
+          <mat-label>Select Function</mat-label>
+          <mat-select formControlName="methodData">
+            <mat-option (click)="selectedMethod(method)" *ngFor="let method of methodList" [value]="method">
+              {{method.name}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button *ngIf="addNewVariableForm.value.variableService == 'restApi'" fcHelp="Click to refresh services list"
+          class=" new-variable-info-item" fxFlex.gt-sm="5" fxFlex="10" mat-icon-button color="accent"
+          (click)="refreshServiceFiles()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+
+      </div>
+      <div class="form-group">
+        <h5
+          *ngIf="addNewVariableForm.value.variableService !== 'serviceVariable' && addNewVariableForm.value.variableService !== 'output'">
+          Properties</h5>
+        <h5 *ngIf="addNewVariableForm.value.variableService === 'serviceVariable' && jsonDataSet">Data Set</h5>
+        
+        <div *ngIf="addNewVariableForm.value.variableService === 'serviceVariable' && jsonDataSet">
+          <mat-form-field fxFlex="110" appearance="none">
+            <div style="height: 200px">
+              <ngx-monaco-editor style="height: 100%;" name="jsoncode" [options]="editorOptionsJson"
+                formControlName="jsonDataSet" ></ngx-monaco-editor>
+            </div>
+            <textarea matInput hidden></textarea>
+          </mat-form-field>
+        </div>
+        
+        <!-- <h5 *ngIf="addNewVariableForm.value.variableService === 'serviceVariable'">Parameters</h5> -->
+        <div *ngIf="['model', 'input'].includes(addNewVariableForm.value.variableService)">
+          <div fxLayout="row wrap">
+            <mat-form-field fxFlex.gt-sm="30" fxFlex="45">
+              <mat-label fcHelp="Select the data type of static variable, string, number, etc.
+                    Selecting a generated service type will create a static structure based on that type">
+                Datatype
+              </mat-label>
+              <mat-select formControlName="variableType" (selectionChange)="onVariableTypeSelect()">
+                <mat-option value="string">String</mat-option>
+                <mat-option value="number">Number</mat-option>
+                <mat-option value="boolean">Boolean</mat-option>
+                <mat-option value="date">Date</mat-option>
+                <mat-option value="objectStructured">Key-Value</mat-option>
+                <mat-option value="objectJson">JSON</mat-option>
+
+              </mat-select>
+            </mat-form-field>
+
+            <div class="checkbox-container" *ngIf="addNewVariableForm.value.variableType !== 'objectJson'">
+              <mat-checkbox formControlName="isList" (change)="changeIsListValue()">
+                Is list
+              </mat-checkbox>
+              <span fcHelp="Check this if you want the variable to be an array of selected type"></span>
+            </div>
+
+          </div>
+
+
+          <h6 *ngIf="addNewVariableForm.value.variableType === 'objectStructured'">Object structure</h6>
+          <div *ngIf="addNewVariableForm.value.variableType === 'objectStructured'">
+            <button class="add-button" mat-icon-button color="accent" (click)="addItemKeys('','string')">
+              <mat-icon>add</mat-icon>
+            </button>
+
+            <div formArrayName="objectKeys"
+              *ngFor="let item of addNewVariableForm.get('objectKeys')['controls'];let i = index">
+              <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                <mat-form-field fxFlex="20">
+                  <input matInput formControlName="keyName" placeholder="Key Name" />
+                </mat-form-field>
+                <mat-form-field appearance="legacy" fxFlex="20">
+                  <mat-label>Choose the Value DataType</mat-label>
+                  <mat-select formControlName="keyType">
+                    <mat-option value="string">String</mat-option>
+                    <mat-option value="number">Number</mat-option>
+                    <mat-option value="boolean">Boolean</mat-option>
+                    <mat-option value="date">Date</mat-option>
+                    <mat-option value="jsonType">JSON</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <button mat-icon-button color="accent" class="pull-right" (click)="removeItemKeys(i)"
+                  *ngIf="addNewVariableForm.value.objectKeys.length > 1">
+                  <mat-icon>remove</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="addNewVariableForm.value.variableType === 'objectJson'">
+            <mat-form-field fxFlex="110" appearance="none">
+              <div style="height: 200px">
+                <ngx-monaco-editor style="height: 100%;" name="jsoncode" [options]="editorOptionsJson"
+                  formControlName="jsonData" (ngModelChange)="changes($event)"></ngx-monaco-editor>
+
+              </div>
+              <textarea matInput hidden></textarea>
+
+
+            </mat-form-field>
+          </div>
+          <div class="t-a-right" align="right" *ngIf="addNewVariableForm.value.variableType === 'objectStructured'">
+            <button color="accent" mat-flat-button (click)="applyKeys()">
+              Apply Keys
+            </button>
+          </div>
+
+          <h5 *ngIf="addNewVariableForm.value.variableType && addNewVariableForm.value.variableType !== 'objectJson' ">
+            Data
+            <span fcHelp="Here you can edit the structure of dataset your variable holds,
+                  through text editor you can do so by editing the variable json">
+            </span>
+          </h5>
+          <button class="add-button" mat-icon-button color="accent"
+            *ngIf="addNewVariableForm.value.isList && addNewVariableForm.value.variableType !== 'objectJson'"
+            (click)="addNewVariableItem()">
+            <mat-icon>add</mat-icon>
+          </button>
+          <div formArrayName="newVariableValue"
+            *ngFor="let item of addNewVariableForm.get('newVariableValue')['controls'];let i = index">
+            <div [formGroupName]="i" fxLayout="row wrap" *ngIf="addNewVariableForm.value.variableType !== 'objectJson'">
+
+              <div *ngFor="let objKeys of item['controls'] | keyvalue; let innerIdx = index" fxLayout="row wrap"
+                fxFlex="100">
+                <div fxFlex="45">
+                  <mat-form-field id="input" *ngIf="evaluateInputType(addNewVariableForm,objKeys,item['controls'])" fxFlex="100">
+                    <input matInput type="input" [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" />
+                  </mat-form-field>
+                  <mat-form-field id="inputNumber" *ngIf="evaluateOtherType(addNewVariableForm,objKeys,item['controls'],'number')" fxFlex="100">
+                    <input matInput type="number" [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" />
+                  </mat-form-field>
+                  <mat-form-field id="date" *ngIf="evaluateOtherType(addNewVariableForm,objKeys,item['controls'],'date')" fxFlex="100">
+                    <input matInput [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" [matDatepicker]="picker" />
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                  <div id="checkbox" class="checkbox-container"
+                    *ngIf="evaluateOtherType(addNewVariableForm,objKeys,item['controls'],'boolean')">
+                    <mat-checkbox [formControlName]="objKeys?.key">{{objKeys?.key}}</mat-checkbox>
+                  </div>
+                </div>
+                <div fxFlex="100" id="jsonType" class="keyvalue-json-container" *ngIf="evaluateOtherType(addNewVariableForm,objKeys,item['controls'],'jsonType')">
+                  <mat-label>{{objKeys?.key}}</mat-label>
+                  <mat-form-field appearance="none">
+                    <div style="height: 200px">
+                      <ngx-monaco-editor style="height: 100%;" name="jsonType" [options]="editorOptionsJson" [formControlName]="objKeys?.key"
+                        (ngModelChange)="changes($event)"></ngx-monaco-editor>
+                    </div>
+                    <textarea matInput hidden></textarea>
+                
+                
+                  </mat-form-field>
+                </div>
+                <!-- <div >
+                </div> -->
+                <button
+                  *ngIf="innerIdx === 0 && addNewVariableForm.value.newVariableValue.length > 1 && objKeys?.key!=='keyType'"
+                  mat-icon-button color="accent" (click)="removeNewVariableItem(i)" tabindex="-1">
+                  <mat-icon>remove</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div fxLayout="row wrap" *ngIf="addNewVariableForm.value.variableService === 'serviceVariable'">
+          <div fxFlex=50 *ngIf="addNewVariableForm.get('methodData')['value']">
+            <div formArrayName="parameter"
+              *ngFor="let item of addNewVariableForm.get('parameter')['controls'];let i = index">
+                  <div fxFlex="45" [formGroupName]="i">
+                    <div *ngFor="let item1 of item['controls']|keyvalue" >
+                      <mat-form-field id="input" *ngIf="evaluateType(addNewVariableForm,item1,item['controls'],'string')" fxFlex="100">
+                        <input matInput type="input" [formControlName]="item1.key" />
+                      </mat-form-field>
+                      <mat-form-field id="inputNumber" *ngIf="evaluateType(addNewVariableForm,item1,item['controls'],'number')" fxFlex="100">
+                        <input matInput type="number" [formControlName]="item1.key" />
+                      </mat-form-field>
+                      <mat-form-field id="date" *ngIf="evaluateType(addNewVariableForm,item1,item['controls'],'date')" fxFlex="100">
+                        <input matInput [formControlName]="item1.key" [matDatepicker]="picker" />
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                      </mat-form-field>
+                      <div id="checkbox" class="checkbox-container" *ngIf="evaluateType(addNewVariableForm,item1,item['controls'],'boolean')">
+                        <mat-checkbox [formControlName]="item1.key">{{item1.key}}</mat-checkbox>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                                  <app-expression-input fxFlex  [variables]="variableList"
+                                    [label]="item.parameterName">
+                </app-expression-input>
+              </div> -->
+            </div>
+          </div>
+
+        </div>
+        <div fxLayout="row wrap" *ngIf="addNewVariableForm.value.variableService === 'restApi'">
+          <div fxLayout class="req-url">
+            <mat-form-field class="new-variable-info-item" fxFlex.sm="25" fxFlex="20">
+              <mat-label>Request Method</mat-label>
+              <mat-select formControlName="requestMethod">
+                <mat-option value="get">GET</mat-option>
+                <mat-option value="post">POST</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="new-variable-info-item" fxFlex.sm="30" fxFlex="80">
+              <input formControlName="apiUrl" matInput placeholder="Url" />
+            </mat-form-field>
+          </div>
+
+          <div class="req-url ">
+            <mat-tab-group>
+              <mat-tab label="Params">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionParam">Expression</mat-slide-toggle>
+                </div>
+                <div *ngIf="!addNewVariableForm.value.addExpressionParam">
+                  <div formArrayName="requestParams"
+                    *ngFor="let item of addNewVariableForm.get('requestParams')['controls'];let i = index">
+
+                    <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('key')" placeholder="Key Name" />
+                      </mat-form-field>
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('value')" placeholder="Key Value" />
+                      </mat-form-field>
+                      <button class="pull-right" mat-icon-button color="accent"
+                        (click)="addRequestKeys('params',{key:'',value:''})" *ngIf="i == 0">
+                        <mat-icon>add</mat-icon>
+                      </button>
+                      <button mat-icon-button color="accent" class="pull-right" (click)="removeRequestKeys('params',i)"
+                        *ngIf="addNewVariableForm.value.requestParams.length > 1 && i != 0">
+                        <mat-icon>remove</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="addNewVariableForm.value.addExpressionParam">
+                  <app-expression-input fxFlex formControlName="expressionParam" [variables]="variableList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+              <mat-tab label="Headers">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionHeader">Expression
+                  </mat-slide-toggle>
+                </div>
+                <div *ngIf="!addNewVariableForm.value.addExpressionHeader">
+                  <div formArrayName="requestHeaders"
+                    *ngFor="let item of addNewVariableForm.get('requestHeaders')['controls'];let i = index">
+                    <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('key')" placeholder="Key Name" />
+                      </mat-form-field>
+
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('value')" placeholder="Key Value" />
+                      </mat-form-field>
+
+                      <button class="pull-right" mat-icon-button color="accent"
+                        (click)="addRequestKeys('headers', {key:'',value:''})" *ngIf="i == 0">
+                        <mat-icon>add</mat-icon>
+                      </button>
+
+                      <button mat-icon-button color="accent" class="pull-right" (click)="removeRequestKeys('headers',i)"
+                        *ngIf="requestHeaders.length > 1  && i != 0">
+                        <mat-icon>remove</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="addNewVariableForm.value.addExpressionHeader">
+                  <app-expression-input fxFlex formControlName="expressionHeader" [variables]="variableList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+              <mat-tab label="Body" *ngIf="addNewVariableForm.value.requestMethod == 'post'">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionBody">Expression</mat-slide-toggle>
+                </div>
+                <div *ngIf="!addNewVariableForm.value.addExpressionBody">
+                  <mat-form-field fxFlex="110" appearance="none">
+                    <div style="height: 200px">
+                      <ngx-monaco-editor style="height: 100%;" name="jsonrequestbody" [options]="editorOptionsJson"
+                        formControlName="requestBody" (ngModelChange)="changes($event)"></ngx-monaco-editor>
+
+                    </div>
+                    <textarea matInput hidden></textarea>
+
+
+                  </mat-form-field>
+                </div>
+                <div *ngIf="addNewVariableForm.value.addExpressionBody">
+                  <app-expression-input fxFlex formControlName="expressionBody" [variables]="variableList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<div class="spacer"></div>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button data-dismiss="modal" (click)="onNoClick()">Cancel</button>
+  <button *ngIf="data.pagecontent==='addVariable' && addNewVariableForm.value.variableType==='objectJson'"
+    color="primary" mat-raised-button [disabled]="disableButton && !addNewVariableForm.get('variableName').value" (click)="addNewVariableFunc()" id="add-new-variable">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editVariable' && addNewVariableForm.value.variableType==='objectJson'"
+    color="primary" mat-raised-button [disabled]="disableButton && !addNewVariableForm.get('variableName').value" (click)="editVariableFunc()" id="add-new-variable">
+    Update
+  </button>
+  <button *ngIf="data.pagecontent==='addVariable' && addNewVariableForm.value.variableType!=='objectJson'"
+    color="primary" [disabled]="disableButton && !addNewVariableForm.get('variableName').value"  mat-raised-button (click)="addNewVariableFunc()" id="add-new-variable">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editVariable' && addNewVariableForm.value.variableType!=='objectJson'"
+    color="primary" [disabled]="disableButton && !addNewVariableForm.get('variableName').value"  mat-raised-button (click)="editVariableFunc()" id="add-new-variable">
+    Update
+  </button>
+</mat-dialog-actions>

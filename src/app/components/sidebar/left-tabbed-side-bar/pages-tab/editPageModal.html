@@ -1,0 +1,46 @@
+<div fxLayout='column' style="padding: 24px; height: 100% !important;" >
+  <h1 mat-dialog-title>Rename {{this.selectedPageData?.viewType === 'page' ? 'View' : 'Form'}}</h1>
+
+<mat-dialog-content style=" max-height:55vh !important ; overflow-y: auto;margin: 0px; padding: 0;" >
+  <form [formGroup]="editPageForm">
+    <mat-form-field style="width: 340px;">
+      <mat-label>
+        {{this.selectedPageData?.viewType === 'page' ? 'View' : 'Form'}} Name:
+      </mat-label>
+      <input matInput type="text" formControlName="pageName" (keypress)="stopEvent($event)"
+        placeholder="Enter {{this.selectedPageData?.viewType === 'page' ? 'view' : 'form'}} name" />
+    </mat-form-field>
+
+    <div class="text-danger"
+      *ngIf="editPageForm.get('pageName').dirty || editPageForm.get('pageName').touched">
+      <span *ngIf="editPageForm.get('pageName').hasError('required')">
+        Please enter {{this.selectedPageData?.viewType === 'page' ? 'view' : 'form'}} name.
+      </span>
+      <span *ngIf="editPageForm.get('pageName').hasError('minlength') &&
+          !editPageForm.get('pageName').hasError('pattern')">
+        Minimum length must be 2.
+      </span>
+      <span *ngIf="editPageForm.get('pageName').hasError('maxlength')">
+        Maximum length should not more than 50.
+      </span>
+      <span *ngIf="editPageForm.get('pageName').hasError('pattern')">
+        Invalid {{this.selectedPageData?.viewType === 'page' ? 'view' : 'form'}} name.
+      </span>
+    </div>
+  </form>
+
+</mat-dialog-content>
+<mat-dialog-actions style="margin-top: 20px;" class="fc-text-right" align="end">
+    <button mat-raised-button data-dismiss="modal" (click)="onNoClick()">
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" [disabled]="createPageDisable" id="edit-page-yes" (click)="editPage()">
+      <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Save
+    </button>
+</mat-dialog-actions>
+
+</div>
+  
+  
+  
+ 

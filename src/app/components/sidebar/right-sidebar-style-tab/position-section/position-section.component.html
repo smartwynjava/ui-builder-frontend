@@ -1,0 +1,35 @@
+<div class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">Position</mat-label>
+        <div fxFlex="75">
+            <app-option-selection [property]="positionProp" (styleOutput)="changeVal($event,'position')">
+            </app-option-selection>
+        </div>
+    </div>
+
+    <div fxFlex="100" *ngIf="['fixed','absolute'].includes(values['position'])" class="positionSelectionContainer">
+        <app-position-selection fxFlex="75" [property]="selectedPosition" (styleOutput)="setPositionStyles($event)"></app-position-selection>
+    </div>
+    <div fxFlex="100" *ngIf="['sticky','relative','fixed','absolute'].includes(values['position'])" class="positionStyle">
+        <app-position-styles [formControl]="positionStyles" fxFlex="75"></app-position-styles>
+    </div>
+    <div fxFlex="100"  *ngIf="['sticky','relative','fixed','absolute'].includes(values['position'])" class="zIndexContainer">
+        <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">z-Index</mat-label>
+        <app-input-and-unit-select fxFlex="40" propertyName="zIndex" [formControl]="zIndex"></app-input-and-unit-select>
+    </div>
+    <div class="floatClearHeading" (click)="showOrHideProps()">
+        <mat-icon>{{showProps?'arrow_drop_down':'arrow_right'}}</mat-icon> <span> Float and Clear</span>
+    </div>
+    <div *ngIf="showProps" fxFlex="100" fxLayout="column" fxLayoutGap="2px">
+        <div fxFlex="100" fxLayoutAlign="space-between center">
+            <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">Float</mat-label>
+            <app-toggle-button-selection fxFlex="75" [property]="floatProp" (styleOutput)="changeVal($event,'float')">
+            </app-toggle-button-selection>
+        </div>
+        <div fxFlex="100" fxLayoutAlign="space-between center" *ngIf="section.properties['clear']">
+            <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">Clear</mat-label>
+            <app-toggle-button-selection fxFlex="75" *ngIf="true" [property]="clearProp" (styleOutput)="changeVal($event,'clear')">
+            </app-toggle-button-selection>
+        </div>
+    </div>
+    </div>

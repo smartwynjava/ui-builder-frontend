@@ -1,0 +1,11 @@
+.buttonChip {
+    border-width: 0px !important;
+    height: auto !important;
+    width: auto !important;
+    display: flex;
+}
+.assetName {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}

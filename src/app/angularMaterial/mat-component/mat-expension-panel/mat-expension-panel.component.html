@@ -1,0 +1,42 @@
+<mat-accordion [attr.role]="field.role">
+    <mat-expansion-panel 
+    [attr.role]="field.role" [attr.aria-controls]="field?.ariaControls" *ngFor="let data of field.value" (click)="selectControl(data)">
+      <mat-expansion-panel-header
+      >
+        <mat-panel-title
+        >
+          {{data.matPanelTitle}}
+        </mat-panel-title>
+        <mat-panel-description
+        >
+          {{data.matPanelDescription}}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <div [ngStyle]="{'border': '1px dotted'}">
+        <!-- (drop)="onDrop($event)"
+        (click)="selectControl(tile, ind, $event)"
+         -->
+        <div ngxDroppable="builder-design" [model]="field.value"
+          (drop)="onDrop($event)" direction="mixed" class="dnd-container">
+          <!-- (click)="gridControl(controlField, $event)" -->
+          <!-- [ngStyle]="{width:controlField.type === 'grid' || controlField.type === 'matTable' || controlField.type === 'form'? '100%': '', 'height':controlField.type === 'form'? '100vh': ''}" -->
+          <div *ngFor="let controlField of data.value; let i = index" ngxDraggable [dropZones]="['builder-design']" [model]="controlField" [ngStyle]="{'width': '100%', 'height': '100px'}" class="dnd-item" (click)="selectControl(controlField)">
+            <div class="draggable-item" appLoadComponent
+              [field]="controlField"
+              [group]="group">
+              <!-- *ngIf="from !== 'preview'" -->
+              <span ngxDragHandle class="column-drag-handle">&#x2630;</span>
+            </div>
+            <!-- *ngIf="from !== 'preview'" -->
+            <div class="edit">
+              <a href="javascript:;" (click)="deleteGridControl(field.value, controlField)">
+                <i class="fa fa-trash fa-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </mat-expansion-panel>
+
+  </mat-accordion>

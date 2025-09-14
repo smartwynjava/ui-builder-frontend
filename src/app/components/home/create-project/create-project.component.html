@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>New Project</h2>
+<mat-dialog-content>
+  <form [formGroup]="addProjectForm">
+    <div class="form-container">
+
+      <mat-form-field>
+        <input matInput required formControlName="projectName" placeholder="Project name">
+      </mat-form-field>
+      <div class="text-danger animated bounce delay-1s"
+        *ngIf="addProjectForm.get('projectName').dirty || addProjectForm.get('projectName').touched || invalidForm">
+        <span *ngIf="addProjectForm.get('projectName').hasError('required')">
+          Please enter project name.
+        </span>
+        <span
+          *ngIf="addProjectForm.get('projectName').hasError('minlength') && !(addProjectForm.get('projectName').hasError('pattern'))">
+          Minimum length must be 2.
+        </span>
+        <span *ngIf="addProjectForm.get('projectName').hasError('maxlength')">
+          Maximum length should not more than 32.
+        </span>
+        <span *ngIf="addProjectForm.get('projectName').hasError('pattern')">
+          Invalid project name.
+        </span>
+      </div>
+
+      <mat-form-field>
+        <input matInput formControlName="description" placeholder="Description">
+      </mat-form-field>
+      <div class="animated bounce delay-1s"
+        *ngIf="addProjectForm.get('description').dirty || addProjectForm.get('description').touched || invalidForm">
+        <mat-error *ngIf="addProjectForm.get('description').hasError('required')">
+          Please enter project name.
+        </mat-error>
+        <mat-error *ngIf="addProjectForm.get('description').hasError('maxlength')">
+          Maximum length should not more than 1000.
+        </mat-error>
+      </div>
+
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="btn-action" fxLayout="row" fxLayoutAlign="end center">
+  <button style="margin-right: 10px;" mat-raised-button color="accent" type="button"
+    data-dismiss="modal">Cancel</button>
+  <button mat-raised-button color="primary" type="submit" id="create-project"
+    (click)="createProject()">Create</button>
+</mat-dialog-actions>

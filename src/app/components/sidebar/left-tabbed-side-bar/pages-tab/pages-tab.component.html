@@ -1,0 +1,44 @@
+
+<div class="current-project">
+    <!-- <div class="search-box">
+      <form class="search-form">
+        <span class="search-icon"><img src="assets/images/search-icon@3x.png" alt="" /></span><input
+          class="form-control form-control-lg form-control-borderless" (keyup)="searchPage($event)" type="search"
+          placeholder="Search... " />
+      </form>
+    </div> -->
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="0px">
+      <app-search (searchValueEmitter)="searchPage($event)" style="max-width: 200px;" ></app-search>
+
+      <div class="example-button-container">
+        <button mat-mini-fab color="accent" (click)="openPageModal()">
+          <mat-icon inline="true">add</mat-icon>
+        </button>
+      </div>
+    </div>
+    <ul class="project-list-wrap">
+      <li *ngFor="let page of pageList; let i = index" [ngStyle]="{'background-color': (page.id==currPage.id) ? '#daf0f4' : '#ffffff'}">
+        <a href="javascript:void(0)" (click)="getselectedPageData(page)">
+          <mat-icon color="primary">insert_drive_file</mat-icon>
+          <span>{{ page?.pageName}}</span>
+        </a>
+
+        <i class="fa fa-ellipsis-v dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown"
+          aria-haspopup="true" aria-expanded="false"></i>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a class="dropdown-item" (click)="openEditModal(page, i)" href="javascript:;">
+            <mat-icon>edit</mat-icon>
+            <span>Rename</span>
+          </a>
+          <a class="dropdown-item border-bottom" (click)="openDeleteModal(page, i)"
+            href="javascript:;">
+            <mat-icon>delete</mat-icon>
+            <span>Delete</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+</div>
+
+

@@ -1,0 +1,95 @@
+<mat-label *ngIf="['prefixType','suffixType'].includes(field.changeableKey)" style="font-size: 12px;font-weight: 500 ;display: flex;color: rgba(0, 0, 0, 0.4); text-transform: capitalize;">
+  {{field.label}}
+</mat-label>
+<mat-radio-group *ngIf="service.evaluate(field)"
+      [title]="field.title? field.title: ''"
+      [form]="field.forForm"
+      [dirname]="field.dirname"
+      [required]="field.required"
+      [placeholder]="field.label"
+      [disabled]="field.disabled"
+      [title]="field.title"
+      [autofocus]="field.autofocus"
+      [draggable]="field.draggable" 
+      [hidden]="field.hidden"
+      [translate]="field.translate"
+      [tabindex]="field.tabindex"
+      [labelPosition]="field.labelPosition"
+      [name]="field.name"
+      [accesskey] = "field.accesskey"
+      [panelClass]="field.panelClass"
+      [dir]="field.dir"
+      [existingStyles]="field?.style"
+      [fxLayoutAlign]="fxlayoutalign"
+      [fxLayoutAlign.xs]="fxlayoutalignxs"
+      [fxLayoutAlign.sm]="fxlayoutalignsm"
+      [fxLayoutAlign.md]="fxlayoutalignmd"
+      [fxLayoutAlign.lg]="fxlayoutalignlg"
+      [fxLayoutAlign.xl]="fxlayoutalignxl"
+      [fxLayoutAlign.lt-sm]="fxlayoutalignltsm"
+      [fxLayoutAlign.lt-md]="fxlayoutalignltmd"
+      [fxLayoutAlign.lt-lg]="fxlayoutalignltlg"
+      [fxLayoutAlign.lt-xl]="fxlayoutalignltxl"
+      [fxLayoutAlign.gt-xs]="fxlayoutaligngtxs"
+      [fxLayoutAlign.gt-sm]="fxlayoutaligngtsm"
+      [fxLayoutAlign.gt-md]="fxlayoutaligngtmd"
+      [fxLayoutAlign.gt-lg]="fxlayoutaligngtlg"
+
+      [fxLayout] = "fxlayout"
+      [fxLayout.xs] = "fxlayoutxs"
+      [fxLayout.sm] = "fxlayoutsm"
+      [fxLayout.md] = "fxlayoutmd"
+      [fxLayout.lg] = "fxlayoutlg"
+      [fxLayout.xl] = "fxlayoutxl"
+      [fxLayout.lt-sm] = "fxlayoutltsm"
+      [fxLayout.lt-md] = "fxlayoutltmd"
+      [fxLayout.lt-lg] = "fxlayoutltlg"
+      [fxLayout.lt-xl] = "fxlayoutltxl"
+      [fxLayout.gt-xs] = "fxlayoutgtxs"
+      [fxLayout.gt-sm] = "fxlayoutgtsm"
+      [fxLayout.gt-md] = "fxlayoutgtmd"
+      [fxLayout.gt-lg] = "fxlayoutgtlg"
+
+      [fxLayoutGap]="field.fxLayoutGap ? field.fxLayoutGap : 'unset'"
+      [fxLayoutGap.xs]="field.fxLayoutGapXs ? field.fxLayoutGapXs : 'unset'"
+      [fxLayoutGap.sm]="field.fxLayoutGapSm ? field.fxLayoutGapSm : 'unset'"
+      [fxLayoutGap.md]="field.fxLayoutGapMd ? field.fxLayoutGapMd : 'unset'"
+      [fxLayoutGap.lg]="field.fxLayoutGapLg ? field.fxLayoutGapLg : 'unset'"
+      [fxLayoutGap.xl]="field.fxLayoutGapXl ? field.fxLayoutGapXl : 'unset'"
+      [fxLayoutGap.lt-sm]="field.fxLayoutGapLtSm ? field.fxLayoutGapLtSm : 'unset'"
+      [fxLayoutGap.lt-md]="field.fxLayoutGapLtMd ? field.fxLayoutGapLtMd : 'unset'"
+      [fxLayoutGap.lt-lg]="field.fxLayoutGapLtLg ? field.fxLayoutGapLtLg : 'unset'"
+      [fxLayoutGap.lt-xl]="field.fxLayoutGapLtXl ? field.fxLayoutGapLtXl : 'unset'"
+      [fxLayoutGap.gt-xs]="field.fxLayoutGapGtXs ? field.fxLayoutGapGtXs : 'unset'"
+      [fxLayoutGap.gt-sm]="field.fxLayoutGapGtSm ? field.fxLayoutGapGtSm : 'unset'"
+      [fxLayoutGap.gt-md]="field.fxLayoutGapGtMd ? field.fxLayoutGapGtMd : 'unset'"
+      [fxLayoutGap.gt-lg]="field.fxLayoutGapGtLg ? field.fxLayoutGapGtLg : 'unset'"
+      [color]="field.matFormFieldColor"
+      [attr.aria-labelledby]="field.ariaLabelledby"
+      [attr.aria-label]="field.ariaLabel"
+      [attr.aria-describedby]="field.ariaDescribedby"
+      [ngCustomStyle]="customStyleRadioGroup"
+      [existingStyles]="field?.styleRadioGroup"
+      [ngClass]="field.classRadioGroup"
+      (change)="changeValue($event, field)" [value]="field.value">
+        <!-- <mat-radio-button [value]="option" [value]="field.bindKey ? item[field.bindKey] : item" *ngFor="let option of field.options">{{option}}</mat-radio-button> -->
+        <ng-container *ngIf="!field.options|| field.options === [] || field?.options?.length <= 0">
+          <mat-radio-button 
+          [ngCustomStyle]="customStyle"
+          [existingStyles]="field?.style"
+          [ngClass]="field.class"
+          [disableRipple]="field.disableripple" value="" >Option 1</mat-radio-button>
+          <mat-radio-button 
+          [ngCustomStyle]="customStyle"
+          [existingStyles]="field?.style"
+          [ngClass]="field.class"
+          [disableRipple]="field.disableripple" value="true" >Option 2</mat-radio-button>
+
+        </ng-container>
+        <mat-radio-button 
+        [ngCustomStyle]="customStyle"
+        [existingStyles]="field?.style"
+        [ngClass]="field.class"
+        [disableRipple]="field.disableripple" style="margin-right: 15px;" *ngFor="let item of field.options;let i = index" [value]="field.selectedValueKey?.length > 0 ? item[field.selectedValueKey] : item" [uiHelp]="field.options.length-1==i?field.toolTip:''"> 
+          {{field.optionDisplayKey?.length > 0 ? item[field.optionDisplayKey] : item}}</mat-radio-button>
+      </mat-radio-group>

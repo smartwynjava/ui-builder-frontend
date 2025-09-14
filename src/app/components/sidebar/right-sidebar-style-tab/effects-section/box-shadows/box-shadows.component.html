@@ -1,0 +1,41 @@
+<div class="textShadowContainer" fxLayout="row" fxLayoutAlign="space-between center">
+    <mat-label class="subHeading" matTooltip="Add box shadow">Box Shadows</mat-label>
+    <mat-icon class="icon" (click)="openMenuPanel($event,'shadows')">add</mat-icon>
+</div>
+<div>
+    <app-drag-list-style [formControl]="boxShadowList" (openMenu)="openMenuPanel($event,'existing')"
+        (stateChange)="deleteOrHideProp($event)">
+    </app-drag-list-style>
+</div>
+<div #menuItem style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+    [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="closeMenu()">
+    <div class="matMenuContainer" (click)="$event.stopPropagation()">
+        <div [formGroup]="shadowProperties" class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <mat-label fxFlex="25" class="subHeading">Type</mat-label>
+                <app-toggle-button-selection fxFlex="75" [property]="toggle"
+                    (styleOutput)="changeType($event,'display')">
+                </app-toggle-button-selection>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="start baseline">
+                <mat-label fxFlex="25" class="subHeading">Position</mat-label>
+                <app-coordinate-input fxFlex="75" formControlName="coordinates"></app-coordinate-input>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <mat-label fxFlex="25" class="subHeading">Blur</mat-label>
+                <app-slider-input fxFlex="75" formControlName="blur" propertyName="textShadowBlur">
+                </app-slider-input>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <mat-label fxFlex="25" class="subHeading">Spread</mat-label>
+                <app-slider-input fxFlex="75" formControlName="size" propertyName="textShadowBlur">
+                </app-slider-input>
+            </div>
+            <div fxLayout="row" fxLayoutAlign="space-between center">
+                <mat-label fxFlex="25" class="subHeading">Color</mat-label>
+                <app-color-picker fxFlex="75" formControlName="color"></app-color-picker>
+            </div>
+        </div>
+    </div>
+</mat-menu>

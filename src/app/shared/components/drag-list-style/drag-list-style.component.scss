@@ -1,0 +1,110 @@
+.mainContainer {
+    background-color: rgb(231, 231, 231);
+}
+
+.icon {
+    color: #606A7F;
+    font-size: 15px;
+    height: 15px;
+    width: 15px;
+    cursor: default;
+}
+
+.icon:hover {
+    color: #FF8F00;
+}
+
+.shadow-icon:hover {
+    color: #FF8F00;
+    cursor: default;
+}
+
+.drag-icon:hover {
+    color: #FF8F00;
+    cursor: grab;
+}
+
+.colorContainer {
+    border: 0px;
+    height: 10px;
+    width: 10px !important;
+    border-radius: 1px;
+}
+
+.shadow-icon {
+    visibility: hidden;
+    color: #606A7F;
+}
+
+.ngx-dnd-item:hover .shadow-icon {
+    color: red;
+}
+
+.drag-icon {
+    visibility: hidden;
+    color: #606A7F;
+}
+
+.ngx-dnd-item:hover .drag-icon {
+    visibility: visible;
+    font-size: 15px;
+    height: 15px;
+    width: 10px;
+}
+
+mat-icon {
+    align-items: center;
+}
+
+.list {
+    display: flex;
+    justify-content: center;
+}
+
+.ngx-dnd-item {
+    background-color: rgb(231, 231, 231) !important;
+    padding: 0px !important;
+    margin: 0px !important;
+    border: 0px !important;
+}
+
+.mainHeading {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-size: 0.7em;
+    font-weight: 600;
+}
+
+.listIcons {
+    color: transparent;
+    height: 15px;
+    width: 15px;
+    font-size: 15px;
+    text-align: center;
+}
+.arrayIcons {
+    height: 13px;
+    width: 13px;
+    font-size: 13px;
+    text-align: center;
+    color: #1E1E1E !important;
+
+}
+
+.actionIcon:hover {
+    color: black !important;
+    cursor: default;
+}
+
+.hoverClass:hover {
+    .listIcons {
+        color: #9a9a9a;
+    }
+}
+
+.draggableContainer {
+    height: 1.5em;
+    margin: 5px 5px;
+
+}

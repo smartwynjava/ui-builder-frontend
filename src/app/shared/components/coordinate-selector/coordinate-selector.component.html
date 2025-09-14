@@ -1,0 +1,138 @@
+<div [formGroup]="propertyForm" fxFlex="100" fxLayoutAlign="space-around center" fxLayout="row">
+    <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Origin</mat-label>
+    <div class="selectionContainer">
+        <div aria-label="top left"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='topLeft'}"
+            (click)="changeCorner('topLeft')">
+            <svg *ngIf="selectedCorner!='topLeft'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='topLeft'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <path fill="currentColor"
+                    d="M10 13H9v3H6l3.5 3 3.5-3h-3v-3zm9-3.5L16 6v3h-3v1h3v3l3-3.5zM9.5 11c.8 0 1.5-.7 1.5-1.5S10.3 8 9.5 8 8 8.7 8 9.5 8.7 11 9.5 11z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="top"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='top'}" (click)="changeCorner('top')">
+            <svg *ngIf="selectedCorner != 'top'" focusable="false" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner == 'top'" focusable="false" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <path fill="currentColor"
+                    d="M3 6L0 9.5 3 13v-3h3V9H3V6zm16 3.5L16 6v3h-3v1h3v3l3-3.5zM10 13H9v3H6l3.5 3 3.5-3h-3v-3zm-.5-2c.8 0 1.5-.7 1.5-1.5S10.3 8 9.5 8 8 8.7 8 9.5 8.7 11 9.5 11z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="top right"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='topRight'}"
+            (click)="changeCorner('topRight')">
+            <svg *ngIf="selectedCorner != 'topRight'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner == 'topRight'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <path fill="currentColor"
+                    d="M10 16v-3H9v3H6l3.5 3 3.5-3h-3zM3 6L0 9.5 3 13v-3h3V9H3V6zm6.5 5c.8 0 1.5-.7 1.5-1.5S10.3 8 9.5 8 8 8.7 8 9.5 8.7 11 9.5 11z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="left"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='left'}" (click)="changeCorner('left')">
+            <svg *ngIf="selectedCorner != 'left'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='left'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <path fill="currentColor"
+                    d="M10 13H9v3H6l3.5 3 3.5-3h-3v-3zm9-3.5L16 6v3h-3v1h3v3l3-3.5zM6 3h3v3h1V3h3L9.5 0 6 3zm5 6.5c0-.8-.7-1.5-1.5-1.5S8 8.7 8 9.5 8.7 11 9.5 11s1.5-.7 1.5-1.5z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="center"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='center'}"
+            (click)="changeCorner('center')">
+            <svg *ngIf="selectedCorner !='center'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='center'" width="19" height="19" style="display: block;">
+                <path fill="currentColor"
+                    d="M3 6L0 9.5 3 13v-3h3V9H3V6zm7 7H9v3H6l3.5 3 3.5-3h-3v-3zm9-3.5L16 6v3h-3v1h3v3l3-3.5zM6 3h3v3h1V3h3L9.5 0 6 3zm5 6.5c0-.8-.7-1.5-1.5-1.5S8 8.7 8 9.5 8.7 11 9.5 11s1.5-.7 1.5-1.5z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="right"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='right'}" (click)="changeCorner('right')">
+            <svg *ngIf="selectedCorner !='right'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='right'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <path fill="currentColor"
+                    d="M9 6h1V3h3L9.5 0 6 3h3v3zm1 7H9v3H6l3.5 3 3.5-3h-3v-3zM3 6L0 9.5 3 13v-3h3V9H3V6zm5 3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5S10.3 8 9.5 8 8 8.7 8 9.5z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="bottom left"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='bottomLeft'}"
+            (click)="changeCorner('bottomLeft')">
+            <svg *ngIf="selectedCorner !='bottomLeft'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='bottomLeft'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <path fill="currentColor"
+                    d="M6 3h3v3h1V3h3L9.5 0 6 3zm13 6.5L16 6v3h-3v1h3v3l3-3.5zM9.5 8C8.7 8 8 8.7 8 9.5S8.7 11 9.5 11s1.5-.7 1.5-1.5S10.3 8 9.5 8z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="bottom"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='bottom'}"
+            (click)="changeCorner('bottom')">
+            <svg *ngIf="selectedCorner !='bottom'" width="19" height="19" viewBox="0 0 19 19" style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='bottom'" focusable="false" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <path fill="currentColor"
+                    d="M3 6L0 9.5 3 13v-3h3V9H3V6zm16 3.5L16 6v3h-3v1h3v3l3-3.5zM6 3h3v3h1V3h3L9.5 0 6 3zm3.5 5C8.7 8 8 8.7 8 9.5S8.7 11 9.5 11s1.5-.7 1.5-1.5S10.3 8 9.5 8z">
+                </path>
+            </svg>
+        </div>
+        <div aria-label="bottom right"
+            style="background-color:  rgb(231, 231, 231); transition: color 0.1s ease 0s; color: rgb(117, 117, 117);"
+            class="hoverClass" [ngClass]="{ 'selectedCorner':selectedCorner=='bottomRight'}"
+            (click)="changeCorner('bottomRight')">
+            <svg *ngIf="selectedCorner !='bottomRight'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <rect fill="currentColor" x="8" y="8" width="3" height="3" rx="2" fill-rule="evenodd"></rect>
+            </svg>
+            <svg *ngIf="selectedCorner =='bottomRight'" width="19" height="19" viewBox="0 0 19 19"
+                style="display: block;">
+                <path fill="currentColor"
+                    d="M3 6L0 9.5 3 13v-3h3V9H3V6zm6 0h1V3h3L9.5 0 6 3h3v3zm.5 2C8.7 8 8 8.7 8 9.5S8.7 11 9.5 11s1.5-.7 1.5-1.5S10.3 8 9.5 8z">
+                </path>
+            </svg>
+        </div>
+    </div>
+    <div fxLayout="column" fxFlex="20" class="positionInput">
+        <app-input-and-unit-select formControlName="left"></app-input-and-unit-select>
+        <span class="propertyLabel">Left</span>
+
+    </div>
+    <div fxLayout="column" fxFlex="20" class="positionInput">
+        <app-input-and-unit-select formControlName="top"></app-input-and-unit-select>
+        <span class="propertyLabel">Top</span>
+    </div>
+
+</div>

@@ -1,0 +1,12 @@
+
+<div class="inputDiv" fxLayout="row" fxLayoutAlign="space-between">
+    <button class="btn" [style.background]="value?value:'#a3a3a3'" mat-button [matMenuTriggerFor]="menu1" ></button>
+    <input matInput type="string" class="inputBox"[(ngModel)]="value" (ngModelChange)="changeVal($event)">
+</div>
+
+<mat-menu #menu1="matMenu" (closed)="closeMenu()">
+    <form [formGroup]="colorPicker">
+    <app-color-picker-dialog  formControlName="color"></app-color-picker-dialog>
+</form>
+</mat-menu>
+

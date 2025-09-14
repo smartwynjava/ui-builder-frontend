@@ -1,0 +1,40 @@
+    <mat-icon [aria-hidden]="field.ariaHidden" *ngIf="service.checkNgIFPresent(field,'ngIF')" [class.h-100-w-100]="true"
+    #icon1
+    [matListIcon]="field.matListIcon && field.insideList"
+    [matLine]="field.matLine && field.insideList"
+    [attr.accesskey]="field?.accesskey"
+    [title]="field.title"
+    [lang]="field.lang"
+    [tabindex]="field.tabindex"
+    [dir]="field.dir"
+    [attr.dirname]="field.dirname"
+    [attr.form]="field.forForm"
+    [color]='field.matFormFieldColor'
+    [fontSet]='field.fontSet'
+    [fontIcon]='field.fontIcon'
+    [svgIcon]='field.svgIcon'
+    [inline]='field.inline'
+    [ngCustomStyle]="customStyle"
+    [existingStyles]="field?.style"
+    [ngClass]="field?.class"
+    [matBadge]="field.matBadge" 
+    [matBadgeSize]="field.matBadgeSize" 
+    [matBadgeColor]="field.matBadgeColor"
+    [matBadgePosition]="field?.matBadgePosition" 
+    [matBadgeOverlap]="field.matBadgeOverlap"
+    [matBadgeHidden]="field.matbadgehidden"
+    [matBadgeDisabled]="field.matBadgeDisabled"
+    [matBadgeDescription]="field.matBadgeDescription"
+    [matTooltipDisabled] ="field.matTooltipDisabled"
+    [matTooltipHideDelay] ="field.matTooltipHideDelay"
+    [matTooltip] ="field.matTooltip"
+    [matTooltipPosition] ="field.matTooltipPosition"
+    [attr.matTooltipPositionAtOrigin] ="field.matTooltipPositionAtOrigin"
+    [matTooltipShowDelay] ="field.matTooltipShowDelay"
+    [matTooltipClass] ="field.matTooltipClass"
+    [matTooltipTouchGestures] ="field.matTooltipTouchGestures"
+    eventBinder
+    [eventBinderField]="{widget: field, subtype:'', tag:'', excludedEvents:[]}"
+    >
+        {{field.icon}}
+    </mat-icon>

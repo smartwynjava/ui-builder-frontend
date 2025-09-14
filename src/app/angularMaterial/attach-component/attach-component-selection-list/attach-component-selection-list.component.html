@@ -1,0 +1,14 @@
+<div fxLayout="column" fxLayoutAlign="start start">
+    <h4>{{listHeading}}</h4>
+    <div fxLayout="row-reverse" fxLayoutAlign="end start" class="full-width">
+        <button mat-icon-button (click)="deselect()"
+            *ngIf="list?.length>0 && selectedComponent"><mat-icon>close</mat-icon></button>
+        <mat-selection-list #comps color="primary" [multiple]="'false'" (selectionChange)="selectionChanges($event)"
+            fxFlex="90">
+            <mat-list-option *ngFor="let item of list" [value]="item"
+                [selected]="selectedComponent && item[selectedConditionKey]=== selectedComponent[selectedConditionKey]">
+                {{ item[displayKey] }}
+            </mat-list-option>
+        </mat-selection-list>
+    </div>
+</div>

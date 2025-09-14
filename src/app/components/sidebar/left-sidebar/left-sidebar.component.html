@@ -1,0 +1,248 @@
+<div class="left-slide-bar">
+  <div class="project-list-box">
+    <div class="c-new-project">
+      <!-- Pages -->
+      <div class="custom-right-sidebar">
+        <div class="tab-wrap">
+          <!-- UIChanges: added custom-nav-tabs -->
+          <ul class="nav nav-tabs custom-nav-tabs justify-content-between" id="myTab" role="tablist">
+            <li class="nav-item" (click)="changePageType('page')">
+              <a class="nav-link" [ngClass]="pageType === 'page' ? 'active' : ''" id="page-tab">
+                Page
+              </a>
+            </li>
+            <li class="nav-item" (click)="changePageType('form')">
+              <a class="nav-link" [ngClass]="pageType === 'form' ? 'active' : ''" id="form-tab">
+                Form
+              </a>
+            </li>
+            <li class="nav-item" (click)="openPageModal()">
+              <a class="nav-link add-p-new" id="profile-tab">
+                <span><img src="assets/images/add-pages-icon-new.png" alt="" /></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- <button class="add-p-new" (click)="openPageModal()">
+        <span><img src="assets/images/add-pages-icon-new.png" alt="" /></span>
+      </button> -->
+    </div>
+    <div class="current-project">
+      <div class="search-box">
+        <form class="search-form">
+          <span class="search-icon"><img src="assets/images/search-icon@3x.png" alt="" /></span><input
+            class="form-control form-control-lg form-control-borderless" (keyup)="searchPage($event)" type="search"
+            placeholder="Search... " />
+        </form>
+      </div>
+      <ul class="project-list-wrap">
+        <li *ngFor="let page of pageList; let i = index">
+          <a href="javascript:void(0)" (click)="getselectedPageData(page)">
+            <span>{{ page?.pageName}}</span>
+          </a>
+
+          <i class="fa fa-ellipsis-v dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown"
+            aria-haspopup="true" aria-expanded="false"></i>
+
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <a class="dropdown-item border-bottom" (click)="openModal(page, 'delete-page', 'delete', i)"
+              href="javascript:;">Delete</a>
+            <a class="dropdown-item" (click)="openModal(page, 'edit-page', 'edit', i)" href="javascript:;">Edit</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+
+  </div>
+  <!-- active-bg -->
+</div>
+
+<!-- Modal Add New Page -->
+<div class="modal fade modal-style " id="addnew-page" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>{{pageType === 'page' ? 'New Page' : 'New Form'}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="addPageForm">
+
+            <mat-form-field style="width: 340px;" *ngIf="pageType === 'page'">
+              <input matInput formControlName="pageName" (keypress)="stopEvent($event)" placeholder="Enter page name" />
+              <mat-error *ngIf="addPageForm.get('pageName')?.errors?.required">
+                Please enter page name.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('pageName')?.errors?.minlength">
+                Minimum length must be 2.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('pageName')?.errors?.maxlength">
+                Maximum length should not more than 50.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('pageName')?.errors?.pattern">
+                Invalid page name.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field style="width: 340px;" *ngIf="pageType === 'form'">
+              <input matInput formControlName="formName" (keypress)="stopEvent($event)" placeholder="Enter form name" />
+              <mat-error *ngIf="addPageForm.get('formName')?.errors?.required">
+                Please enter form name.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('formName')?.errors?.minlength">
+                Minimum length must be 2.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('formName')?.errors?.maxlength">
+                Maximum length should not more than 50.
+              </mat-error>
+              <mat-error *ngIf="addPageForm.get('formName')?.errors?.pattern">
+                Invalid page name.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-button-toggle-group [ngModelOptions]="{standalone: true}" [(ngModel)]="pageType"
+              style="margin-left: 40px" appearance="legacy">
+              <mat-button-toggle value="page" (click)="changePageType('page')">Page</mat-button-toggle>
+              <mat-button-toggle value="form" (click)="changePageType('form')">Form</mat-button-toggle>
+            </mat-button-toggle-group>
+
+            <div *ngIf="pageType==='page'">
+              <!-- <div class="form-group row mb-0">
+              <label for="staticEmail" class="col-form-label">Page Name:</label>
+              <div class="col-sm-10">
+                <input type="text" formControlName="pageName" (keypress)="stopEvent($event)" class="form-control"
+                  placeholder="Enter page name" />
+                <div class="mh-22">
+                  <div class="text-danger" *ngIf="
+                    addPageForm.get('pageName').dirty ||
+                    addPageForm.get('pageName').touched
+                  ">
+                    <span *ngIf="addPageForm.get('pageName').hasError('required')">
+                      Please enter page name.
+                    </span>
+                    <span *ngIf="
+                      addPageForm.get('pageName').hasError('minlength') &&
+                      !addPageForm.get('pageName').hasError('pattern')
+                    ">
+                      Minimum length must be 2.
+                    </span>
+                    <span *ngIf="addPageForm.get('pageName').hasError('maxlength')">
+                      Maximum length should not more than 50.
+                    </span>
+                    <span *ngIf="addPageForm.get('pageName').hasError('pattern')">
+                      Invalid page name.
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div> -->
+              <div class="section-layout-heading">
+                <h4>Layout Selection</h4>
+              </div>
+              <div class="new-page-setting">
+                <ul class="section-options-list">
+                  <li *ngFor="let data of pageLayouts" (click)="changeLayout(data)">
+                    <div class="sec-wrap" [ngClass]="selectedLayout === data?.layoutName ? 'active' : 'in-active'">
+                      <figure>
+                        <img [src]="data?.image" alt="" />
+                      </figure>
+                      <span>
+                        {{ data?.text }}
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </form>
+        </mat-card-content>
+        <mat-card-actions style="text-align: right">
+          <button mat-raised-button color="accent" data-dismiss="modal">
+            Cancel
+          </button>
+          <button mat-raised-button color="primary" [disabled]="createPageDisable" id="create-page"
+            (click)="createPage()">
+            <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Create
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<!-- Modal To Delete Page -->
+<div class="modal fade modal-style " id="delete-page" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg mx-w-442" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h5 class="modal-title d-block" id="exampleModalLabel">Delete Page</h5>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure, you want to delete this page.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="grey-bg btn-custom grey-text" data-dismiss="modal">
+          No
+        </button>
+        <button type="submit" id="delete-page-yes" (click)="deleteYes()" class="blue-bg btn-custom white-t">
+          Yes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Page -->
+<div class="modal fade modal-style " id="edit-page" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h5 class="modal-title d-block" id="exampleModalLabel">Edit
+          {{this.selectedPageData?.viewType === 'page' ? 'Page' : 'Form'}}</h5>
+      </div>
+      <form [formGroup]="editPageForm">
+        <div class="modal-body">
+          <div class="form-group row">
+            <label for="staticEmail"
+              class="col-form-label">{{this.selectedPageData?.viewType === 'page' ? 'Page' : 'Form'}} Name:</label>
+            <div class="col-sm-10">
+              <input type="text" formControlName="pageName" (keypress)="stopEvent($event)" class="form-control"
+                placeholder="Enter {{this.selectedPageData?.viewType === 'page' ? 'page' : 'form'}} name" />
+              <div class="text-danger"
+                *ngIf="editPageForm.get('pageName').dirty || editPageForm.get('pageName').touched">
+                <span *ngIf="editPageForm.get('pageName').hasError('required')">
+                  Please enter {{this.selectedPageData?.viewType === 'page' ? 'page' : 'form'}} name.
+                </span>
+                <span *ngIf="editPageForm.get('pageName').hasError('minlength') &&
+                    !editPageForm.get('pageName').hasError('pattern')">
+                  Minimum length must be 2.
+                </span>
+                <span *ngIf="editPageForm.get('pageName').hasError('maxlength')">
+                  Maximum length should not more than 50.
+                </span>
+                <span *ngIf="editPageForm.get('pageName').hasError('pattern')">
+                  Invalid {{this.selectedPageData?.viewType === 'page' ? 'page' : 'form'}} name.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="grey-bg btn-custom grey-text" data-dismiss="modal">
+            Cancel
+          </button>
+          <button type="submit" [disabled]="createPageDisable" id="edit-page-yes"
+            class="blue-bg btn-custom white-t create-page-btn" (click)="editPage()">
+            <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

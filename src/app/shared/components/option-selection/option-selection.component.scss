@@ -1,0 +1,39 @@
+.optionSelectionMainContainer {
+    display: flex;
+    align-items: center;
+    height: 2em;
+    background-color: rgb(231, 231, 231);
+    border-radius: 2px;
+    padding: 0 5px;
+    cursor: default;
+}
+
+.optionSelectionMainContainer:hover {
+    background-color: rgb(215, 215, 215);
+}
+
+.matSelectionContainer {
+    font-size: 12px;
+    .mat-select-arrow {
+        opacity: 0;
+    }
+}
+
+
+.optionIcon {
+    height: 15px;
+    width: 15px;
+    font-size: 15px;
+}
+
+.selectTrigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.triggerIcon {
+    font-size: 15px;
+    height: 15px;
+    width: 15px;
+}

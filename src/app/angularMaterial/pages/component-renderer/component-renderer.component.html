@@ -1,0 +1,21 @@
+<div
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+[class.h-100-w-100]="true"
+[class.tab-content]="true"
+[ngCustomStyle]="customStyle" 
+[existingStyles]="field?.style"
+>
+  <div *ngFor="let cfield of control; let i = index" 
+    [class.dnd-item]="true" [ngClass]="cfield.class"
+    [ngCustomStyle]="childCustomStyle[cfield.id]">
+      <ng-container id="simpleR" appLoadComponent [field]="cfield" [group]="form" [from]="'preview'" [selectedViewport]="viewport">
+      </ng-container>
+  </div>
+
+</div>

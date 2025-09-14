@@ -1,0 +1,13 @@
+<div fxLayout="column">
+
+    <div fxFlex="100" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" style="font-size: 10px; font-weight: 600;">Display</mat-label>
+        <app-toggle-button-selection fxFlex="75" *ngIf="properties['display']" [property]="displayProp"
+            (styleOutput)="changeVal($event,'display')">
+        </app-toggle-button-selection>
+    </div>
+    <ng-container *ngIf="display == 'flex'">
+        <mat-divider style="margin: 5px 0px;"></mat-divider>
+        <app-flex-styles [properties]="this.section" (styleOutput)="changeVal($event)"></app-flex-styles>
+    </ng-container>
+</div>

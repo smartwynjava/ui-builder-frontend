@@ -1,0 +1,297 @@
+<div *ngIf="checkDropable(params) && !library"
+    ngxDroppable="builder-design"
+    [model]="params?.value?.controls"
+    (drop)="onDrop($event)"
+    direction="mixed"
+    style="height:100%"
+    class="dnd-container"
+    >
+    <div id="innerContainer1"
+      *ngFor="let controlField of params?.value?.controls; let i = index"
+      ngxDraggable
+      [dropZones]="['builder-design']"
+      [model]="controlField"
+      (click)="selectControl(controlField)"
+      [ngClass]="{'dnd-item':true,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}" 
+      [moves]="true"
+
+      [fxFlex]="controlField?.fxFlex?controlField?.fxFlex:null"
+      [fxFlex.xs]="controlField?.fxFlexXs?.fxFlex?controlField?.fxFlexXs:null"
+      [fxFlex.sm]="controlField?.fxFlexSm?.fxFlex?controlField?.fxFlexSm:null"
+      [fxFlex.md]="controlField?.fxFlexMd?.fxFlex?controlField?.fxFlexMd:null"
+      [fxFlex.lg]="controlField?.fxFlexLg?.fxFlex?controlField?.fxFlexLg:null"
+      [fxFlex.xl]="controlField?.fxFlexXl?.fxFlex?controlField?.fxFlexXl:null"
+      [fxFlex.lt-sm]="controlField?.fxFlexLtSm?.fxFlex?controlField?.fxFlexLtSm:null"
+      [fxFlex.lt-md]="controlField?.fxFlexLtMd?.fxFlex?controlField?.fxFlexLtMd:null"
+      [fxFlex.lt-lg]="controlField?.fxFlexLtLg?.fxFlex?controlField?.fxFlexLtLg:null"
+      [fxFlex.lt-xl]="controlField?.fxFlexLtXl?.fxFlex?controlField?.fxFlexLtXl:null"
+      [fxFlex.gt-xs]="controlField?.fxFlexGtXs?.fxFlex?controlField?.fxFlexGtXs:null"
+      [fxFlex.gt-sm]="controlField?.fxFlexGtSm?.fxFlex?controlField?.fxFlexGtSm:null"
+      [fxFlex.gt-md]="controlField?.fxFlexGtMd?.fxFlex?controlField?.fxFlexGtMd:null"
+      [fxFlex.gt-lg]="controlField?.fxFlexGtLg?.fxFlex?controlField?.fxFlexGtLg:null"
+
+      [fxFlexOrder]="controlField?.fxFlexOrder"
+      [fxFlexOrder.xs]="controlField?.fxFlexOrderXs"
+      [fxFlexOrder.sm]="controlField?.fxFlexOrderSm"
+      [fxFlexOrder.md]="controlField?.fxFlexOrderMd"
+      [fxFlexOrder.lg]="controlField?.fxFlexOrderLg"
+      [fxFlexOrder.xl]="controlField?.fxFlexOrderXl"
+      [fxFlexOrder.lt-sm]="controlField?.fxFlexOrderLtSm"
+      [fxFlexOrder.lt-md]="controlField?.fxFlexOrderLtMd"
+      [fxFlexOrder.lt-lg]="controlField?.fxFlexOrderLtLg"
+      [fxFlexOrder.lt-xl]="controlField?.fxFlexOrderLtXl"
+      [fxFlexOrder.gt-xs]="controlField?.fxFlexOrderGtXs"
+      [fxFlexOrder.gt-sm]="controlField?.fxFlexOrderGtSm"
+      [fxFlexOrder.gt-md]="controlField?.fxFlexOrderGtMd"
+      [fxFlexOrder.gt-lg]="controlField?.fxFlexOrderGtLg"
+
+      [fxFlexOffset]="controlField?.fxFlexOffset"
+      [fxFlexOffset.xs]="controlField?.fxFlexOffsetXs"
+      [fxFlexOffset.sm]="controlField?.fxFlexOffsetSm"
+      [fxFlexOffset.md]="controlField?.fxFlexOffsetMd"
+      [fxFlexOffset.lg]="controlField?.fxFlexOffsetLg"
+      [fxFlexOffset.xl]="controlField?.fxFlexOffsetXl"
+      [fxFlexOffset.lt-sm]="controlField?.fxFlexOffsetLtSm"
+      [fxFlexOffset.lt-md]="controlField?.fxFlexOffsetLtMd"
+      [fxFlexOffset.lt-lg]="controlField?.fxFlexOffsetLtLg"
+      [fxFlexOffset.lt-xl]="controlField?.fxFlexOffsetLtXl"
+      [fxFlexOffset.gt-xs]="controlField?.fxFlexOffsetGtXs"
+      [fxFlexOffset.gt-sm]="controlField?.fxFlexOffsetGtSm"
+      [fxFlexOffset.gt-md]="controlField?.fxFlexOffsetGtMd"
+      [fxFlexOffset.gt-lg]="controlField?.fxFlexOffsetGtLg"
+
+      
+      [fxFlexAlign]="controlField.fxFlexAlign?controlField.fxFlexAlign:'unset'"
+      [fxFlexAlign.xs]="controlField.fxFlexAlignXs?controlField.fxFlexAlignXs:'unset'"
+      [fxFlexAlign.sm]="controlField.fxFlexAlignSm?controlField.fxFlexAlignSm:'unset'"
+      [fxFlexAlign.md]="controlField.fxFlexAlignMd?controlField.fxFlexAlignMd:'unset'"
+      [fxFlexAlign.lg]="controlField.fxFlexAlignLg?controlField.fxFlexAlignLg:'unset'"
+      [fxFlexAlign.xl]="controlField.fxFlexAlignXl?controlField.fxFlexAlignXl:'unset'"
+      [fxFlexAlign.lt-sm]="controlField.fxFlexAlignLtSm?controlField.fxFlexAlignLtSm:'unset'"
+      [fxFlexAlign.lt-md]="controlField.fxFlexAlignLtMd?controlField.fxFlexAlignLtMd:'unset'"
+      [fxFlexAlign.lt-lg]="controlField.fxFlexAlignLtLg?controlField.fxFlexAlignLtLg:'unset'"
+      [fxFlexAlign.lt-xl]="controlField.fxFlexAlignLtXl?controlField.fxFlexAlignLtXl:'unset'"
+      [fxFlexAlign.gt-xs]="controlField.fxFlexAlignGtXs?controlField.fxFlexAlignGtXs:'unset'"
+      [fxFlexAlign.gt-sm]="controlField.fxFlexAlignGtSm?controlField.fxFlexAlignGtSm:'unset'"
+      [fxFlexAlign.gt-md]="controlField.fxFlexAlignGtMd?controlField.fxFlexAlignGtMd:'unset'"
+      [fxFlexAlign.gt-lg]="controlField.fxFlexAlignGtLg?controlField.fxFlexAlignGtLg:'unset'"
+
+      [fxLayoutGap]="controlField?.fxLayoutGap ? controlField?.fxLayoutGap : 'unset'"
+      [fxLayoutGap.xs]="controlField?.fxLayoutGapXs ? controlField?.fxLayoutGapXs : 'unset'"
+      [fxLayoutGap.sm]="controlField?.fxLayoutGapSm ? controlField?.fxLayoutGapSm : 'unset'"
+      [fxLayoutGap.md]="controlField?.fxLayoutGapMd ? controlField?.fxLayoutGapMd : 'unset'"
+      [fxLayoutGap.lg]="controlField?.fxLayoutGapLg ? controlField?.fxLayoutGapLg : 'unset'"
+      [fxLayoutGap.xl]="controlField?.fxLayoutGapXl ? controlField?.fxLayoutGapXl : 'unset'"
+      [fxLayoutGap.lt-sm]="controlField?.fxLayoutGapLtSm ? controlField?.fxLayoutGapLtSm : 'unset'"
+      [fxLayoutGap.lt-md]="controlField?.fxLayoutGapLtMd ? controlField?.fxLayoutGapLtMd : 'unset'"
+      [fxLayoutGap.lt-lg]="controlField?.fxLayoutGapLtLg ? controlField?.fxLayoutGapLtLg : 'unset'"
+      [fxLayoutGap.lt-xl]="controlField?.fxLayoutGapLtXl ? controlField?.fxLayoutGapLtXl : 'unset'"
+      [fxLayoutGap.gt-xs]="controlField?.fxLayoutGapGtXs ? controlField?.fxLayoutGapGtXs : 'unset'"
+      [fxLayoutGap.gt-sm]="controlField?.fxLayoutGapGtSm ? controlField?.fxLayoutGapGtSm : 'unset'"
+      [fxLayoutGap.gt-md]="controlField?.fxLayoutGapGtMd ? controlField?.fxLayoutGapGtMd : 'unset'"
+      [fxLayoutGap.gt-lg]="controlField?.fxLayoutGapGtLg ? controlField?.fxLayoutGapGtLg : 'unset'"
+
+
+
+      fxGrow="0"
+      [ngStyle]="{
+        'width.px': controlField?.width,
+        'min-width.px': controlField?.minWidth,
+        'max-width.px': controlField?.maxWidth,
+        'width': [ 'grid', 'matTable', 'form'].includes(controlField.type) ? '100%' : controlField.width+'px'
+      }"
+      >
+        <div 
+        [ngClass]="{'field-selected': resize[controlField.id],'rectangle':(selectedControl[controlField.id] && container(controlField)) || (!selectedControl[controlField.id] && container(controlField))  || (selectedControl[controlField.id])}"
+        mwlResizable
+        [enableGhostResize]="(selectedControl[controlField.id] ) || (!selectedControl[controlField.id]  )  || (selectedControl[controlField.id])"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+          <div
+          [ngClass]="{'resize-handle-top': resize[controlField.id]}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[controlField.id]}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-left': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id]}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-right': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id]}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-bottom': resize[controlField.id]}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id]}"
+          ></div>
+          <div class="draggable-item" appLoadComponent [field]="controlField"  [group]="form">
+          </div>
+          <div class="edit"  *ngIf="selectedControl[controlField.id]">
+            <a href="javascript:;" (click)="delete(controlField) ;resetItems()">
+              <i class="fa fa-trash fa-lg btn legendDel"></i>
+            </a>
+          </div>
+        </div>
+    </div>
+</div>
+ 
+  
+<div *ngIf="checkDropable(params) && library">
+  <div *ngFor="let field of params?.value?.controls; let i = index"
+    [class.dnd-item]="true"
+    [ngClass]="field.class"
+    [fxFlex]="field?.fxFlex"
+    [fxFlex.xs]="field.fxFlexXs"
+    [fxFlex.sm]="field.fxFlexSm"
+    [fxFlex.md]="field.fxFlexMd"
+    [fxFlex.lg]="field.fxFlexLg"
+    [fxFlex.xl]="field.fxFlexXl"
+    [fxFlex.lt-sm]="field.fxFlexLtSm"
+    [fxFlex.lt-md]="field.fxFlexLtMd"
+    [fxFlex.lt-lg]="field.fxFlexLtLg"
+    [fxFlex.lt-xl]="field.fxFlexLtXl"
+    [fxFlex.gt-xs]="field.fxFlexGtXs"
+    [fxFlex.gt-sm]="field.fxFlexGtSm"
+    [fxFlex.gt-md]="field.fxFlexGtMd"
+    [fxFlex.gt-lg]="field.fxFlexGtLg"
+  
+    [fxFlexOrder]="field.fxFlexOrder"
+    [fxFlexOrder.xs]="field.fxFlexOrderXs"
+    [fxFlexOrder.sm]="field.fxFlexOrderSm"
+    [fxFlexOrder.md]="field.fxFlexOrderMd"
+    [fxFlexOrder.lg]="field.fxFlexOrderLg"
+    [fxFlexOrder.xl]="field.fxFlexOrderXl"
+    [fxFlexOrder.lt-sm]="field.fxFlexOrderLtSm"
+    [fxFlexOrder.lt-md]="field.fxFlexOrderLtMd"
+    [fxFlexOrder.lt-lg]="field.fxFlexOrderLtLg"
+    [fxFlexOrder.lt-xl]="field.fxFlexOrderLtXl"
+    [fxFlexOrder.gt-xs]="field.fxFlexOrderGtXs"
+    [fxFlexOrder.gt-sm]="field.fxFlexOrderGtSm"
+    [fxFlexOrder.gt-md]="field.fxFlexOrderGtMd"
+    [fxFlexOrder.gt-lg]="field.fxFlexOrderGtLg"
+  
+    [fxFlexOffset]="field.fxFlexOffset"
+    [fxFlexOffset.xs]="field.fxFlexOffsetXs"
+    [fxFlexOffset.sm]="field.fxFlexOffsetSm"
+    [fxFlexOffset.md]="field.fxFlexOffsetMd"
+    [fxFlexOffset.lg]="field.fxFlexOffsetLg"
+    [fxFlexOffset.xl]="field.fxFlexOffsetXl"
+    [fxFlexOffset.lt-sm]="field.fxFlexOffsetLtSm"
+    [fxFlexOffset.lt-md]="field.fxFlexOffsetLtMd"
+    [fxFlexOffset.lt-lg]="field.fxFlexOffsetLtLg"
+    [fxFlexOffset.lt-xl]="field.fxFlexOffsetLtXl"
+    [fxFlexOffset.gt-xs]="field.fxFlexOffsetGtXs"
+    [fxFlexOffset.gt-sm]="field.fxFlexOffsetGtSm"
+    [fxFlexOffset.gt-md]="field.fxFlexOffsetGtMd"
+    [fxFlexOffset.gt-lg]="field.fxFlexOffsetGtLg"
+  
+    [fxFlexAlign]="field.fxFlexAlign?field.fxFlexAlign:'unset'"
+    [fxFlexAlign.xs]="field.fxFlexAlignXs?field.fxFlexAlignXs:'unset'"
+    [fxFlexAlign.sm]="field.fxFlexAlignSm?field.fxFlexAlignSm:'unset'"
+    [fxFlexAlign.md]="field.fxFlexAlignMd?field.fxFlexAlignMd:'unset'"
+    [fxFlexAlign.lg]="field.fxFlexAlignLg?field.fxFlexAlignLg:'unset'"
+    [fxFlexAlign.xl]="field.fxFlexAlignXl?field.fxFlexAlignXl:'unset'"
+    [fxFlexAlign.lt-sm]="field.fxFlexAlignLtSm?field.fxFlexAlignLtSm:'unset'"
+    [fxFlexAlign.lt-md]="field.fxFlexAlignLtMd?field.fxFlexAlignLtMd:'unset'"
+    [fxFlexAlign.lt-lg]="field.fxFlexAlignLtLg?field.fxFlexAlignLtLg:'unset'"
+    [fxFlexAlign.lt-xl]="field.fxFlexAlignLtXl?field.fxFlexAlignLtXl:'unset'"
+    [fxFlexAlign.gt-xs]="field.fxFlexAlignGtXs?field.fxFlexAlignGtXs:'unset'"
+    [fxFlexAlign.gt-sm]="field.fxFlexAlignGtSm?field.fxFlexAlignGtSm:'unset'"
+    [fxFlexAlign.gt-md]="field.fxFlexAlignGtMd?field.fxFlexAlignGtMd:'unset'"
+    [fxFlexAlign.gt-lg]="field.fxFlexAlignGtLg?field.fxFlexAlignGtLg:'unset'"
+  
+              
+  
+    fxGrow="0"
+    [ngStyle]="{
+      'width.px': field?.width,
+      'min-width.px': field?.minWidth,
+      'max-width.px': field?.maxWidth,
+      'width': [ 'grid', 'matTable', 'form'].includes(field.type) ? '100%' : field?.width
+    }"
+    >
+      <div class="draggable-item" appLoadComponent [field]="field" [group]="form" [from]="'preview'">
+      </div>
+  </div>
+</div> 
+<div *ngIf="!checkDropable(params) && formInit">
+  <div *ngFor="let field of ctrls; let i = index"
+    [class.dnd-item]="true"
+    [ngClass]="field.class"
+    [fxFlex]="field?.fxFlex"
+    [fxFlex.xs]="field.fxFlexXs"
+    [fxFlex.sm]="field.fxFlexSm"
+    [fxFlex.md]="field.fxFlexMd"
+    [fxFlex.lg]="field.fxFlexLg"
+    [fxFlex.xl]="field.fxFlexXl"
+    [fxFlex.lt-sm]="field.fxFlexLtSm"
+    [fxFlex.lt-md]="field.fxFlexLtMd"
+    [fxFlex.lt-lg]="field.fxFlexLtLg"
+    [fxFlex.lt-xl]="field.fxFlexLtXl"
+    [fxFlex.gt-xs]="field.fxFlexGtXs"
+    [fxFlex.gt-sm]="field.fxFlexGtSm"
+    [fxFlex.gt-md]="field.fxFlexGtMd"
+    [fxFlex.gt-lg]="field.fxFlexGtLg"
+  
+    [fxFlexOrder]="field.fxFlexOrder"
+    [fxFlexOrder.xs]="field.fxFlexOrderXs"
+    [fxFlexOrder.sm]="field.fxFlexOrderSm"
+    [fxFlexOrder.md]="field.fxFlexOrderMd"
+    [fxFlexOrder.lg]="field.fxFlexOrderLg"
+    [fxFlexOrder.xl]="field.fxFlexOrderXl"
+    [fxFlexOrder.lt-sm]="field.fxFlexOrderLtSm"
+    [fxFlexOrder.lt-md]="field.fxFlexOrderLtMd"
+    [fxFlexOrder.lt-lg]="field.fxFlexOrderLtLg"
+    [fxFlexOrder.lt-xl]="field.fxFlexOrderLtXl"
+    [fxFlexOrder.gt-xs]="field.fxFlexOrderGtXs"
+    [fxFlexOrder.gt-sm]="field.fxFlexOrderGtSm"
+    [fxFlexOrder.gt-md]="field.fxFlexOrderGtMd"
+    [fxFlexOrder.gt-lg]="field.fxFlexOrderGtLg"
+  
+    [fxFlexOffset]="field.fxFlexOffset"
+    [fxFlexOffset.xs]="field.fxFlexOffsetXs"
+    [fxFlexOffset.sm]="field.fxFlexOffsetSm"
+    [fxFlexOffset.md]="field.fxFlexOffsetMd"
+    [fxFlexOffset.lg]="field.fxFlexOffsetLg"
+    [fxFlexOffset.xl]="field.fxFlexOffsetXl"
+    [fxFlexOffset.lt-sm]="field.fxFlexOffsetLtSm"
+    [fxFlexOffset.lt-md]="field.fxFlexOffsetLtMd"
+    [fxFlexOffset.lt-lg]="field.fxFlexOffsetLtLg"
+    [fxFlexOffset.lt-xl]="field.fxFlexOffsetLtXl"
+    [fxFlexOffset.gt-xs]="field.fxFlexOffsetGtXs"
+    [fxFlexOffset.gt-sm]="field.fxFlexOffsetGtSm"
+    [fxFlexOffset.gt-md]="field.fxFlexOffsetGtMd"
+    [fxFlexOffset.gt-lg]="field.fxFlexOffsetGtLg"
+  
+    [fxFlexAlign]="field.fxFlexAlign?field.fxFlexAlign:'unset'"
+    [fxFlexAlign.xs]="field.fxFlexAlignXs?field.fxFlexAlignXs:'unset'"
+    [fxFlexAlign.sm]="field.fxFlexAlignSm?field.fxFlexAlignSm:'unset'"
+    [fxFlexAlign.md]="field.fxFlexAlignMd?field.fxFlexAlignMd:'unset'"
+    [fxFlexAlign.lg]="field.fxFlexAlignLg?field.fxFlexAlignLg:'unset'"
+    [fxFlexAlign.xl]="field.fxFlexAlignXl?field.fxFlexAlignXl:'unset'"
+    [fxFlexAlign.lt-sm]="field.fxFlexAlignLtSm?field.fxFlexAlignLtSm:'unset'"
+    [fxFlexAlign.lt-md]="field.fxFlexAlignLtMd?field.fxFlexAlignLtMd:'unset'"
+    [fxFlexAlign.lt-lg]="field.fxFlexAlignLtLg?field.fxFlexAlignLtLg:'unset'"
+    [fxFlexAlign.lt-xl]="field.fxFlexAlignLtXl?field.fxFlexAlignLtXl:'unset'"
+    [fxFlexAlign.gt-xs]="field.fxFlexAlignGtXs?field.fxFlexAlignGtXs:'unset'"
+    [fxFlexAlign.gt-sm]="field.fxFlexAlignGtSm?field.fxFlexAlignGtSm:'unset'"
+    [fxFlexAlign.gt-md]="field.fxFlexAlignGtMd?field.fxFlexAlignGtMd:'unset'"
+    [fxFlexAlign.gt-lg]="field.fxFlexAlignGtLg?field.fxFlexAlignGtLg:'unset'"
+  
+              
+  
+    fxGrow="0"
+    [ngStyle]="{
+      'width.px': field?.width,
+      'min-width.px': field?.minWidth,
+      'max-width.px': field?.maxWidth,
+      'width': [ 'grid', 'matTable', 'form'].includes(field.type) ? '100%' : field?.width
+    }"
+    >
+      <div class="draggable-item" appLoadComponent [field]="field" [group]="nform" [from]="'preview'">
+      </div>
+  </div>
+</div> 

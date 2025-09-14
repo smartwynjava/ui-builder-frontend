@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Edit Font <span>{{ target}}</span></h2>
+<mat-dialog-content class="content-container">
+    <form [formGroup]="editing" (ngSubmit)="onSubmit(editing)">
+   <div class="options" >
+      <div class="font-family">
+        <mat-form-field>
+            <mat-select formControlName="family" placeholder="Family" >
+              <mat-option *ngFor="let option of googleFonts" [value]="option.family"> {{option.family}} </mat-option>
+            </mat-select>
+          </mat-form-field>
+      </div>
+      <mat-form-field>
+        <mat-select formControlName="variant" placeholder="Variant" class="variant">
+          <mat-option *ngFor="let v of variants" [value]="v">{{v}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <input formControlName="size" matInput placeholder="Size" class="size" type="number">
+      </mat-form-field>
+      <mat-form-field>
+        <input formControlName="height" matInput placeholder="Line Height" class="spacing" type="number" >
+      </mat-form-field>
+      <mat-form-field>
+        <input formControlName="spacing" matInput placeholder="Spacing" class="spacing" type="number">
+      </mat-form-field>
+   
+</div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions class="dialog-action-container">
+  <button (click)="closeDialog()" mat-raised-button>Close</button>
+  <button
+    (click)="onSubmit(editing)"
+    color="primary"
+    mat-raised-button>
+    Save
+  </button>
+</mat-dialog-actions>

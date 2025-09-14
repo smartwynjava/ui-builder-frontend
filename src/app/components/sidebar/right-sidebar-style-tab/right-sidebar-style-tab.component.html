@@ -1,0 +1,153 @@
+<div class="tab-pane" id="properties" role="tabpanel" aria-labelledby="profile-tab">
+
+  <div class="propertie-option-wrap">
+
+    <app-search (searchValueEmitter)="onSearch($event)"></app-search>
+
+    <div class="ui-properties-option">
+      <div class="option-1 brder-btm properties-container">
+
+        <div class="form-group color_picker_box">
+
+          <form [formGroup]="form" autocomplete="off">
+
+            <mat-accordion multi>
+
+              <div *ngIf="selectedstyles?.top && selectedstyles?.top.length" style="margin: 20px;">
+
+                <ng-container appLoadComponent [field]="selectedstyles?.top[0]" [group]="form">
+
+                </ng-container>
+              </div>
+              <mat-expansion-panel *ngIf="(selectedstyles?.style) && (selectedstyles?.style).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.style && selectedstyles?.style.length">Style</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <form>
+                  <div style="height: 150px; width: 250px" id="stylec">
+                    <ngx-monaco-editor name="csscode" [options]="editorOptionsCSS" [(ngModel)]="cssData" (ngModelChange)="changes($event)">
+                    </ngx-monaco-editor>
+                  </div>
+                </form>
+                <ng-container *ngFor="let field of selectedstyles?.style" appLoadComponent [field]="field" [group]="form">
+                </ng-container>
+              </mat-expansion-panel>
+              <ng-container *ngIf="styleSections.length > 0">
+                <ng-container *ngFor="let section of styleSections">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                      <mat-panel-title class="expTitle">
+                        <label class="valid-font">{{section.name}}</label>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <ng-template matExpansionPanelContent>
+                      <ng-container appLoadComponent [field]="section" [group]="form" (styleOutput)="changeVal($event)">
+                      </ng-container>
+                    </ng-template>
+                  </mat-expansion-panel>
+                </ng-container>
+              </ng-container>
+              <!-- <mat-expansion-panel *ngIf="(selectedstyles?.general) && (selectedstyles?.general).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.general && selectedstyles?.general.length">General</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.general && selectedstyles?.general.length">
+
+                <ng-container *ngFor="let field of selectedstyles?.general" appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedstyles?.text ) && (selectedstyles?.text ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.text && selectedstyles?.text.length">Text</label>
+
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.text && selectedstyles?.text.length">
+                <ng-container *ngFor="let field of selectedstyles?.text " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedstyles?.background ) && (selectedstyles?.background ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle1">
+                    <label class="valid-font" *ngIf="selectedstyles?.background && selectedstyles?.background.length">Background</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.background && selectedstyles?.background.length">
+                <ng-container *ngFor="let field of selectedstyles?.background " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+
+              <mat-expansion-panel *ngIf="(selectedstyles?.sizeStyle ) && (selectedstyles?.sizeStyle ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.sizeStyle && selectedstyles?.sizeStyle.length">Size</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.sizeStyle && selectedstyles?.sizeStyle.length">
+                <ng-container *ngFor="let field of selectedstyles?.sizeStyle " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedstyles?.border ) && (selectedstyles?.border ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.border && selectedstyles?.border.length">Border</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.border && selectedstyles?.border.length">
+                <ng-container *ngFor="let field of selectedstyles?.border " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedstyles?.margin ) && (selectedstyles?.margin ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.margin && selectedstyles?.margin.length">Margin</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.margin && selectedstyles?.margin.length">
+                <ng-container *ngFor="let field of selectedstyles?.margin " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedstyles?.padding ) && (selectedstyles?.padding ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.padding && selectedstyles?.padding.length">Padding</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.padding && selectedstyles?.padding.length">
+                <ng-container *ngFor="let field of selectedstyles?.padding " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+              <mat-expansion-panel *ngIf="(selectedstyles?.position ) && (selectedstyles?.position ).length">
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="expTitle">
+                    <label class="valid-font" *ngIf="selectedstyles?.position && selectedstyles?.position.length">Position</label>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <br *ngIf="selectedstyles?.position && selectedstyles?.position.length">
+                <ng-container *ngFor="let field of selectedstyles?.position " appLoadComponent [field]="field" [group]="form">
+
+                </ng-container>
+              </mat-expansion-panel>
+ -->
+
+            </mat-accordion>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

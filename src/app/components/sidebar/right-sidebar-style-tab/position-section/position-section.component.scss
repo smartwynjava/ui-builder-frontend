@@ -1,0 +1,52 @@
+.positionContainer {
+    grid-area: 3 / 3 / span 3 / span 3;
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    grid-template-rows: 24px minmax(16px, 1fr) 24px;
+    justify-items: center;
+    width: 144px;
+    height: 64px;
+}
+
+.floatClearHeading {
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: rgb(231, 231, 231);
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    border-radius: 2px;
+
+}
+
+.floatClearHeading:hover {
+    background-color: rgb(215, 215, 215);
+}
+
+.positionStyle{
+    display: flex;
+    justify-content: end;
+}
+    
+.positionSelectionContainer {
+    display: flex;
+    justify-content: end;
+}
+
+.zIndexContainer {
+    align-items: center;
+}
+@media screen and (min-width: 500px) {
+    .positionStyle {
+        margin-top: 10px;
+        margin-bottom: 12px !important;
+    }
+}
+
+@media screen and (min-width: 1680px) {
+    .positionStyle {
+        margin-top: 10px;
+        margin-bottom: 14px !important;
+    }
+}

@@ -1,0 +1,12 @@
+<div [formGroup]="coordinateForm" fxLayout="row" fxFlex="100" fxLayoutAlign="space-between center">
+    <div fxLayout="column" fxFlex="45" fxLayoutAlign="start center">
+        <app-input-and-unit-select formControlName="xAxis">
+        </app-input-and-unit-select>
+        <mat-label class="subHeading">h-offset</mat-label>
+    </div>
+    <div fxLayout="column" fxFlex="45" fxLayoutAlign="start center">
+        <app-input-and-unit-select formControlName="yAxis">
+        </app-input-and-unit-select>
+        <mat-label class="subHeading">v-offset</mat-label>
+    </div>
+</div>

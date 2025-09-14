@@ -1,0 +1,113 @@
+@import "/src/assets/scss/colors.scss";
+.asset {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0.0625rem solid rgb(214, 216, 220);
+    background-color: #ebedf2;
+    display: flex;
+    border-radius: 0.0625rem;
+    cursor: pointer;
+    position: relative;
+
+    .menuItem {
+        padding: 0;
+        display: flex;
+        align-items: center;
+        height: 44px;
+        width: 8vw;
+        font-weight: 500;
+        color: #606a7f;
+        background-color: transparent !important;
+        border: 0;
+    }
+
+    .menuItem:hover {
+        background-color: #f7f7f7 !important;
+    }
+
+    .mat-menu-panel {
+        padding: 0 5px !important;
+        min-height: 0 !important;
+    }
+
+    .mat-menu-content {
+        padding: 0 !important;
+    }
+
+    .menuItemIcon {
+        color: #212529;
+        margin-right: 5px !important;
+    }
+}
+
+.assets-panel_item-image {
+    flex: auto;
+    object-fit: scale-down;
+    height: inherit;
+    width: inherit;
+}
+
+.assets-panel_add-file {
+    margin: 1rem 1.5rem;
+    min-height: 3.25rem;
+}
+
+.assets-panel_items-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 1.5rem;
+    padding-top: 0.0625rem;
+    padding-bottom: 0.4375rem;
+    position: relative;
+    overflow: auto;
+    height: 5em;
+    overflow-y:auto;
+}
+.progress-cont {
+    height: 7px;
+    width: 100%;
+    border-radius: 4px;
+    background-color: #d0d0d0;
+    position: relative;
+  
+    .progress {
+      width: 0;
+      height: 100%;
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      border-radius: 4px;
+      background-color: $primary-color;
+      transition: 0.5s all;
+    }
+    .progressError {
+      width: 0;
+      height: 100%;
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      border-radius: 4px;
+      background-color: $warn-color;
+      transition: 0.5s all;
+    }
+  }
+.uploadError {
+    padding:2%;
+    h3 {
+        font-size: 12px;
+        color: $warn-color;
+        opacity:100%
+    }
+}
+.uploadSuccess {
+    padding:2%;
+    h3 {
+        font-size: 12px;
+        color: $primary-color;
+        opacity:100%
+    }
+}

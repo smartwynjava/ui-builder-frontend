@@ -1,0 +1,7 @@
+<div fxFlex="100" fxLayoutAlign="start center">
+    <mat-label fxFlex="20" class="subHeading">Cursor</mat-label>
+    <div fxFlex="80">
+        <app-option-selection [property]="type" [check]="'cursor'" [selected]="selected" (styleOutput)="changeValue($event)">
+        </app-option-selection>
+    </div>
+</div>

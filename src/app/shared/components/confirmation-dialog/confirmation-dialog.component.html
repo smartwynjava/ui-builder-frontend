@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>
+  <div class="delete-title">
+    <mat-icon *ngIf="type == confirmationType.Delete" color="warn">warning</mat-icon>
+    <span>{{title}}</span>
+  </div>
+</h2>
+<mat-dialog-content>
+  <p>{{message}}</p>
+</mat-dialog-content>
+<mat-dialog-actions class="btn-action" fxLayout="row" fxLayoutAlign="end center">
+  <button style="margin-right: 10px;" mat-raised-button (click)="no()">No</button>
+  <button mat-raised-button [color]="type == confirmationType.Delete ? 'warn': 'primary'"
+    (click)="yes()">Yes</button>
+</mat-dialog-actions>

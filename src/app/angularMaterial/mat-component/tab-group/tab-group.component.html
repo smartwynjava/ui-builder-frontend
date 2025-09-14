@@ -1,0 +1,545 @@
+<nav mat-tab-nav-bar #tabPanel *ngIf="service.checkNgIFPresent(field,'ngIF') && field?.tabOrNav=='tabNav'"
+  [color]="field?.color"
+  [attr.tabPanel]="tabPanel"
+  [title]="field.title? field.title: ''"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  [translate]="field.translate"
+  [accessKey]="field.accesskey"
+  [dir]="field.dir"
+  [lang]="field.lang"
+  (click)="selectControl(field)"
+  [ngCustomStyle]="customStyleTabNav"
+  [existingStyles]="field?.styleTabNav"
+  [ngClass]="field?.classTabNav"
+  [class.h-100-w-100]="true"
+  [color]="field.color"
+  [backgroundColor]="field?.backgroundColor"
+  [disablePagination]="field.disablePagination"
+  [disableRipple]="field.disableripple"
+  [attr.mat-align-tabs]="field?.matAlignTabs"
+  [attr.mat-stretch-tabs]="field?.matStretchTabs"
+  (indexFocused)="field.indexFocused"
+  (selectFocusedIndex)="field.selectFocusedIndex"
+  direction="mixed" 
+    >
+    
+    <div
+    *ngFor="let controlField of field.value; let i = index"
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [model]="controlField"
+    [ngClass]="{'dnd-container-navGroup':preview}"
+    [moves]="false"
+    [ngStyle]="childCustomStyleTabNav[controlField.id]"
+    >
+    <div
+    id="outerdiv"
+    [ngClass]="{'field-selected': resize[controlField.id], 'h-100-w-100': true}"
+    class="rectangle"
+    mwlResizable
+    [enableGhostResize]="true"
+    (resizeEnd)="onResizeEnd($event, controlField)"
+    >
+        <div
+        [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+        mwlResizeHandle (contextmenu)="onRightClick($event,controlField)"
+        [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        ></div>
+        <div
+        [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        ></div>
+        <div
+        [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        ></div>
+        <div
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        ></div>
+    
+    
+    <a mat-tab-link
+    *ngIf="service.evaluate(controlField)"
+    class="rectangle"
+    (click)="selectControl(controlField)"
+    (contextmenu)="onRightClick($event,controlField)"
+    [title]="controlField.title? controlField.title: ''"
+    [active]="controlField?.active"
+    [ngClass]="{'dnd-container-navGroup': preview}"
+    [tabindex]="controlField.tabindex"
+    [translate]="controlField.translate"
+    [disabled]="controlField?.disabled"
+    [draggable]="controlField.draggable"
+    [ngClass]="controlField.classAnchor"
+    [ngCustomStyle]="customStyleAnchor"
+    [existingStyles]="controlField.styleAnchor"
+    >{{controlField.label}}</a>
+    </div>
+      
+    </div>
+    
+    
+</nav>
+<mat-tab-nav-panel #tabPanel *ngIf="field?.tabOrNav=='tabNav'"></mat-tab-nav-panel>
+<mat-tab-group #tabgroup1 *ngIf="service.checkNgIFPresent(field,'ngIF') && field?.tabOrNav=='tabGroup' && from=='preview'"
+[color]="field?.color"
+[class.h-100-w-100]="true"
+[disableRipple]="field.disableRipple"
+[dir]="field.dir"
+[title]="field.title? field.title: ''"
+[dirname]="field.dirname"
+[autofocus]="field.autofocus"
+[attr.contenteditable]="field.contenteditable"
+[tabindex]="field.tabindex"
+[spellcheck]="field.spellcheck"
+[translate]="field.translate"
+[draggable]="field.draggable"
+[ngCustomStyle]="customStyle"
+[existingStyles]="field?.style"
+[animationDuration]="field?.animationDuration?field?.animationDuration:'0'"
+[backgroundColor]="field?.backgroundColor"
+[contentTabIndex]="field.contentTabIndex"
+[disablePagination]="field.disablePagination"
+[dynamicHeight]="field.dynamicHeight"
+[headerPosition]="field.headerPosition"
+[selectedIndex]="field.selectedIndex"
+[preserveContent]="field.preserveContent"
+[defaultColor]="field.defaultColor"
+[attr.mat-align-tabs]="field?.matAlignTabs"
+[attr.mat-stretch-tabs]="field?.matStretchTabs"
+[disableRipple]="field?.disableripple"
+(animationDone)="field?.animationDone"
+(selectedIndexChange)="field?.selectedIndexChange"
+(selectedTabChange)="field?.selectedTabChange"
+(focusChange)="field?.focusChange"
+> 
+    <div
+    *ngFor="let controlField of field.value; let tabIndex = index"
+    (click)="selectControl(controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [ngCustomStyle]="childCustomStyleTabGroup[controlField.id]">  
+        <div
+        id="outerdiv"
+        [ngClass]="{'h-100-w-100':true,'field-selected': resize[controlField.id]}"
+        class="rectangle"
+        mwlResizable
+        [enableGhostResize]="true"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+            <div
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            ></div>
+            <mat-tab 
+            *ngIf="service.evaluate(controlField)"
+            [field]="controlField"
+            [group]="group"
+            class="rectangle"
+            [label]="controlField?.textLabel"
+            [dir]="controlField.dir"
+            [hidden]="controlField.hidden"
+            [title]="controlField.title? controlField.title: ''"
+            [dirname]="controlField.dirname"
+            [autofocus]="controlField.autofocus"
+            [attr.contenteditable]="controlField.contenteditable"
+            [tabindex]="controlField.tabindex"
+            [spellcheck]="controlField.spellcheck"
+            [translate]="controlField.translate"
+            [disabled]="controlField?.disabled"
+            [bodyClass]="controlField?.bodyClass"
+            [labelClass]="controlField?.labelClass"
+            [draggable]="controlField.draggable"
+            [ngClass]="controlField.classTab"
+            [ngCustomStyle]="customStyleTab"
+            [existingStyles]="controlField.styleTab"
+            >
+                <ng-template mat-tab-label *ngIf="controlField.matTabLabel">
+                    <div
+                    (drop)="onDrop($event, tabIndex, 0)"
+                    direction="mixed"
+                    [ngClass]="{'dnd-container-label-tab':preview}"
+                    >
+                        <div
+                        *ngFor="let controlFieldLabel of controlField.value[0].value; let i = index"
+                        (click)="selectControl(controlFieldLabel)"
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleTabLabel[tabIndex][controlFieldLabel.id]"
+                        >
+                            <div *ngIf="from!=='preview'"
+                            [ngClass]="{'h-100-w-100': true, 'field-selected rectangle': resize[controlFieldLabel.id]}"
+                            class="rectangle"
+                            mwlResizable
+                            [enableGhostResize]="true"
+                            (resizeEnd)="onResizeEnd($event, controlFieldLabel)"
+                            >
+                                <div
+                                [ngClass]="{'resize-handle-top': resize[controlFieldLabel.id]  && service.determineResizableHeight(controlFieldLabel)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{top: resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                                ></div>
+                                <div
+                                [ngClass]="{'resize-handle-left': resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{left: resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                                ></div>
+                                <div
+                                [ngClass]="{'resize-handle-right': resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{right: resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                                ></div>
+                                <div
+                                [ngClass]="{'resize-handle-bottom': resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{bottom: resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                                ></div>
+                                
+                                <ng-container 
+                                appLoadComponent
+                                    [field]="controlFieldLabel"
+                                    [group]="group"
+                                    [from]="from"
+                                    [sizeViewport]="sizeViewport"
+                                    [selectedViewport]="viewport"
+                                    class="draggable-item" >
+                                </ng-container>
+                            </div>
+                            <ng-container *ngIf="from=='preview'">
+                                <ng-container appLoadComponent [field]="controlFieldLabel" [group]="group" [from]="from" [selectedViewport]="viewport"
+                                    [sizeViewport]="sizeViewport" class="draggable-item">
+                                </ng-container>
+                            </ng-container>
+                        </div>
+                    </div>
+                </ng-template>
+                <ng-template matTabContent>
+                    <div id="ng2" (click)="selectControl(controlField)">
+                        <div
+                        (drop)="onDrop($event, tabIndex, 1)"
+                        direction="mixed"
+                        [ngClass]="{'h-100-w-100': true,'dnd-container':preview,'rectangle-tab':preview}"
+                        >
+                            <div
+                            *ngFor="let controlFieldContent of controlField.value[1].value; let i = index"
+                            [ngCustomStyle]="childCustomStyleTabContent[tabIndex][controlFieldContent.id]"
+                            (click)="selectControl(controlFieldContent)"
+                            [ngClass]="{'dnd-item':preview}"
+                            >
+                                <div *ngIf="from!=='preview'"
+                                [ngClass]="{'h-100-w-100':true, 'field-selected': resize[controlFieldContent.id]}"
+                                class="rectangle"
+                                mwlResizable
+                                [enableGhostResize]="true"
+                                (resizeEnd)="onResizeEnd($event, controlFieldContent)"
+                                >
+                                    <div
+                                    [ngClass]="{'resize-handle-top': resize[controlFieldContent.id]  && service.determineResizableHeight(controlFieldContent)}"
+                                    mwlResizeHandle
+                                    [resizeEdges]="{top: resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                    ></div>
+                                    <div
+                                    [ngClass]="{'resize-handle-left': resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                    mwlResizeHandle
+                                    [resizeEdges]="{left: resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                    ></div>
+                                    <div
+                                    [ngClass]="{'resize-handle-right': resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                    mwlResizeHandle
+                                    [resizeEdges]="{right: resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                    ></div>
+                                    <div
+                                    [ngClass]="{'resize-handle-bottom': resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                    mwlResizeHandle
+                                    [resizeEdges]="{bottom: resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                    ></div>
+                                    <ng-container appLoadComponent [field]="controlFieldContent" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport"
+                                        class="draggable-item">
+                                    </ng-container>
+                                </div>
+                                <ng-container *ngIf="from=='preview'">
+                                    <ng-container appLoadComponent [field]="controlFieldContent" [group]="group" [from]="from" [sizeViewport]="sizeViewport"  [selectedViewport]="viewport"
+                                        class="draggable-item">
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template> 
+            </mat-tab>
+        </div>  
+    </div>   
+</mat-tab-group>
+<mat-tab-group #tabgroup1 *ngIf="service.checkNgIFPresent(field,'ngIF') && field?.tabOrNav=='tabGroup' && from!=='preview'"
+  [color]="field?.color"
+  [class.h-100-w-100]="true"
+  [disableRipple]="field.disableRipple"
+  [dir]="field.dir"
+  [title]="field.title? field.title: ''"
+  [dirname]="field.dirname"
+  [autofocus]="field.autofocus"
+  [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  [translate]="field.translate"
+  [draggable]="field.draggable"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  [animationDuration]="field?.animationDuration?field?.animationDuration:'0'"
+  [backgroundColor]="field?.backgroundColor"
+  [contentTabIndex]="field.contentTabIndex"
+  [disablePagination]="field.disablePagination"
+  [dynamicHeight]="field.dynamicHeight"
+  [headerPosition]="field.headerPosition"
+  [selectedIndex]="field.selectedIndex"
+  [preserveContent]="field.preserveContent"
+  [defaultColor]="field.defaultColor"
+  [attr.mat-align-tabs]="field?.matAlignTabs"
+  [attr.mat-stretch-tabs]="field?.matStretchTabs"
+  [disableRipple]="field?.disableripple"
+  (animationDone)="field?.animationDone"
+  (selectedIndexChange)="field?.selectedIndexChange"
+  (selectedTabChange)="field?.selectedTabChange"
+  (focusChange)="field?.focusChange"
+  direction="mixed">
+    <div
+    *ngFor="let controlField of field.value; let tabIndex = index"
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    (click)="selectControl(controlField)"
+    [model]="controlField"
+    [ngClass]="{'dnd-item':preview}"
+    [moves]="false"
+    [ngCustomStyle]="childCustomStyleTabGroup[controlField.id]"
+    >
+        <div
+        id="outerdiv"
+        [ngClass]="{'h-100-w-100':true, 'hoverEffect':true,'field-selected': resize[controlField.id]}"
+        class="rectangle"
+        mwlResizable
+        [enableGhostResize]="true"
+        (resizeEnd)="onResizeEnd($event, controlField)"    
+        >  
+            <div
+            [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            ></div>
+            <div
+            [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            ></div>
+            <mat-tab 
+            *ngIf="service.evaluate(controlField)"
+            [class.h-100-w-100]="true"
+            [field]="controlField"
+            [group]="group"
+            class="rectangle"
+            (click)="selectControl(controlField)"
+            (contextmenu)="onRightClick($event,controlField)"
+            [label]="controlField?.textLabel"
+            [dir]="controlField.dir"
+            [hidden]="controlField.hidden"
+            [title]="controlField.title? controlField.title: ''"
+            [dirname]="controlField.dirname"
+            [autofocus]="controlField.autofocus"
+            [attr.contenteditable]="controlField.contenteditable"
+            [tabindex]="controlField.tabindex"
+            [spellcheck]="controlField.spellcheck"
+            [translate]="controlField.translate"
+            [disabled]="controlField?.disabled"
+            [bodyClass]="controlField?.bodyClass"
+            [labelClass]="controlField?.labelClass"
+            [draggable]="controlField.draggable"
+            [ngClass]="controlField.classTab"
+            [ngCustomStyle]="customStyleTab"
+            [existingStyles]="controlField.styleTab"
+            (mouseup)="setMoveOnMouseUp()"
+            >
+                <ng-template mat-tab-label *ngIf="controlField.matTabLabel">
+                    <div
+                    ngxDroppable="builder-design"
+                    [model]="controlField.value[0].value"
+                    (drop)="onDrop($event, tabIndex, 0)"
+                    (mouseup)="setMoveOnMouseUp()"
+                    direction="mixed"
+                    [ngClass]="{'dnd-container-label-tab':preview}"
+                    >
+                        <div
+                        *ngFor="let controlFieldLabel of controlField.value[0].value; let i = index"
+                        ngxDraggable
+                        [dropZones]="['builder-design']"
+                        [model]="controlFieldLabel"
+                        (click)="selectControl(controlFieldLabel)"
+                        (contextmenu)="onRightClick($event,controlFieldLabel)"
+                        (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleTabLabel[tabIndex][controlFieldLabel.id]"
+                        [moves]="moveItem"
+                        >
+                            <div *ngIf="from!=='preview'"
+                            [ngClass]="{'h-100-w-100': true, 'hoverEffect':true,'field-selected rectangle': resize[controlFieldLabel.id]}"
+                            class="rectangle"
+                            mwlResizable (contextmenu)="onRightClick($event,controlFieldLabel)"
+                            (mouseup)="setMoveOnMouseUp()"
+                            (resizeEnd)="onResizeEnd($event, controlFieldLabel)"
+                            >
+                            
+                            <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                            [ngClass]="{'resize-handle-top': resize[controlFieldLabel.id]  && service.determineResizableHeight(controlFieldLabel)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{top: resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                            ></div>
+                            <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                            [ngClass]="{'resize-handle-left': resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{left: resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                            ></div>
+                            <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                            [ngClass]="{'resize-handle-right': resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{right: resize[controlFieldLabel.id] && service.determineResizableWidth(controlFieldLabel)}"
+                            ></div>
+                            <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                            [ngClass]="{'resize-handle-bottom': resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{bottom: resize[controlFieldLabel.id] && service.determineResizableHeight(controlFieldLabel)}"
+                            ></div>
+                            
+                            <ng-container 
+                            appLoadComponent
+                                [field]="controlFieldLabel"
+                                [group]="group"
+                                [from]="from"
+                                [sizeViewport]="sizeViewport"
+                                [selectedViewport]="viewport"
+                                class="draggable-item" >
+                            </ng-container>
+                            </div>
+                            <ng-container *ngIf="from=='preview'">   
+                            <ng-container 
+                                appLoadComponent
+                                [field]="controlFieldLabel"
+                                [group]="group"
+                                [from]="from"
+                                [sizeViewport]="sizeViewport"
+                                [selectedViewport]="viewport"
+                                class="draggable-item" >
+                            </ng-container>
+                            </ng-container>
+                        </div>
+                    </div>
+                </ng-template>
+                <ng-template matTabContent>
+                    <div id="ng2" (click)="selectControl(controlField)" (contextmenu)="onRightClick($event,controlField)">
+                        <div (mouseup)="setMoveOnMouseUp()"
+                        ngxDroppable="builder-design"
+                        [model]="controlField.value[1].value"
+                        (drop)="onDrop($event, tabIndex, 1)"
+                        direction="mixed"
+                        [ngClass]="{'h-100-w-100': true, 'field-selected': selectedField?.id==controlField?.id,'dnd-container':preview,'rectangle-tab':preview}"
+                        >
+                            <div
+                            *ngFor="let controlFieldContent of controlField.value[1].value; let i = index"
+                            ngxDraggable
+                            [dropZones]="['builder-design']"
+                            [model]="controlFieldContent"
+                            (click)="selectControl(controlFieldContent)"
+                            (contextmenu)="onRightClick($event,controlFieldContent)"
+                            (mouseup)="setMoveOnMouseUp()"
+                            [ngClass]="{'dnd-item':preview}"
+                            [ngCustomStyle]="childCustomStyleTabContent[tabIndex][controlFieldContent.id]"
+                            [moves]="moveItem">
+                                <div *ngIf="from!=='preview'"
+                                [ngClass]="{'h-100-w-100': true, 'field-selected': resize[controlFieldContent.id]}"
+                                [class.hoverEffect]="true"
+                                class="rectangle"
+                                mwlResizable (contextmenu)="onRightClick($event,controlFieldContent)"
+                                mwlResizable
+                                (mouseup)="setMoveOnMouseUp()"
+                                [enableGhostResize]="true"
+                                (resizeEnd)="onResizeEnd($event, controlFieldContent)"
+                                >
+                                
+                                <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                                [ngClass]="{'resize-handle-top': resize[controlFieldContent.id]  && service.determineResizableHeight(controlFieldContent)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{top: resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                ></div>
+                                <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                                [ngClass]="{'resize-handle-left': resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{left: resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                ></div>
+                                <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                                [ngClass]="{'resize-handle-right': resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{right: resize[controlFieldContent.id] && service.determineResizableWidth(controlFieldContent)}"
+                                ></div>
+                                <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+                                [ngClass]="{'resize-handle-bottom': resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                mwlResizeHandle
+                                [resizeEdges]="{bottom: resize[controlFieldContent.id] && service.determineResizableHeight(controlFieldContent)}"
+                                ></div>
+                                <ng-container 
+                                appLoadComponent
+                                    [field]="controlFieldContent"
+                                    [group]="group"
+                                    [from]="from"
+                                    [sizeViewport]="sizeViewport"
+                                    [selectedViewport]="viewport"
+                                    class="draggable-item" >
+                                </ng-container>
+                                </div>
+                                <ng-container *ngIf="from=='preview'"
+                                >
+                                <ng-container 
+                                appLoadComponent
+                                    [field]="controlFieldContent"
+                                    [group]="group"
+                                    [from]="from"
+                                    [sizeViewport]="sizeViewport"
+                                    [selectedViewport]="viewport"
+                                    class="draggable-item" >
+                                </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>     
+            </mat-tab>
+        </div>  
+    </div>    
+</mat-tab-group>

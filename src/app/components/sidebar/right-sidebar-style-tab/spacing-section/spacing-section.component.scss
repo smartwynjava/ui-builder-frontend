@@ -1,0 +1,30 @@
+.mainContainer {
+    position: relative;
+    display: grid;
+    margin-top: 8px;
+    margin-right: 8px;
+    width: 224px;
+    height: 120px;
+    grid-template-columns: 36px 4px 36px 1fr 36px 4px 36px;
+    grid-template-rows: 24px 4px 24px 1fr 24px 4px 24px;
+    outline-style: none;
+    cursor: default;
+    user-select: none;
+    transform: scale(1.1);
+}
+
+.parentContainer {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.paddingContainer {
+    grid-area: 3 / 3 / span 3 / span 3;
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    grid-template-rows: 24px minmax(16px, 1fr) 24px;
+    justify-items: center;
+    width: 144px;
+    height: 64px;
+}

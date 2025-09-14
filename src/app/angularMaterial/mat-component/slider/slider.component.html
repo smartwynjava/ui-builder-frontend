@@ -1,0 +1,35 @@
+<mat-slider [class.h-100-w-100]="true"
+  [color]="field.color"
+  [value]="field.value"
+  [min]="field.min"
+  [max]="field.max"
+  [step]="field.step"
+  [tickInterval]="field.tickInterval"
+  [valueText]="field.valueText"
+  [thumbLabel]="field.thumbLabel"
+  [vertical]="field.vertical"
+  [disabled]="field.disabled"
+  [invert]="field.invert"
+
+  [draggable]="field.draggable"
+  [title]="field.title"
+  [name]="field.customName"
+  [attr.accesskey]="field?.accesskey"
+  [translate]="field.translate"
+  [tabindex]="field.tabindex"
+  [lang]="field.lang"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [spellcheck]="field.spellcheck"
+
+  [attr.aria-label]="field.ariaLabel"
+  [attr.aria-labelledby]="field.ariaLabelledby"
+
+  [ngClass]="field.class"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+
+  (mousedown)="$event.stopPropagation()"
+>
+</mat-slider>

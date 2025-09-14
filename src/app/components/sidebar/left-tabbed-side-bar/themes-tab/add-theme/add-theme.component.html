@@ -1,0 +1,167 @@
+
+<h2 class="title" mat-dialog-title *ngIf="data.pagecontent === 'addTheme'">Create Theme</h2>
+<h2 class="title" mat-dialog-title *ngIf="data.pagecontent === 'editTheme'">Edit Theme</h2>
+<mat-dialog-content class="mat-dialog-content">
+    <form [formGroup]="myForm" #form >
+      <div fxLayout="row">
+        <mat-form-field>
+          <input
+            type="text"
+            formControlName="name"
+            matInput
+            placeholder="Enter name of theme!"
+            required
+          />
+          <mat-error *ngIf="myForm.controls['name'].hasError('required')">
+            Text is required.
+          </mat-error>
+          <mat-error *ngIf="myForm.controls['name'].hasError('alreadyExists')">
+            Theme Name already exists.
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Color </mat-panel-title>
+          <mat-panel-description> </mat-panel-description>
+        </mat-expansion-panel-header>
+        <div fxLayout="row" fxLayoutAlign="start center"  class="color-buttons ">
+          <p style="margin-top: 14px">Color</p>
+          <mat-button-toggle-group formControlName="color" class="toggle-group color-toggle" (change)="onColorChange($event, myForm, myForm.get('color').value)">
+          <mat-button-toggle name="primary" value="primary">Primary</mat-button-toggle>
+          <mat-button-toggle name="accent" value="accent">Accent</mat-button-toggle>
+          <mat-button-toggle name="warn" value="warn">Warn</mat-button-toggle>
+          </mat-button-toggle-group>
+            <mat-slide-toggle class="locked-btn" labelPosition="before" [checked]="colorMap[myForm?.get('color')?.value]"
+              (change)="changeToggle($event, myForm, myForm.get('color').value)">
+              <span class="toggle-font">
+                Independent
+                <mat-icon class="tooltip-icon" color="primary"
+                  matTooltip="Enable this option to set all hues as independent from the default hue">
+                  info
+                </mat-icon>
+              </span>
+            </mat-slide-toggle>
+        </div>
+      
+        <ng-container *ngFor="let color of ['primary', 'accent', 'warn']">
+          <div *ngIf="myForm.get('color').value === color " [formGroupName]="color">
+              <div fxLayout="row" fxflex = "80" class="color-list">
+                <div fxLayout="column" fxflex = "40">
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Default: </label>
+                    <input
+                      class="color-input" type="color" 
+                      (change)="isToggleOn(myForm.get('color').value) ? colorChange(myForm) : null" 
+                      formControlName="defaultColor">
+                  </div> 
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Lighter: </label>
+                    <input class="color-input" 
+                      type="color" formControlName="lighterColor">
+                  </div>
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Darker: </label>
+                    <input class="color-input" 
+                      type="color" formControlName="darkerColor" id="">
+                  </div>
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Text: </label>
+                    <input class="color-input" 
+                      type="color" formControlName="textColor" id="">
+                  </div>
+                </div>
+                <div fxLayout="column" fxflex = "40">
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Default Contrast: </label>
+                    <input class="color-input" 
+                      type="color" (change)="isToggleOn(myForm.get('color').value) ? contrastColorChange(myForm) : null" 
+                      formControlName="defaultColorContrast">
+                  </div> 
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Lighter Contrast: </label>
+                    <input class="color-input" type="color" 
+                      formControlName="lighterColorContrast">
+                  </div>
+                  <div class="colors" fxLayout="row" fxLayoutAlign="space-between center">
+                    <label>Darker Contrast: </label>
+                    <input class="color-input" type="color" 
+                      formControlName="darkerColorContrast">
+                  </div>
+                </div>
+              </div>
+          </div>
+        </ng-container>
+       
+        <div fxLayout="row" fxLayoutGap="15px" style="margin-top: 20px; align-items: center;">
+          <div fxLayout="row" [formGroupName]="'lightThemeBg'">
+            <p style="margin-top: 2px">Background: </p>
+            <input class="light-theme-bg" type="color" formControlName="default" />
+          </div>
+        </div>
+
+        <div fxLayout="row" fxLayoutGap="15px" style="margin-top: 20px; align-items: center;">
+          <div fxLayout="row" [formGroupName]="'lightThemeFg'">
+            <p style="margin-top: 2px">Foreground: </p>
+            <input class="light-theme-fg" type="color" formControlName="default" />
+          </div>
+        </div>
+
+        <!-- <div fxLayout="row" fxLayoutGap="15px" style="margin-top: 20px; align-items: center;">
+          <div fxLayout="row">
+            <p style="margin-top: 2px">Elevation: </p>
+            <input class="elevation" type="color" formControlName="elevation" />
+          </div>
+        </div> -->
+      </mat-expansion-panel>
+      
+      <mat-accordion class="example-headers-align">
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title> Typography </mat-panel-title>
+            <mat-panel-description> </mat-panel-description>
+          </mat-expansion-panel-header>
+          <!-- <mat-form-field>
+            <mat-label>Base Font</mat-label>
+            <mat-select formControlName="fonts">
+              <mat-option *ngFor="let option of fonts" value="option.family"> {{option.family}} </mat-option>
+            </mat-select>
+          </mat-form-field> -->
+          <app-font-picker [selectedFont]="myForm.controls.fonts.value" [resetFont]="resetFont" (fontSelected)="onFontSelected($event)"></app-font-picker>
+        </mat-expansion-panel>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title> Icons </mat-panel-title>
+            <mat-panel-description> </mat-panel-description>
+          </mat-expansion-panel-header>
+          <mat-button-toggle-group formControlName="icon" appearance="legacy">
+            <mat-button-toggle class="icon-type-toggle" value="Filled">Filled</mat-button-toggle>
+            <mat-button-toggle class="icon-type-toggle" value="Outlined">Outlined</mat-button-toggle>
+            <mat-button-toggle class="icon-type-toggle" value="Rounded">Rounded</mat-button-toggle>
+            <mat-button-toggle class="icon-type-toggle" value="TwoTone">Two tone</mat-button-toggle>
+            <mat-button-toggle class="icon-type-toggle" value="Sharp">Sharp</mat-button-toggle>
+          </mat-button-toggle-group>
+        </mat-expansion-panel>
+      </mat-accordion>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions  class="dialog-actions">
+    <div fxLayout="row" fxLayoutAlign="start center">
+      <!-- <button type="reset" color="primary" mat-stroked-button (click)="resetThemeValues()">Reset</button> -->
+    </div>
+    <div fxLayout="row" fxLayoutAlign="end center">
+      <button mat-raised-button data-dismiss="modal" 
+        (click)="closeDialog()">
+        Cancel
+      </button>
+      <button *ngIf="data.pagecontent==='addTheme'" color="primary" 
+        mat-raised-button (click)="addTheme(myForm)" [disabled]="isSaveDisabled && !myForm.get('name').value">
+        Save
+      </button>
+      <button *ngIf="data.pagecontent!== 'addTheme'" color="primary" 
+        mat-raised-button (click)="editTheme(myForm)" [disabled]="isSaveDisabled && !myForm.get('name').value"
+        id="add-new-data">
+        Update
+      </button>
+    </div>
+</mat-dialog-actions>

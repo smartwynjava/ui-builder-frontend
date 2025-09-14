@@ -1,0 +1,26 @@
+<mat-progress-bar *ngIf="service.checkNgIFPresent(field,'ngIF')" [class.h-100-w-100]="true"
+  [mode]="field?.mode"
+  [color]="field?.color"
+  [value]="field?.value"
+  [bufferValue]="field?.bufferValue"
+
+  [draggable]="field.draggable"
+  [title]="field.title"
+  [name]="field.customName"
+  [attr.accesskey]="field?.accesskey"
+  [translate]="field.translate"
+  [tabindex]="field.tabindex"
+  [lang]="field.lang"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [spellcheck]="field.spellcheck"
+
+  [attr.aria-label]="field.ariaLabel"
+  [attr.aria-labelledby]="field.ariaLabelledby"
+
+  [ngClass]="field.class"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+>
+</mat-progress-bar>

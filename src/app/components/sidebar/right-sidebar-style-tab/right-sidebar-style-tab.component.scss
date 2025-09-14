@@ -1,0 +1,75 @@
+.stick-to {
+	display: flex;
+    justify-content: space-between;
+    padding-bottom: 1.25em;
+}
+.stick-font {
+	font-size: 18px;
+    font-weight: 600;
+}
+.cur-pointer {
+	cursor: pointer;
+}
+.overflow-scroll {
+	overflow-y: scroll;
+	height: 636px;
+}
+.style-tab {
+  margin-bottom: 16px;
+  padding: 10px 15px;
+  background: #daf2f6;
+  font-weight: 500;
+}
+.pl-25 {
+  padding-left: 25px;
+}
+@media (max-width: 1680px) {
+  .p-20-0 {
+      padding: 20px 0px;
+  }
+}
+.valid-font {
+  font-size: 14px;
+  font-family: Montserrat;
+  font-weight: 500;
+  margin-bottom: 14px;
+  color: #000;
+}
+// .valid-font {
+//   font-size: 17px;
+//   margin-bottom: 14px;
+//   font-weight: 600;
+//   color: #000;
+// }
+// .overflow-scroll {
+// 	overflow-y: scroll;
+// 	height: 561px;
+// }
+.expTitle{
+  padding: 10px;
+  padding-top: 20px;
+  padding-left: 3px;
+  padding-right: 66px;
+
+
+}
+.expTitle1{
+  padding: 10px;
+  padding-top: 20px;
+  padding-left: 3px;
+  padding-right: 10px;
+
+
+}
+::ng-deep .mat-expansion-panel-body {
+  padding: 0 24px 16px !important;
+}
+.searchBoxx{
+  min-width: 20%;
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-radius: 8px !important;
+}

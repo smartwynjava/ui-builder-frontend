@@ -1,0 +1,29 @@
+<div class="textShadowContainer" fxLayout="row" fxLayoutAlign="space-between center">
+    <mat-label class="subHeading" matTooltip="Add text shadow">Transitions</mat-label>
+    <mat-icon class="icon" (click)="openMenuPanel($event,'shadows')">add</mat-icon>
+</div>
+<div>
+    <app-drag-list-style [formControl]="transitionList" (openMenu)="openMenuPanel($event,'existing')"
+        (stateChange)="deleteOrHideProp($event)">
+    </app-drag-list-style>
+</div>
+<div #menuItem style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+[style.top]="menuTopLeftPosition.y"  [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="closeMenu()">
+    <div class="matMenuContainer" (click)="$event.stopPropagation()">
+        <div [formGroup]="transitionForm" class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="20" class="subHeading">Type</mat-label>
+                <app-option-selection fxFlex="80" [property]="types" [selected]="transitionForm.value.type"
+                    [check]="'transition'" (styleOutput)="changeType($event)">
+                </app-option-selection>
+            </div>
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <mat-label fxFlex="20" class="subHeading">Duration</mat-label>
+                <app-slider-input fxFlex="80" formControlName="duration" propertyName="transition"></app-slider-input>
+            </div>
+
+        </div>
+    </div>
+</mat-menu>

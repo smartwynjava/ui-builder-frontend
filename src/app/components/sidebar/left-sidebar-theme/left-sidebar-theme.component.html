@@ -1,0 +1,195 @@
+<div>
+<form [formGroup]="myForm" #form (ngSubmit)="onSubmit(myForm)">
+  <mat-dialog-content class="container-1">
+    <ng-container class="container-2">
+      <ng-container>
+        <div fxLayout="row" style="position: relative; width: 100%">
+          <h5>Create Theme</h5>
+          <button
+            mat-icon-button
+            (click)="closeDialog()"
+            style="position: absolute; right: 0"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </ng-container>
+      <div fxLayout="row">
+        <p style="margin-top: 15px">Name</p>
+        <mat-form-field class="margin-40">
+          <input
+            type="text"
+            formControlName="name"
+            matInput
+            placeholder="Enter name of theme!"
+          />
+        </mat-form-field>
+      </div>
+
+      <div fxLayout="row" class="color-buttons">
+        <p style="margin-top: 14px">Color</p>
+        <mat-button-toggle-group formControlName="color" class="margin-40">
+          <mat-button-toggle value="primary">Primary</mat-button-toggle>
+          <mat-button-toggle value="accent">Accent</mat-button-toggle>
+          <mat-button-toggle value="warn">Warn</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      <div *ngIf=" this.myForm.get('color').value == 'primary'"  >
+      <div formGroupName="primary" class="margin-80" fxLayout="column">
+       
+       <div class="colors" fxLayout="row">
+        <label  for="color">Main: </label>
+        <input style="margin-left: 19px;" class="color-input" type="color" (change)="colorChange(myForm)" formControlName="mainColor" id="">
+      </div> 
+       <div class="colors" fxLayout="row">
+        <label  for="color">Lighter: </label>
+        <input  style="margin-left: 3px;" class="color-input" type="color" formControlName="lighterColor" id="">
+      </div>
+       <div class="colors" fxLayout="row">
+        <label  for="color">Darker: </label>
+        <input  style="margin-left: 6px;" class="color-input" type="color" formControlName="darkerColor" id="">
+      </div>
+      <mat-slide-toggle labelPosition="before" (change)="changeToggle(myForm) " formControlName="locked"><span class="toggle-font"> Independent? </span></mat-slide-toggle>
+    </div>
+    </div>
+<div  *ngIf=" this.myForm.get('color').value == 'accent'">
+      <div formGroupName="accent" class="margin-80" fxLayout="column">
+       <div class="colors" fxLayout="row">
+        <label  for="color">Main: </label>
+        <input style="margin-left: 19px;" class="color-input" type="color" (change)="colorChange(myForm)" formControlName="mainColor" id="">
+      </div> 
+       <div class="colors" fxLayout="row">
+        <label  for="color">Lighter: </label>
+        <input  style="margin-left: 3px;" class="color-input" type="color" formControlName="lighterColor" id="">
+      </div>
+       <div class="colors" fxLayout="row">
+        <label  for="color">Darker: </label>
+        <input style="margin-left: 6px;" class="color-input" type="color" formControlName="darkerColor" id="">
+      </div>
+      <mat-slide-toggle labelPosition="before" (change)="changeToggle(myForm)" formControlName="locked"><span class="toggle-font"> Independent? </span></mat-slide-toggle>
+    </div>
+    </div>
+<div *ngIf=" this.myForm.get('color').value == 'warn'">
+      <div formGroupName="warn" class="margin-80" fxLayout="column">
+       <div class="colors" fxLayout="row">
+        <label  for="color">Main: </label>
+        <input style="margin-left: 19px;" class="color-input" (change)="colorChange(myForm)" type="color" formControlName="mainColor" id="">
+      </div> 
+       <div class="colors" fxLayout="row">
+        <label  for="color">Lighter: </label>
+        <input  style="margin-left: 3px;" class="color-input" type="color" formControlName="lighterColor" id="">
+      </div>
+       <div class="colors" fxLayout="row">
+        <label  for="color">Darker: </label>
+        <input style="margin-left: 6px;" class="color-input" type="color" formControlName="darkerColor" id="">
+      </div>
+      <mat-slide-toggle labelPosition="before" (change)="changeToggle(myForm)" formControlName="locked"><span class="toggle-font"> Independent? </span></mat-slide-toggle>
+      </div>
+    </div>
+
+    <div fxLayout="row">
+      <p style="margin-top: 2px">Elevation: </p>
+   
+        <input   class="margin-40" type="color" formControlName="elevation"/>
+     
+    </div>
+
+      <div fxLayout="row" class="color-buttons">
+        <p style="margin-top: 14px">Mode</p>
+        <mat-button-toggle-group formControlName="lightness" class="margin-40">
+          <mat-button-toggle [value]="true">
+            <mat-icon>wb_sunny</mat-icon> Light</mat-button-toggle
+          >
+          <mat-button-toggle [value]="false">
+            <mat-icon>nightlight_round</mat-icon> Dark</mat-button-toggle
+          >
+        </mat-button-toggle-group>
+      </div>
+      <div>
+        <mat-accordion class="example-headers-align">
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title> Typography </mat-panel-title>
+              <mat-panel-description> </mat-panel-description>
+            </mat-expansion-panel-header>
+            <mat-form-field>
+              <mat-label>Base Font</mat-label>
+              <mat-select formControlName="fonts">
+                <mat-option value="Futura"> Futura </mat-option>
+                <mat-option value="Monsterrat"> Montserrat </mat-option>
+                <mat-option value="Roboto"> Roboto </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <div>
+              <table class="text-table">
+                <tr>
+                  <td>
+                    
+                  </td>
+                  <td>
+                    Text
+                  </td>
+                  <td>
+                    Background
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Light
+                  </td>
+                  <td>
+                    <input type="color" formControlName="lightText" id="">
+                  </td>
+                  <td>
+                    <input type="color" formControlName="lightBackground" id="">
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Dark
+                  </td>
+                  <td>
+                    <input type="color" formControlName="darkText" id="">
+                  </td>
+                  <td>
+                    <input type="color" formControlName="darkBackground" id="">
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title> Icons </mat-panel-title>
+              <mat-panel-description> </mat-panel-description>
+            </mat-expansion-panel-header>
+            <mat-button-toggle-group formControlName="icon" appearance="legacy">
+              <mat-button-toggle value="Filled">Filled</mat-button-toggle>
+              <mat-button-toggle value="Outlined">Outlined</mat-button-toggle>
+              <mat-button-toggle value="Rounded">Rounded</mat-button-toggle>
+              <mat-button-toggle value="TwoTone">TwoTone</mat-button-toggle>
+              <mat-button-toggle value="Sharp">Sharp</mat-button-toggle>
+            </mat-button-toggle-group>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+      <div></div>
+    </ng-container>
+  </mat-dialog-content>
+  <ng-container>
+    <div style="position: relative; width: 100%">
+      <button type="reset" color="primary" mat-stroked-button>Reset</button>
+      <button
+        type="submit"
+        color="primary"
+        mat-raised-button
+        style="position: absolute; right: 0"
+      >
+        Save
+      </button>
+    </div>
+  </ng-container>
+</form>
+</div>

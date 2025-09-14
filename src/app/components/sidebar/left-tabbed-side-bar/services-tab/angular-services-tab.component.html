@@ -1,0 +1,35 @@
+<form [formGroup]="editService" fxLayout="row wrap">
+  <div class="service-left">
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="0px">
+
+      <app-search (searchValueEmitter)="searchService($event)" style="max-width: 200px;"></app-search>
+      <div class="example-button-container" fxFlex="10">
+        <button [disabled]="disableAddBtn" mat-mini-fab color="accent" (click)="openCreateServiceModal()">
+          <mat-icon inline="true">add</mat-icon>
+        </button>
+      </div>
+    </div>
+    <ul class="project-list-wrap">
+      <li *ngFor="let service of serviceList" fxLayout='row'
+        style="align-items: center; justify-content: space-between;">
+        <a fxflex='75'>
+          <span class="cursor-hover">{{service?.name}}</span>
+        </a>
+        <i style="width: 34px; text-align: center;margin-right: 5px; " class="fa fa-ellipsis-v dropdown-toggle"
+          id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></i>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a style="display: flex;" class="dropdown-item border-bottom" (click)="openDeleteDialog(service)"
+            href="javascript:;">
+            <mat-icon>delete</mat-icon>
+            <span class="menuText">Delete</span>
+          </a>
+          <a style="display: flex;" class="dropdown-item" (click)="openEditDialog(service)" href="javascript:;">
+            <mat-icon>edit</mat-icon>
+            <span class="menuText">Edit</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</form>

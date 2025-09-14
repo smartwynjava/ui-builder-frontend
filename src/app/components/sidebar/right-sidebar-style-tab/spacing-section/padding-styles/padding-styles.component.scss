@@ -1,0 +1,120 @@
+.paddingContainer {
+    grid-area: 3 / 3 / span 3 / span 3;
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    grid-template-rows: 24px minmax(16px, 1fr) 24px;
+    justify-items: center;
+    width: 144px;
+    height: 64px;
+}
+
+.paddingTopContainer {
+    cursor: default;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 10px;
+    letter-spacing: -0.2px;
+    display: flex;
+    color: black;
+    background: transparent;
+    padding: 2px;
+    margin-left: -2px;
+    border-radius: 2px;
+    max-width: 100%;
+    box-sizing: content-box;
+    place-self: center;
+    position: relative;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    grid-area: 1 / 2 / 2 / 3;
+}
+
+.paddingBottomContainer {
+    cursor: default;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 10px;
+    letter-spacing: -0.2px;
+    display: flex;
+    color: black;
+    background: transparent;
+    margin-left: -2px;
+    border-radius: 2px;
+    max-width: 100%;
+    box-sizing: content-box;
+    place-self: center;
+    position: relative;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    grid-area: 3 / 2 / 4 / 3;
+}
+
+.paddingRightContainer {
+    cursor: default;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 10px;
+    letter-spacing: -0.2px;
+    display: flex;
+    color: black;
+    background: transparent;
+    padding: 2px;
+    margin-left: -2px;
+    border-radius: 2px;
+    max-width: 100%;
+    box-sizing: content-box;
+    place-self: center;
+    position: relative;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    grid-area: 2 / 3 / 3 / 4;
+}
+
+.paddingLeftContainer {
+    cursor: default;
+    user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 10px;
+    letter-spacing: -0.2px;
+    display: flex;
+    color: black;
+    background: transparent;
+    padding: 2px;
+    margin-left: -2px;
+    border-radius: 2px;
+    max-width: 100%;
+    box-sizing: content-box;
+    place-self: center;
+    position: relative;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    grid-area: 2 / 1 / 3 / 2;
+}
+
+.paddingTB:hover {
+    color: rgb(222 221 221) !important;
+}
+
+.paddingLR:hover {
+    color: rgb(169 166 166) !important;
+}

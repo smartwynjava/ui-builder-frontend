@@ -1,0 +1,20 @@
+<div fxFlex="100" fxLayout="column" fxLayoutGap="10px" fxLayoutAlign="center center">
+    <mat-icon class="borderSelectionIcon" matTooltip="Top" [svgIcon]="'borderTop'" (click)="getClicked('top')"
+        (blur)="onTouched()" [ngClass]="selectedIcon === 'top' ? 'selected-icon' : ''">
+    </mat-icon>
+    <div fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="7px">
+        <mat-icon matTooltip="Left" [svgIcon]="'borderLeft'" class="borderSelectionIcon" (click)="getClicked('left')"
+            (blur)="onTouched()" [ngClass]="selectedIcon === 'left' ? 'selected-icon' : ''">
+        </mat-icon>
+        <mat-icon matTooltip="All" [svgIcon]="'borderCenter'" class="borderSelectionIcon" (click)="getClicked('center')"
+            (blur)="onTouched()" [ngClass]="selectedIcon === 'center' ? 'selected-icon' : ''">
+        </mat-icon>
+        <mat-icon matTooltip="Right" [svgIcon]="'borderRight'" class="borderSelectionIcon" (click)="getClicked('right')"
+            (blur)="onTouched()" [ngClass]="selectedIcon === 'right' ? 'selected-icon' : ''">
+        </mat-icon>
+
+    </div>
+    <mat-icon matTooltip="Bottom" [svgIcon]="'borderBottom'" (click)="getClicked('bottom')" class="borderSelectionIcon"
+        (blur)="onTouched()" [ngClass]="selectedIcon === 'bottom' ? 'selected-icon' : ''">
+    </mat-icon>
+</div>

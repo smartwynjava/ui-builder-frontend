@@ -1,0 +1,102 @@
+<div *ngIf="checkDropable(params) && !library"
+    ngxDroppable="builder-design"
+    [model]="params?.value?.controls"
+    (drop)="onDrop($event)"
+    direction="mixed"
+    style="height:100%"
+    class="dnd-container"
+    >
+    <div id="innerContainer1"
+      *ngFor="let controlField of params?.value?.controls; let i = index"
+      ngxDraggable
+      [dropZones]="['builder-design']"
+      [model]="controlField"
+      (click)="selectControl(controlField)"
+      [ngClass]="{'dnd-item':true,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}" 
+      [moves]="true"
+      fxGrow="0"
+      [ngCustomStyle]="{
+        'margin-left': service.determineWidgetBasedProperty(controlField,'marginLeft'),
+        'margin-top': service.determineWidgetBasedProperty(controlField,'marginTop'),
+        'margin-right': service.determineWidgetBasedProperty(controlField,'marginRight'),
+        'margin-bottom': service.determineWidgetBasedProperty(controlField,'marginBottom'),                  
+        'margin': service.determineWidgetBasedProperty(controlField,'margin')?service.determineWidgetBasedProperty(controlField,'margin'):'  ',
+        'min-width': service.determineWidgetBasedProperty(controlField,'minWidth'),
+        'max-width': service.determineWidgetBasedProperty(controlField,'maxWidth'),
+        'width': service.determineWidgetBasedProperty(controlField,'width')
+      }"
+      >
+        <div 
+        [ngClass]="{'field-selected': resize[controlField.id],'rectangle':(selectedControl[controlField.id] && container(controlField)) || (!selectedControl[controlField.id] && container(controlField))  || (selectedControl[controlField.id])}"
+        mwlResizable
+        [enableGhostResize]="(selectedControl[controlField.id] ) || (!selectedControl[controlField.id]  )  || (selectedControl[controlField.id])"
+        (resizeEnd)="onResizeEnd($event, controlField)"
+        >
+          <div
+          [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+          mwlResizeHandle
+          [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+          ></div>
+          <div
+          [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+            mwlResizeHandle
+            [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+          ></div>
+
+          <div class="draggable-item" appLoadComponent [field]="controlField"  [group]="form">
+          </div>
+        </div>
+    </div>
+</div>
+ 
+  
+<div *ngIf="checkDropable(params) && library">
+  <div *ngFor="let field of params?.value?.controls; let i = index"
+    [class.dnd-item]="true"
+    [ngClass]="field.class"
+    fxGrow="0"
+    [ngCustomStyle]="{
+      'margin-left': service.determineWidgetBasedProperty(field,'marginLeft'),
+      'margin-top': service.determineWidgetBasedProperty(field,'marginTop'),
+      'margin-right': service.determineWidgetBasedProperty(field,'marginRight'),
+      'margin-bottom': service.determineWidgetBasedProperty(field,'marginBottom'),                  
+      'margin': service.determineWidgetBasedProperty(field,'margin')?service.determineWidgetBasedProperty(field,'margin'):'  ',
+      'min-width': service.determineWidgetBasedProperty(field,'minWidth'),
+      'max-width': service.determineWidgetBasedProperty(field,'maxWidth'),
+      'width': service.determineWidgetBasedProperty(field,'width')
+    }"
+    >
+      <div class="draggable-item" appLoadComponent [field]="field" [group]="form" [from]="'preview'">
+      </div>
+  </div>
+</div> 
+<div *ngIf="!checkDropable(params) && formInit">
+  <div *ngFor="let field of ctrls; let i = index"
+    [class.dnd-item]="true"
+    [ngClass]="field.class"
+    fxGrow="0"
+    [ngStyle]="{
+      'margin-left': service.determineWidgetBasedProperty(field,'marginLeft'),
+      'margin-top': service.determineWidgetBasedProperty(field,'marginTop'),
+      'margin-right': service.determineWidgetBasedProperty(field,'marginRight'),
+      'margin-bottom': service.determineWidgetBasedProperty(field,'marginBottom'),                  
+      'margin': service.determineWidgetBasedProperty(field,'margin')?service.determineWidgetBasedProperty(field,'margin'):'  ',
+      'min-width': service.determineWidgetBasedProperty(field,'minWidth'),
+      'max-width': service.determineWidgetBasedProperty(field,'maxWidth'),
+      'width': service.determineWidgetBasedProperty(field,'width')
+    }"
+    >
+      <div class="draggable-item" appLoadComponent [field]="field" [group]="nform" [from]="'preview'">
+      </div>
+  </div>
+</div>

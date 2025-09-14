@@ -1,0 +1,9 @@
+<span mat-dialog-close="color"  [(colorPicker)]="color"
+[cpDialogDisplay]="'inline'" 
+[cpSaveClickOutside]="'true'" 
+[cpToggle]="true"
+[style.background]="color"
+[cpPositionOffset]="'30%'"
+(colorPickerChange)="onSave()"
+[(colorPicker)]="color"
+></span>

@@ -1,0 +1,104 @@
+<div class="login-form">
+  <h3>Sign Up</h3>
+  <div class="alert alert-danger alert-dismissible" id="signup-error" *ngIf="apiError.show" role="alert">
+    {{ apiError.msg }}
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <form [formGroup]="signupForm" #f="ngForm">
+    <div class="form-name">
+      <div class="f-name">
+        <mat-form-field class="no-underline-for-signup-page form-control-signup" appearance="fill">
+          <mat-label class="label-class">First Name</mat-label>
+          <input matInput type="text" formControlName="firstName" class="" placeholder="Ex. John" required />
+        </mat-form-field>
+        <div class="text-danger mh-22 animated bounce delay-1s">
+          <div *ngIf="signupForm.get('firstName').dirty || signupForm.get('firstName').touched || f.submitted">
+            <span *ngIf="signupForm.get('firstName').hasError('required')">
+              Please enter first name.
+            </span>
+            <span *ngIf="signupForm.get('firstName').hasError('minlength') && !(signupForm.get('firstName').hasError('pattern'))">
+              Minimum length must be 2.
+            </span>
+            <span *ngIf="signupForm.get('firstName').hasError('maxlength')">
+              Maximum length should not more than 50.
+            </span>
+            <span *ngIf="signupForm.get('firstName').hasError('pattern')">
+              Invalid first name.
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="l-name">
+       <mat-form-field class="no-underline-for-signup-page form-control-signup" appearance="fill">
+          <mat-label class="label-class">Last Name</mat-label>
+          <input matInput type="text" formControlName="lastName" placeholder="Ex. Doe" required />
+        </mat-form-field>
+          <div class="text-danger mh-22 animated bounce delay-1s">
+            <div *ngIf="signupForm.get('lastName').dirty || signupForm.get('lastName').touched || f.submitted">
+              <span *ngIf="signupForm.get('lastName').hasError('required')">
+                Please enter last name.
+              </span>
+              <span *ngIf="signupForm.get('lastName').hasError('minlength') && !(signupForm.get('lastName').hasError('pattern'))">
+                Minimum length must be 2.
+              </span>
+              <span *ngIf="signupForm.get('lastName').hasError('maxlength')">
+                Maximum length should not more than 50.
+              </span>
+              <span *ngIf="signupForm.get('lastName').hasError('pattern')">
+                Invalid last name.
+              </span>
+            </div>
+          </div>
+        </div>
+    </div>
+      <mat-form-field class="no-underline-for-signup-page form-control-signup" appearance="fill">
+        <mat-label class="label-class">Email</mat-label>
+        <input type="email" matInput formControlName="email" required />
+      </mat-form-field>
+      <div class="text-danger mh-22 animated bounce delay-1s">
+        <div *ngIf="signupForm.get('email').dirty || signupForm.get('email').touched || f.submitted">
+          <span *ngIf="signupForm.get('email').hasError('required')">
+            Please enter email.
+          </span>
+          <span *ngIf="signupForm.get('email').hasError('maxlength')">
+            Maximum length should not more than 256.
+          </span>
+          <span *ngIf="signupForm.get('email').hasError('pattern')">
+            Invalid email.
+          </span>
+        </div>
+      </div>
+      <mat-form-field class="no-underline-for-signup-page form-control-signup" appearance="fill">
+        <mat-label class="label-class">Password</mat-label>
+        <input matInput type="password" formControlName="password" required />
+      </mat-form-field>
+      <div class="text-danger mh-22 animated bounce delay-1s">
+        <div *ngIf="signupForm.get('password').dirty || signupForm.get('password').touched || f.submitted">
+          <span *ngIf="signupForm.get('password').hasError('required')">
+            Please enter password.
+          </span>
+          <span *ngIf="signupForm.get('password').hasError('minlength')">
+            Minimum length must be 8.
+          </span>
+          <span *ngIf="signupForm.get('password').hasError('maxlength')">
+            Maximum length should not more than 16.
+          </span>
+        </div>
+      </div>
+    <div class="form-group">
+      <!-- <input type="submit" (click)="signup()" [disabled]="disabled" class="btnSubmit" id="btn-submit" value="Sign Up" /> -->
+      <button type="submit" [disabled]="disabled" class="btnSubmit" (click)="signup()" id="btn-submit">
+        <i class="fa fa-refresh fa-spin" *ngIf="disabled"></i>Sign Up
+      </button>
+    </div>
+    <div class="form-group">
+      <span class="Signup" [routerLink]="['/']">
+        Have an Account? <a href="javascript:;">Log in</a></span>
+    </div>
+  </form>
+</div>
+<ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">  
+  <p style="color: white">Please Wait. </p>  
+  </ngx-spinner>   

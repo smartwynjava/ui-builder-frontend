@@ -1,0 +1,65 @@
+<div class="tab-pane" id="notes" role="tabpanel" aria-labelledby="contact-tab">
+  <div class="notes-wrap">
+    <div class="comment-box ">
+      <div
+        class="alert alert-danger alert-dismissible"
+        id="add-note-alert"
+        *ngIf="addNoteApiError.show"
+        role="alert"
+      >
+        {{ addNoteApiError.msg }}
+      </div>
+      <form [formGroup]="addNoteForm">
+        <div class="form-group">
+          <textarea
+            class="form-control"
+            formControlName="note"
+            placeholder="Write a note here..."
+          ></textarea>
+          <div
+            class="text-danger"
+            *ngIf="
+              addNoteForm.get('note').dirty || addNoteForm.get('note').touched
+            "
+          >
+            <span *ngIf="addNoteForm.get('note').hasError('required')"
+              >Please enter note.</span
+            >
+          </div>
+          <button
+            type="submit"
+            [disabled]="disabled"
+            color="primary"
+            mat-raised-button
+            class="btn-custom darkblue-hover"
+            id="add-note-btn"
+            (click)="addNote()"
+          >
+            <i class="fa fa-refresh fa-spin" *ngIf="disabled"></i>Post
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="leave-comment" *ngIf="!notesList.length">
+      <span>
+        <figure><img src="assets/images/message@3x.png" alt="" /></figure>
+        Leave a comment to start <br />the Conversation about this Page
+      </span>
+    </div>
+    <ul class="comments_users scroll-style p-20-30 notes-list-container" *ngIf="notesList.length">
+      <li *ngFor="let note of notesList; let i = index">
+        <mat-card class="media">
+            <mat-card-content class="note-card-content">
+                <mat-icon>account_circle</mat-icon>
+                <p class="note-data">
+                    {{ note?.notes }}
+                </p>
+            </mat-card-content>
+            <mat-card-actions class="media-body">
+            <p>{{ note?.createdAt | date: "dd/MM/yyyy hh:mm:ss a" }}</p>
+            </mat-card-actions>
+            </mat-card>
+      </li>
+    </ul>
+  </div>
+</div>

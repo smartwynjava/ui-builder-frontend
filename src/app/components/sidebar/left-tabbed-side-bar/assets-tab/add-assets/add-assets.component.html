@@ -1,0 +1,7 @@
+<div class="container-assets dropzone" assetsDnd (fileDropped)="onFileDropped($event)">
+    <input type="file" #fileDropRef id="fileDropRef" multiple accept="image/*" (change)="fileBrowseHandler($event.target.files)"/>
+    <img src="assets/svgIcons/upload.svg" alt="file upload">
+    <h3>Drag and Drop your Files here</h3> 
+    <h3>or</h3> 
+    <label for="fileDropRef">Browse for file</label>
+</div>

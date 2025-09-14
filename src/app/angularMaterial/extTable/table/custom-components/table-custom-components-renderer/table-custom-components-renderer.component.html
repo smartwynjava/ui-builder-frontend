@@ -1,0 +1,11 @@
+<div *ngIf="(!rowIndex || rowIndex === 0) && preview!=='preview'">
+  <app-general-components-renderer [controls]="controls" [droppable]="true" (controlDropped)="onDrop($event)" [viewport]="viewport"
+    [ngClass]="{'droppable-container-column': (componentToChange==='column' && preview!=='preview'), 'droppable-container-table': (componentToChange==='table' && preview!=='preview')}"></app-general-components-renderer>
+</div>
+<div *ngIf="(!rowIndex || rowIndex === 0) && preview=='preview'">
+  <app-general-components-renderer [controls]="controls" [droppable]="false" [viewport]="viewport"></app-general-components-renderer>
+</div>
+<div *ngIf="(rowIndex >= 1 || preview==='preview')">
+  <app-general-components-renderer [controls]="otherControls" [droppable]="false" [viewport]="viewport"></app-general-components-renderer>
+</div>
+

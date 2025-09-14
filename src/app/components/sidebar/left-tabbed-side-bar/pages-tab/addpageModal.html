@@ -1,0 +1,67 @@
+
+<div fxLayout='column' style="padding: 24px; height: 100% !important;" >
+  <h1 mat-dialog-title>{{pageType === 'page' ? 'New View' : 'New Form'}}</h1>
+  <mat-dialog-content style=" max-height:55vh !important ; overflow-y: auto;margin: 0px; padding: 0;">
+    <form [formGroup]="addPageForm" fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="40">
+
+      <mat-form-field style="width: 340px;" *ngIf="pageType === 'page'">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="pageName" (keypress)="stopEvent($event)" placeholder="Enter view name" />
+        <mat-error *ngIf="addPageForm.get('pageName')?.errors?.required">
+          Name is required.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('pageName')?.errors?.minlength">
+          Minimum length must be 2.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('pageName')?.errors?.maxlength">
+          Maximum length should not more than 50.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('pageName')?.errors?.pattern">
+          Invalid view name.
+        </mat-error>
+      </mat-form-field>
+      <span>
+        <mat-form-field style="width: 340px;" *ngIf="pageType === 'page'">
+          <mat-label>View Type</mat-label>
+          <mat-select formControlName="viewType">
+            <mat-option [value]="'page'">Page</mat-option>
+            <mat-option [value]="'dialog'">Dialog</mat-option>
+            <mat-option [value]="'bottomSheet'">Bottom Sheet</mat-option>
+            <mat-option [value]="'snackbar'">Snackbar</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </span>
+
+      <mat-form-field style="width: 340px;" *ngIf="pageType === 'form'">
+        <input matInput formControlName="formName" (keypress)="stopEvent($event)" placeholder="Enter form name" />
+        <mat-error *ngIf="addPageForm.get('formName')?.errors?.required">
+          Please enter form name.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('formName')?.errors?.minlength">
+          Minimum length must be 2.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('formName')?.errors?.maxlength">
+          Maximum length should not more than 50.
+        </mat-error>
+        <mat-error *ngIf="addPageForm.get('formName')?.errors?.pattern">
+          Invalid page name.
+        </mat-error>
+      </mat-form-field>
+
+      <!-- <mat-button-toggle-group [ngModelOptions]="{standalone: true}" [(ngModel)]="pageType"
+        style="margin-left: 40px" appearance="legacy">
+        <mat-button-toggle value="page" (click)="changePageType('page')">Page</mat-button-toggle>
+        <mat-button-toggle value="form" (click)="changePageType('form')">Form</mat-button-toggle>
+      </mat-button-toggle-group> -->
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions style="margin-top: 20px;" class="fc-text-right" align="end">
+    <button mat-raised-button data-dismiss="modal" (click)="onNoClick()">
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" [disabled]="createPageDisable || addPageForm.invalid" id="create-page"
+      (click)="createPage()">
+      <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Save
+    </button>
+  </mat-dialog-actions>
+</div>

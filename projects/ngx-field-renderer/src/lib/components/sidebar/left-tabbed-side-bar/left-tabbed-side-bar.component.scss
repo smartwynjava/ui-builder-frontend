@@ -1,0 +1,170 @@
+:host {
+  > .container {
+    max-width: 1264px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    background: none;
+    padding: auto;
+  }
+  ::ng-deep {
+    .mat-tab-group {
+      flex-direction: row;
+      height: 100%;
+    }
+    .mat-tab-label.mat-tab-label-active {
+      // min-width: 25px !important;
+      background-color: #2361789d !important;
+      color:black !important;
+      font-weight: 700 !important;
+    }
+    .mat-tab-header {
+      border-bottom: none;
+
+    }
+    .mat-tab-label-content{
+      flex-direction: column;
+    }
+
+    .mat-tab-label{
+      width: 30%;
+      padding: 0px;
+      margin-left: -55px;
+    }
+    // div#mat-tab-label-0-1 {
+    //   width: 30%;
+    //   padding: 0px;
+    //   margin-left: -65px;
+    // }
+    // div#mat-tab-label-0-2 {
+    //   width: 30%;
+    //   padding: 0px;
+    //   margin-left: -65px;
+    // }
+    // div#mat-tab-label-0-3 {
+    //   width: 30%;
+    //   padding: 0px;
+    //   margin-left: -65px;
+    // }
+    .mat-tab-header-pagination {
+      display: none !important;
+    }
+    .mat-tab-labels {
+      flex-direction: column;
+      width: 50px;
+    }
+    .mat-ink-bar {
+      height: 100%;
+      left: 98% !important;
+    }
+    .mat-tab-body-wrapper {
+      flex: 1 1 auto;
+
+
+    }
+    .mat-tab-body-content {
+      height: 100%;
+      overflow: auto;
+      // padding:15px;
+    }
+    // change any styles you want for active tab
+    .mat-tab-label.mat-tab-label-active {
+      background-color: rgb(255, 255, 255);
+      color: black;
+
+      // margin-left: 5px;
+      .mat-icon{
+        color: black;
+      }
+
+    }
+  }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  flex: 1 0 auto;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#content {
+  box-sizing: content-box;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+#content {
+  max-width: 1100px;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#content,
+#main-content {
+  &::before,
+  &::after {
+    content: "";
+    display: table;
+  }
+  &::after {
+    clear: both;
+  }
+}
+.project-list-box .c-new-project {
+  position: relative;
+  padding: 0px 0px 0px 0px;
+  height: 60%;
+}
+.lefttabbar {
+  border-right: 1px solid #22303c;
+}
+
+.page-outline {
+  height: 40%;
+}
+
+.page-outline-content {
+  width: 100%;
+  // border-top: 2px solid #dbf5f0;
+  border-bottom: none;
+  border-left: 1px solid #22303c;
+  padding: 10px;
+  overflow: auto;
+}
+
+.page-items {
+  margin: 10px;
+}
+
+.png-icon{
+  margin-right: 10px;
+  padding: 0;
+  display: inline-block;
+  background-repeat: no-repeat no-repeat;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+}
+
+
+
+
+li ul li  {
+
+  margin-left: 20px;
+  }
+
+  .mat-tree-node {
+   height:18px;
+    min-height: 35px;
+  }
+.page-outline-content{
+  margin-left: 59px !important;
+}

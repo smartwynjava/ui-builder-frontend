@@ -1,0 +1,71 @@
+
+  <mat-accordion 
+  [class.h-100-w-100]="true"
+  *ngIf="service.checkNgIFPresent(field,'ngIF')"
+  [hideToggle]="field.hideToggle"
+  [displayMode]="field.displayMode"
+  [multi]="field.multi"
+  [togglePosition]="field.togglePosition"
+  [dir]="field.dir"
+  [hidden]="field.hidden"
+  [title]="field.title? field.title: ''"
+  [dirname]="field.dirname"
+  [autofocus]="field.autofocus"
+  [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  [translate]="field.translate"
+  [draggable]="field.draggable"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  ngxDroppable="builder-design"
+  [model]="field.value"
+  (drop)="onDrop($event)"
+  direction="mixed"
+  [class.dnd-container-accordion]="preview"
+  [ngClass]="field.class"
+  >
+    <div
+      *ngFor="let controlField of field.value; let i = index"
+      ngxDraggable
+      [dropZones]="['builder-design']"
+      [model]="controlField"
+      (click)="selectControl(controlField)"
+      (contextmenu)="onRightClick($event,controlField)"
+      [ngClass]="{'dnd-item':preview}"
+      [ngCustomStyle]="customStyleChild[controlField.id]"
+      >
+      <div  (contextmenu)="onRightClick($event,controlField)"
+      [ngClass]="{'h-100-w-100':true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+      <div
+      [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+      mwlResizeHandle
+      [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+      ></div>
+      <div
+      [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+      ></div>
+      <div
+      [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+      ></div>
+      <div
+      [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+      ></div>
+
+
+
+        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </div>
+      </div>
+    </div>
+  </mat-accordion>

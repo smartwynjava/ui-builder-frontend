@@ -1,0 +1,8 @@
+<div fxFlex="65">
+    <h2 mat-dialog-title>Select Theme(s) to export</h2>
+    <mat-selection-list #list placeholder="Select Theme"  [(ngModel)]="selectedThemes" (selectionChange)="getTheme($event)" multiple>
+        <mat-list-option *ngFor="let theme of themeList" [value]="theme" (click)="onClick($event, theme)"  >
+            {{ theme?.name }}
+        </mat-list-option>
+    </mat-selection-list>
+</div>

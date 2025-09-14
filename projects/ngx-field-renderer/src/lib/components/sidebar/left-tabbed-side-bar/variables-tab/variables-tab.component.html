@@ -1,0 +1,35 @@
+<form [formGroup]="editVariable" fxLayout="row wrap">
+  <div class="variable-left">
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="0px">
+
+      <app-search (searchValueEmitter)="searchvariable($event)" style="max-width: 200px;"></app-search>
+      <div class="example-button-container" fxFlex="10">
+        <button mat-mini-fab color="accent" (click)="openCreateVariableModal()">
+          <mat-icon inline="true">add</mat-icon>
+        </button>
+      </div>
+    </div>
+    <ul class="project-list-wrap">
+      <li *ngFor="let variable of variableList" fxLayout='row'
+        style="align-items: center; justify-content: space-between;">
+        <a fxflex='75'>
+          <span class="cursor-hover">{{variable?.variableName}}</span>
+        </a>
+        <i style="width: 34px; text-align: center;margin-right: 5px; " class="fa fa-ellipsis-v dropdown-toggle"
+          id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></i>
+
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a style="display: flex;" class="dropdown-item border-bottom" (click)="deleteVariable(variable)"
+            href="javascript:;">
+            <mat-icon>delete</mat-icon>
+            <span class="menuText">Delete</span>
+          </a>
+          <a style="display: flex;" class="dropdown-item" (click)="openEditDialog(variable)" href="javascript:;">
+            <mat-icon>edit</mat-icon>
+            <span class="menuText">Edit</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</form>

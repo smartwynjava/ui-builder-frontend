@@ -1,0 +1,17 @@
+<input type="file"
+    #uploadFile
+    [multiple]="field?.multiple"  
+    class="file-input" 
+    [accept]="field?.accept"
+    [attr.capture]="field?.capture">
+
+<button mat-stroked-button color="primary">
+    <img src="assets/images/file-upload-img.png" alt="" class="upload-icon">
+    <!-- <mat-icon class="upload-icon">
+        upload
+    </mat-icon> -->
+</button>
+<div *ngIf="field.progressBarValue">
+    <mat-progress-bar class="progress-bar" mode="determinate" [value]="field.progressBarValue">
+    </mat-progress-bar>
+</div>

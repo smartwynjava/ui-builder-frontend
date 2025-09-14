@@ -1,0 +1,20 @@
+<div fxLayout="column" fxLayoutGap="5px">
+
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Color</mat-label>
+        <app-color-picker fxFlex="75" [formControl]="colorCtrl" propertyName="bgColor" name="color"></app-color-picker>
+    </div>
+    <div class="listContainer">
+        <app-drag-list-style [formControl]="colorListCtrl" 
+        (stateChange)="deleteOrHideProp($event)" propertyName="colorsList" (openMenu)="editColor($event)"></app-drag-list-style>
+    </div>
+    <div fxLayoutAlign="space-between center" class="repeatReverseContainer">
+        <mat-checkbox class="repeatBox" [formControl]="repeatCtrl" name="repeatBox">Repeat</mat-checkbox>
+        <mat-icon class="reverseIcon" matTooltip="Reverse" (click)="reverseValues()">sync</mat-icon>
+    </div>
+</div>
+<div style="visibility: hidden;position: fixed;" [style.left]="menuTopLeftPosition.x"
+    [style.top]="menuTopLeftPosition.y" [matMenuTriggerFor]="menu"></div>
+<mat-menu #menu="matMenu" (closed)="onMenuClose()">
+    <app-color-picker-dialog [formControl]="colorDialog" name="colorDialog"></app-color-picker-dialog>
+</mat-menu>

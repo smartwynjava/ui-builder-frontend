@@ -1,0 +1,16 @@
+<form [formGroup]="inputForm">
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <ng-container *ngFor="let unit of allUnits; let i=index">
+            <ng-container *ngIf="unit.unit===checkUnit">
+                <mat-icon class="icon" fxFlex="10" [svgIcon]="icons"></mat-icon>
+                <mat-slider fxFlex="45" formControlName="slider" fxLayoutAlign="start" (change)="getSliderValue()"
+                    class="slider" [min]="unit.min"[max]="unit.max" [step]="unit.step">
+                </mat-slider>
+                <app-input-unit fxFlex="45" [propertyName]="propertyName" [unitsArray]="unitKeys"
+                    formControlName="value">
+                </app-input-unit>
+            </ng-container>
+        </ng-container>
+    </div>
+
+</form>

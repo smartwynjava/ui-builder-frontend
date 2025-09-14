@@ -1,0 +1,83 @@
+.container {
+    height: auto;
+}
+
+.name {
+    font-size: 10px;
+}
+
+.radius-icons {
+    cursor: default;
+    color: #606A7F;
+}
+
+.radius-icons:hover {
+    color: #FF8F00;
+}
+
+.corner-icon:hover {
+    color: #FF8F00;
+}
+
+.corner-icon {
+    cursor: default;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.corner-icon1:hover {
+    color: #FF8F00;
+}
+.corner-icon1 {
+    cursor: default;
+    max-width: 20%;
+    margin-right: 10px;
+}
+
+.radius-icons {
+    display: flex;
+    justify-content: center;
+}
+
+.mat-icon {
+    font-size: 15px;
+    height: 15px;
+    width: 15px;
+}
+
+::ng-deep .mat-select-arrow {
+    opacity: 0;
+}
+
+.allCorners {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0px !important;
+}
+
+.mainHeading {
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.selectedRadius {
+    color: #FF8F00;
+}
+
+.slider {
+    min-width: 100px !important;
+}
+
+@media screen and (min-width: 500px) {
+    .singleCorners {
+        align-self: end;
+        max-width: 72.5% !important;
+    }
+}
+
+@media screen and (min-width: 1680px) {
+    .singleCorners {
+        align-self: end;
+        max-width: 71.5% !important;
+    }
+}

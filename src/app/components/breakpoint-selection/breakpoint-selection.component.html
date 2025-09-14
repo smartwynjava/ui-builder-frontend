@@ -1,0 +1,32 @@
+<div class="viewport-contaier">
+    <mat-button-toggle-group name="fontStyle" aria-label="Font Style" [(ngModel)]="selectedViewport" (ngModelChange)="emitViewportChange($event)"
+        class="viewport-toggle">
+        <mat-button-toggle *ngFor="let item of viewports" [value]="item" class="viewport-button" [matTooltip]="item.name">
+            <mat-icon *ngIf="!item.isDefault" svgIcon="DesktopViewPort"></mat-icon>
+            <mat-icon *ngIf="item.width == 1920 && item.isDefault" svgIcon="XLSvg"></mat-icon>
+            <mat-icon *ngIf="item.width == 1440 && item.isDefault" svgIcon="LargeSvg2"></mat-icon>
+            <mat-icon *ngIf="item.width == 1366 && item.isDefault" svgIcon="LargeSvg"></mat-icon>
+            <mat-icon *ngIf="item.width == 1024 && item.isDefault" svgIcon="MediumSvg"></mat-icon>
+        </mat-button-toggle>
+    </mat-button-toggle-group>
+    <div class="action-container">
+        <button [disabled]="selectedViewport?.isDefault" mat-icon-button [matMenuTriggerFor]="menu" class="viewport-menu-button">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="openCreateViewPortModal(selectedViewport)">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+            </button>
+            <button mat-menu-item (click)="openDeleteDialog(selectedViewport)">
+                <mat-icon>delete</mat-icon>
+                <span>Delete</span>
+            </button>
+        </mat-menu>
+        <button mat-icon-button (click)="openCreateViewPortModal()">
+            <mat-icon>
+                add
+            </mat-icon>
+        </button>
+    </div>
+</div>

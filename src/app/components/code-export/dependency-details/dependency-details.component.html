@@ -1,0 +1,27 @@
+<div *ngFor="let page of pageList">
+    <div *ngIf="page?.pageName && selectedComponent?.pageName">
+        <div fxLayout="column" style="padding-left: 2%;" fxLayoutAlign="start start"
+            *ngIf="page.pageName === selectedComponent.pageName">
+            <div class="width-100 title">
+                {{selectedComponent.pageName | uppercase }}
+            </div>
+
+            <div fxLayout="column" *ngIf="page.hasDependency?.length > 0" class="width-100" fxLayoutGap="1%">
+                <div class="dependencies-title" *ngIf="removeDependency()">
+                    <span [uiHelp]="'The selected component depends on these components'">
+                        Dependencies
+                    </span>
+                </div>
+                <div fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="5px">
+                    <mat-card #myCard *ngFor="let dependent of page.hasDependency"
+                        class="alert dependency dependent-row" fxLayout="row" fxFlex="100">
+                        <div fxLayout="row" fxFlex="auto" fxLayout="start center">
+                            <mat-icon class="widget-icon">widgets</mat-icon>
+                            <span>{{dependent}}</span>
+                        </div>
+                    </mat-card>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,87 @@
+
+    <mat-form-field [class.h-100-w-100]="true"
+    *ngIf="service.checkNgIFPresent(field,'ngIFMatFormField')"
+    [id]="field.id"
+    class="demo-full-width margin-top"
+    [color]="field.matFormFieldColor"
+    [hintLabel]="field.hintLabel"
+    [appearance]="field.appearance"
+    [attr.hideRequiredMarker]="field.requireMarker"
+    [floatLabel]="field.floatLabel"
+    [draggable]="field.draggable"
+    [hidden]="field.hidden"
+    [ngCustomStyle]="customStyleMatFormField" [ngClass]="field.classMatFormField" [existingStyles]="field?.styleMatFormField"
+      [formGroup]="group">
+      <mat-label *ngIf="field.label"
+      [ngCustomStyle]="customStyleLabel" [ngClass]="field.classLabel" [existingStyles]="field?.styleLabel"
+      >{{field.label}}</mat-label>
+      
+      <textarea matInput #textarea1
+      cdkTextareaAutosize
+      #autosize="cdkTextareaAutosize"
+      [cdkAutosizeMinRows]="field.cdkAutosizeMinRows"
+      [cdkAutosizeMaxRows]="field.cdkAutosizeMaxRows"
+      [attr.aria-label]="field.ariaLabel"
+      [attr.aria-labelledby]="field.ariaLabelledby"
+      [attr.aria-describedby]="field.ariaDescribedby"
+
+    [errorStateMatcher]="matcher"
+    [attr.accesskey]="field?.accesskey"
+    [attr.contenteditable]="field?.contenteditable"
+    [attr.tabindex]="field?.tabindex"
+    [attr.spellcheck]="field?.spellcheck"
+    [attr.dir]="field?.dir"
+    [attr.form]="field?.forForm"
+    [attr.dirname]="field?.dirname"
+    [value]="field?.value"
+    [readonly]="field?.readonly"
+    [formControlName]="field.formControl? field.formControl : field.name"
+    [type]="field?.inputType"
+    [attr.autofocus]="field?.autofocus"
+     [placeholder]="field?.placeholder"
+      [value]="field.value"
+     [title]="field?.title"
+     [ngStyle]="{
+        'font-style': field.fontStyle,
+        'font-size': field?.fontSize,
+        'color': field?.fontColor,
+        'text-align': field.textAlign,
+        'font-family':field?.fontFamily}"
+        [ngCustomStyle]="customStyle" [ngClass]="field.class" [existingStyles]="field?.style"
+        [required]="field?.required"></textarea>
+    <mat-hint [ngCustomStyle]="customStyleMatHintLeft" [existingStyles]="field?.styleMatHintLeft"
+      [ngClass]="field.classMatHintLeft" *ngIf="field?.leftHintMessage?.length > 0">{{field.leftHintMessage}}</mat-hint>
+    <mat-hint [ngCustomStyle]="customStyleMatHintRight" [existingStyles]="field?.styleMatHintRight"
+      [ngClass]="field.classMatHintRight" *ngIf="field?.rightHintMessage?.length > 0" align="end">{{field.rightHintMessage}}
+    </mat-hint>
+    <span 
+    [ngCustomStyle]="customStyleSpanPrefix" [ngClass]="field.classSpanPrefix" [existingStyles]="field?.styleSpanPrefix"
+    matPrefix *ngIf="field.prefixMessage && field.prefixType=='span'" [innerHTML]="field.prefixMessage"></span>
+    <span
+    [ngCustomStyle]="customStyleSpanSuffix" [ngClass]="field.classSpanSuffix" [existingStyles]="field?.styleSpanSuffix"
+    matSuffix *ngIf="field.suffixMessage && field.suffixType=='span'" [innerHTML]="field.suffixMessage"></span>
+    <app-form-field-icon *ngIf="objectIconPrefix.icon || objectIconPrefix.fontSet || objectIconPrefix.svgIcon" matPrefix [field]="objectIconPrefix"></app-form-field-icon>
+    <app-form-field-icon *ngIf="objectIconSuffix.icon || objectIconSuffix.fontSet || objectIconSuffix.svgIcon" matSuffix [field]="objectIconSuffix"></app-form-field-icon>
+    <mat-error 
+    [ngCustomStyle]="customStyleError" [ngClass]="field.classError" [existingStyles]="field?.styleError"
+    *ngFor="let validation of field.validation; let i=index">
+        <div *ngIf="validationArray.includes(validation.name)">
+          <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+            <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+          <ng-template #other_content>
+            <div *ngIf="field.from==='rightSideBar'">
+              <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+                {{field.validation[i+1].value}}
+              </div>
+            </div>
+          </ng-template>
+  
+        </div>
+      </mat-error>
+
+    </mat-form-field>
+
+    

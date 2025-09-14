@@ -1,0 +1,79 @@
+<mat-label *ngIf="['prefixType','suffixType'].includes(field.changeableKey)"
+  style="font-size: 12px;font-weight: 500 ;display: flex;color: rgba(0, 0, 0, 0.4); text-transform: capitalize;">
+  {{field.label}}
+</mat-label>
+<mat-radio-group [class.h-100-w-100]="true"
+  #[{{field.templateRef}}]
+  *ngIf="field.from!=='rightSideBar' && service.checkNgIFPresent(field,'ngIFRadioGroup')"
+  [required]="field.required"
+  [disabled]="field.disabledGroup"
+  [disableRipple]="field.disableripple"
+  [title]="field.titleRadioGroup ? field.titleRadioGroup: ''"
+  [form]="field.forFormRadioGroup" 
+  [dirname]="field.dirnameRadioGroup" 
+  [autofocus]="field.autofocusRadioGroup"
+  [draggable]="field.draggableRadioGroup" 
+  [hidden]="field.hiddenRadioGroup" 
+  [translate]="field.translateRadioGroup"
+  [tabindex]="field.tabindexRadioGroup"
+  [name]="field.nameRadioGroup" 
+  [accesskey]="field.accesskeyRadioGroup" 
+  [dir]="field.dirRadioGroup"
+  [labelPosition]="field.labelPositionGroup" 
+  [color]="field.matFormFieldColorGroup" 
+  [attr.aria-labelledby]="field.ariaLabelledbyRadioGroup"
+  [attr.aria-label]="field.ariaLabelRadioGroup" 
+  [attr.aria-describedby]="field.ariaDescribedbyRadioGroup"
+  [ngCustomStyle]="customStyleRadioGroup" 
+  [existingStyles]="field?.styleRadioGroup" 
+  [ngClass]="field.classRadioGroup"
+  [ngStyle]="{'display':'flex'}" 
+  (change)="changeValue($event, field)" >
+    <ng-container *ngIf="!field.options|| field.options === [] || field?.options?.length <= 0">
+      <mat-radio-button [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field.class"
+        [disableRipple]="field.disableripple" value="">Option 1</mat-radio-button>
+      <mat-radio-button [ngCustomStyle]="customStyle" [existingStyles]="field?.style" [ngClass]="field.class"
+        [disableRipple]="field.disableripple" value="true">Option 2</mat-radio-button>
+    </ng-container>
+    <ng-container *ngIf="service.checkNgIFPresent(field,'ngIF')"> 
+      <mat-radio-button 
+        [ngCustomStyle]="customStyle" 
+        [existingStyles]="field?.style" 
+        [ngClass]="[evaluate(item, objectUtilService.extractAllItemClasses(field.class)), objectUtilService.removeItemClasses(field.class)]"
+        [title]="field.titleRadioGroup ? field.titleRadioGroup: ''"
+        [form]="field.forForm" 
+        [dirname]="field.dirname" 
+        [autofocus]="field.autofocus"
+        [draggable]="field.draggable" 
+        [hidden]="field.hidden" 
+        [translate]="field.translate"
+        [tabindex]="field.tabindex"
+        [name]="field.name" 
+        [accesskey]="field.accesskey" 
+        [dir]="field.dir"
+        [attr.aria-labelledby]="field.ariaLabelledby"
+        [attr.aria-label]="field.ariaLabel" 
+        [attr.aria-describedby]="field.ariaDescribedby"
+        [disableRipple]="evaluate(item,field.disableripple)" 
+        [labelPosition]="evaluate(item,field.labelPosition)" 
+        [color]="evaluate(item,field.matFormFieldColor)" 
+        [required]="evaluate(item,field.requiredButton)" 
+        [checked]="evaluate(item,field.checked)" 
+        style="margin-right: 15px;" 
+        *ngFor="let item of field.options;let i = index"
+        [disabled]="evaluate(item, field.disabled)" 
+        [value]="field.selectedValueKey ? evaluate(item, field.selectedValueKey) : item"
+        [uiHelp]="field.options.length-1==i?field.toolTip:''">
+        {{field.optionDisplayKey ? evaluate(item, field.optionDisplayKey) :item}}
+      </mat-radio-button>
+    </ng-container>
+</mat-radio-group>
+
+<mat-radio-group [class.h-100-w-100]="true" *ngIf="(field.from==='rightSideBar')" [ngStyle]="{'display':'flex'}"
+  (change)="changeValue($event, field)">
+    <mat-radio-button [checked]="field.value==item" style="margin-right: 15px;"
+      *ngFor="let item of field.options;let i = index" [disabled]="evaluate(item, field.disabled)" [value]="item"
+      [uiHelp]="field.options.length-1==i?field.toolTip:''">
+      {{field.optionDisplayKey ? evaluate(item, field.optionDisplayKey) :item}}
+    </mat-radio-button>
+</mat-radio-group>

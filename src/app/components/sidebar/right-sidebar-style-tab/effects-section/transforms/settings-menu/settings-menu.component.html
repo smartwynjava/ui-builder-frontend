@@ -1,0 +1,35 @@
+<form [formGroup]="settings">
+    <div fxLayout="column">
+        <div class="matMenuContainer" (click)="$event.stopPropagation();" fxLayout="column" fxLayoutGap="5px">
+            <mat-label style="font-size: 12px; font-weight: 600;">Transforms Settings</mat-label>
+            <div fxFlex="100" fxLayoutAlign="start center">
+                <app-coordinate-selector formControlName="coordinate"></app-coordinate-selector>
+            </div>
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Backface</mat-label>
+                <app-toggle-button-selection fxFlex="80" [property]="backface"
+                    (styleOutput)="changeVal($event,'display')">
+                </app-toggle-button-selection>
+            </div>
+
+            <mat-divider></mat-divider>
+            <mat-label style="font-size: 12px; font-weight: 600;">Self Perspective</mat-label>
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="20" style="font-size: 10px; font-weight: 600;">Distance</mat-label>
+                <app-slider-input fxFlex="80" formControlName="distance" propertyName="settingDistance">
+                </app-slider-input>
+            </div>
+
+            <mat-divider></mat-divider>
+            <div fxflex="100" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="15px">
+                <mat-label style="font-size: 12px; font-weight: 600;">Children Perspective</mat-label>
+                <mat-icon class="icon"
+                    matTooltip="Active this on a parent element to enable 3D transforms for all of its children">error
+                </mat-icon>
+            </div>
+            <div fxflex="100" fxLayoutAlign="start center">
+                <app-child-perspective formControlName="childPerspective"></app-child-perspective>
+            </div>
+        </div>
+    </div>
+</form>

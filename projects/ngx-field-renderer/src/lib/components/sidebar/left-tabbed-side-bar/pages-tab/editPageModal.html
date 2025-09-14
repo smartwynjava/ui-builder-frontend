@@ -1,0 +1,56 @@
+<div class="fixActionRow">
+
+<h5 mat-dialog-title style="margin-top:10px; margin-left: 20px;"> Edit
+  {{this.selectedPageData?.pageOrForm === 'PAGE' ? 'Page' : 'Form'}}</h5>
+
+<mat-dialog-content style="margin-right:0px; margin-left: 0px;">
+  <form [formGroup]="editPageForm">
+    <div class="modal-body">
+      <div class="form-group row">
+        <div class="col-sm-10">
+          <mat-form-field>
+          <mat-label>
+            {{this.selectedPageData?.pageOrForm === 'PAGE' ? 'Page' : 'Form'}} Name:
+          </mat-label>
+          <input matInput type="text" formControlName="pageName" (keypress)="stopEvent($event)"
+            placeholder="Enter {{this.selectedPageData?.pageOrForm === 'PAGE' ? 'page' : 'form'}} name" />
+          </mat-form-field>
+
+          <div class="text-danger"
+            *ngIf="editPageForm.get('pageName').dirty || editPageForm.get('pageName').touched">
+            <span *ngIf="editPageForm.get('pageName').hasError('required')">
+              Please enter {{this.selectedPageData?.pageOrForm === 'PAGE' ? 'page' : 'form'}} name.
+            </span>
+            <span *ngIf="editPageForm.get('pageName').hasError('minlength') &&
+                !editPageForm.get('pageName').hasError('pattern')">
+              Minimum length must be 2.
+            </span>
+            <span *ngIf="editPageForm.get('pageName').hasError('maxlength')">
+              Maximum length should not more than 50.
+            </span>
+            <span *ngIf="editPageForm.get('pageName').hasError('pattern')">
+              Invalid {{this.selectedPageData?.pageOrForm === 'PAGE' ? 'page' : 'form'}} name.
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+   
+  </form>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end" fxLayoutGap="10px" style="margin-right: 12px; margin-bottom: 12px;">
+    <button mat-raised-button color="accent" data-dismiss="modal" (click)="onNoClick()">
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" [disabled]="createPageDisable" id="edit-page-yes" (click)="editPage()">
+      <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Save
+    </button>
+</mat-dialog-actions>
+
+</div>
+  
+  
+  
+ 

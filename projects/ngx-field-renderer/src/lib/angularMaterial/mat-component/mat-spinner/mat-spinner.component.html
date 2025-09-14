@@ -1,0 +1,21 @@
+<mat-spinner [mode]="field.mode"
+ *ngIf="service.evaluate(field)"
+[color]="field.matFormFieldColor"
+[value]="field.value"
+[attr.aria-label]="field.ariaLabel"
+[attr.aria-labelledby]="field.ariaLabelledby"
+[diameter]="field.diameter"
+[strokeWidth]="field.strokeWidth"
+#spinner1
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+[ngCustomStyle]="customStyle"
+ [existingStyles]="field?.style"
+ [ngClass]="field.class"
+>
+</mat-spinner>

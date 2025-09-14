@@ -1,0 +1,25 @@
+<div fxLayout="row" 
+ style=" max-height: 10% !important ;place-content: center flex-start;
+ align-content: stretch;
+ justify-content: space-between;
+ align-items: center;"
+>
+    <h1 mat-dialog-title fxFlex="10">Preview</h1>
+    <div fxLayout="row" fxFlexAlign="center center" style="justify-content: space-between;
+    align-items: center;">
+        <mat-form-field appearance="legacy" style="margin-top: 12px; margin-bottom: -8px;">
+        <mat-label>Preview</mat-label>
+        <mat-select [formControl]="viewportControl" >
+            <mat-option *ngFor="let viewport of viewports" [value]="viewport.id" (click)="setViewport(viewport)">
+                {{viewport.name}}
+            </mat-option>
+        </mat-select>
+        </mat-form-field>
+    </div>
+        <mat-icon style="cursor: pointer;" (click)="closeModal()" fxFlex="5">close</mat-icon>
+</div>
+
+
+<mat-dialog-content class="custom-theme" style="max-height:90% !important;" >
+    <iframe style="border-width: 0px;" [height]="selectedViewport.height + 'px'" [width]="selectedViewport.width + 'px'" src="#/uibuilder/preview"></iframe>
+</mat-dialog-content>

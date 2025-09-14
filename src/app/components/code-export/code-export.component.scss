@@ -1,0 +1,37 @@
+mat-icon {
+    height: 20px;
+    font-size: 20px;
+    width: 20px;
+}
+.icon:hover {
+    color: #FF8F00;
+}
+
+.icon {
+    color: red;
+}
+::ng-deep .mat-list-icon {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    font-size: 18px !important;
+}
+.row-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+  .req-url {
+    width:100%;
+  }
+  .title{
+    font-size: 20px;
+    font-weight: 600;
+}
+.spacer {
+    flex-grow: 1;
+ }
+.mat-dialog-content{
+    height: calc(100% - 104px);
+}

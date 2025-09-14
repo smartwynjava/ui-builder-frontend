@@ -1,0 +1,902 @@
+<mat-list *ngIf="service.checkNgIFPresent(field,'ngIF') && field.objectType==='simple'" #matList1 [class.h-100-w-100]="true"
+    style="width: -webkit-fill-available"
+    [position]="field.position" 
+    [disableRipple]="field.disableripple" 
+    [attr.dense]="field?.dense" 
+    [attr.accesskey]="field?.accesskey"
+    [title]="field.title" 
+    [lang]="field.lang" 
+    [tabindex]="field.tabindex" 
+    [dir]="field.dir"
+    [attr.dirname]="field.dirname" 
+    [attr.form]="field.forForm" 
+    [ngCustomStyle]="customStyle" 
+    [ngClass]="field.class"
+    [existingStyles]="field?.style" 
+    >
+        <div *ngIf="!field.advancedMatListItem && field.options && field.options.length>0">
+                <mat-list-item
+                    *ngFor="let item of field.options ;let itemIndex = index"
+                    [attr.accesskey]="field?.accesskeyMatListItem"
+                    [title]="field.titleMatListItem" 
+                    [disabled]="evaluate(item, field.disabled) ? evaluate(item, field.disabled) : false"
+                    [lang]="field.langMatListItem" 
+                    [tabindex]="field.tabindexMatListItem" 
+                    [dir]="field.dirMatListItem"
+                    [attr.dirname]="field.dirnameMatListItem" 
+                    [attr.form]="field.forFormMatListItem" 
+                    [ngCustomStyle]="customStyleMatListItem" 
+                    [ngClass]="evaluate(item, field.classMatListItem) ? evaluate(item, field.classMatListItem) : field.classMatListItem"
+                    [existingStyles]="field?.styleMatListItem" 
+                    id="draggable1"
+                    ngxDroppable="builder-design"
+                    [model]="field?.value"
+                    (drop)="onDrop($event)"
+>
+                    <ng-container *ngIf="isItemEmpty(item); else dataContainer">
+                        {{ field.value[0].value[0].text}}
+                        <mat-divider [class]="field.classDivider" [ngCustomStyle]="customStyleDivider"></mat-divider>
+                    </ng-container>
+                    <ng-template #dataContainer>
+                        <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'after')" matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                            >
+                        <mat-icon 
+                        [ngClass]="evaluate(item, field.classListItemIcon) ? evaluate(item, field.classListItemIcon) : field.classListItemIcon"
+                        matListIcon *ngIf="objectListItemIcon.icon || objectListItemIcon.fontSet || objectListItemIcon.svgIcon || evaluate(item, field.iconListItemIcon)" [field]="objectListItemIcon">
+                            {{evaluate(item, field.iconListItemIcon) ? evaluate(item, field.iconListItemIcon) : objectListItemIcon.icon}}
+                        </mat-icon>
+                        <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'before')" matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                                >
+                        <div *ngFor="let controlField of field?.value; let i = index"
+                            (click)="selectControl(controlField)"
+                            [ngClass]="{'dnd-item':preview}"
+                            [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                            >
+                            <div class="draggable-item" appLoadComponent [field]="bindIteratorValue(controlField,item)" [group]="group" [selectedViewport]="viewport">
+                            </div>
+                        </div>
+
+                        {{ field.value && field['value'].length>0 ? '': optionDisplayValue[itemIndex] }}
+                        <mat-divider [class]="field.classDivider" *ngIf="(itemIndex+1) < field.options.length && field.addDivider" [ngCustomStyle]="customStyleDivider"></mat-divider>
+                    </ng-template>
+                    </mat-list-item>
+        </div>
+        
+        <div *ngIf="!(field.options && field.options.length>0)"
+            >
+            <mat-list-item
+                [disabled]="field.disabled"
+                [attr.accesskey]="field?.accesskeyMatListItem"
+                [title]="field.titleMatListItem" 
+                [lang]="field.langMatListItem" 
+                [tabindex]="field.tabindexMatListItem" 
+                [dir]="field.dirMatListItem"
+                [attr.dirname]="field.dirnameMatListItem" 
+                [attr.form]="field.forFormMatListItem" 
+                [ngCustomStyle]="customStyleMatListItem" 
+                [ngClass]="field.classMatListItem"
+                [existingStyles]="field?.styleMatListItem" 
+                id="draggable1"
+                ngxDroppable="builder-design"
+                [model]="field?.value"
+                (drop)="onDrop($event)">
+                <div *ngFor="let controlField of field.value; let i = index"
+                    ngxDraggable
+                    [dropZones]="['builder-design']"
+                    [model]="controlField"
+                    (click)="selectControl(controlField)"
+                    
+                    [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                    fxGrow="0">
+                    <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                    </div>
+                </div>
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='after'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                    {{ field.iconListItemIcon }}
+                </mat-icon>
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='before'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}"  alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                Item I 
+            </mat-list-item>
+            <mat-list-item
+                [attr.accesskey]="field?.accesskeyMatListItem"
+                [title]="field.titleMatListItem" 
+                [lang]="field.langMatListItem" 
+                [disabled]="field.disabled"
+                [tabindex]="field.tabindexMatListItem" 
+                [dir]="field.dirMatListItem"
+                [attr.dirname]="field.dirnameMatListItem" 
+                [attr.form]="field.forFormMatListItem" 
+                [ngCustomStyle]="customStyleMatListItem" 
+                [ngClass]="field.classMatListItem"
+                [existingStyles]="field?.styleMatListItem" 
+                id="draggable1"
+                ngxDroppable="builder-design"
+                [model]="field?.value"
+                (drop)="onDrop($event)">
+                <div *ngFor="let controlField of field?.value; let i = index"
+                    ngxDraggable
+                    [dropZones]="['builder-design']"
+                    [model]="controlField"
+                    (click)="selectControl(controlField)"
+                    (contextmenu)="onRightClick($event,controlField)"
+                    [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                    >
+                    <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport">
+                    </div>
+                </div> 
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='after'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                    {{ field.iconListItemIcon }}
+                </mat-icon>
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='before'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                Item II 
+            </mat-list-item>
+            <mat-list-item
+                [disabled]="field.disabled"
+                [attr.accesskey]="field?.accesskeyMatListItem"
+                [title]="field.titleMatListItem" 
+                [lang]="field.langMatListItem" 
+                [tabindex]="field.tabindexMatListItem" 
+                [dir]="field.dirMatListItem"
+                [attr.dirname]="field.dirnameMatListItem" 
+                [attr.form]="field.forFormMatListItem" 
+                [ngCustomStyle]="customStyleMatListItem" 
+                [ngClass]="field.classMatListItem"
+                [existingStyles]="field?.styleMatListItem" 
+                id="draggable1"
+                ngxDroppable="builder-design"
+                [model]="field?.value"
+                (drop)="onDrop($event)">
+                <div *ngFor="let controlField of field?.value; let i = index"
+                    ngxDraggable
+                    [dropZones]="['builder-design']"
+                    [model]="controlField"
+                    (click)="selectControl(controlField)"
+                    (contextmenu)="onRightClick($event,controlField)"
+                    [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                   >
+                    <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport">
+                    </div>
+                </div> 
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='after'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                    {{ field.iconListItemIcon }}
+                </mat-icon>
+                <img *ngIf="checkListAvatar(evaluate(field, field.listItemImage)) && field.iconPosition=='before'" matListAvatar src="{{evaluate(field, field.listItemImage.url)}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                Item III 
+            </mat-list-item>
+        </div>
+
+</mat-list>
+<mat-selection-list  [class.h-100-w-100]="true" *ngIf="service.checkNgIFPresent(field,'ngIFMatSelectionList') && field.objectType==='selection'"
+    style="width: -webkit-fill-available"
+    [position]="field.positionMatSelectionList" 
+    [multiple]="field.multiple"
+    [color]="field.color"
+    [disableRipple]="field.disablerippleMatSelectionList" 
+    [attr.dense]="field?.denseMatSelectionList" 
+    [attr.accesskey]="field?.accesskeyMatSelectionList"
+    [title]="field.titleMatSelectionList" 
+    [lang]="field.langMatSelectionList" 
+    [tabindex]="field.tabindexMatSelectionList" 
+    [dir]="field.dirMatSelectionList"
+    [attr.dirname]="field.dirnameMatSelectionList" 
+    [attr.form]="field.forFormMatSelectionList" 
+    [ngCustomStyle]="customStyleMatSelectionList" 
+    [ngClass]="field.classMatSelectionList"
+    [existingStyles]="field?.styleMatSelectionList" 
+    >
+    
+        <div *ngIf="!field.advancedMatSelectionListOption && field.options && field.options.length>0">
+                <mat-list-option
+                    *ngFor="let item of field.options ; let itemIndex = index"
+                    [disabled]="evaluate(item, field.disabled) ? evaluate(item, field.disabled) : false"
+                    [selected]="evaluate(item, field.selected) ? evaluate(item, field.selected) : false"
+                    [checkboxPosition]="evaluate(item,field.checkboxPosition)?evaluate(item,field.checkboxPosition):field.checkboxPosition?field.checkboxPosition:'after'"
+                    [value]="field.valueMatSelectionListOption"
+                    [position]="field.positionMatSelectionListOption" 
+                    [disableRipple]="field.disablerippleMatSelectionListOption" 
+                    [attr.accesskey]="field?.accesskeyMatSelectionListOption"
+                    [title]="field.titleMatSelectionListOption" 
+                    [lang]="field.langMatSelectionListOption" 
+                    [tabindex]="field.tabindexMatSelectionListOption" 
+                    [dir]="field.dirMatSelectionListOption"
+                    [attr.dirname]="field.dirnameMatSelectionListOption" 
+                    [attr.form]="field.forFormMatSelectionListOption" 
+                    [ngCustomStyle]="customStyleMatSelectionListOption" 
+                    [ngClass]="evaluate(item, field.classMatSelectionListOption) ? evaluate(item, field.classMatSelectionListOption) : field.classMatSelectionListOption"
+                    [existingStyles]="field?.styleMatSelectionListOption" 
+                    id="draggable1"
+                    ngxDroppable="builder-design"
+                    [model]="field?.value"
+                    (drop)="onDrop($event)"> 
+                    <ng-container *ngIf="isItemEmpty(item)">
+                        <mat-divider [class]="field.classDivider" [ngCustomStyle]="customStyleDivider"></mat-divider>
+                    </ng-container>
+
+                    <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'after') && !isItemEmpty(item)" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    <mat-icon 
+                    [ngClass]="evaluate(item, field.classListItemIcon) ? evaluate(item, field.classListItemIcon) : field.classListItemIcon"
+                    matListIcon *ngIf="!isItemEmpty(item) && objectListItemIcon.icon || objectListItemIcon.fontSet || objectListItemIcon.svgIcon || evaluate(item, field.iconListItemIcon)" [field]="objectListItemIcon">
+                        {{evaluate(item, field.iconListItemIcon) ? evaluate(item, field.iconListItemIcon) : objectListItemIcon.icon}}
+                    </mat-icon>
+                    <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'before') && !isItemEmpty(item)" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    {{field.value && field['value'].length>0 ? '': optionDisplayValue[itemIndex]}}
+                    <mat-divider [class]="field.classDivider" *ngIf="!isItemEmpty(item) && (itemIndex+1) < field.options.length && field.addDivider"
+                        [ngCustomStyle]="customStyleDivider"></mat-divider>
+                
+
+                    <div *ngFor="let controlField of field?.value; let i = index"
+                        (click)="selectControl(controlField)"
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                        >
+                        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                        </div>
+                    </div> 
+                </mat-list-option>
+
+        </div>
+        <ng-container *ngIf="field.advancedMatSelectionListOption">
+            <ng-container *ngFor="let listOption of field?.options ;let i=index">
+                <mat-list-option *ngIf="service.checkNgIFPresent(field,'ngIFMatSelectionListOption')"
+                [disabled]="field.disabledMatSelectionListOption"
+                [checkboxPosition]="field.checkboxPosition?field.checkboxPosition:'after'"
+                [value]="field.valueMatSelectionListOption"
+                [attr.accesskey]="field?.accesskeyMatSelectionListOption"
+                [title]="field.titleMatSelectionListOption" 
+                [disableRipple]="field.disablerippleMatSelectionListOption" 
+                [lang]="field.langMatSelectionListOption" 
+                [tabindex]="field.tabindexMatSelectionListOption" 
+                [dir]="field.dirMatSelectionListOption"
+                [attr.dirname]="field.dirnameMatSelectionListOption" 
+                [attr.form]="field.forFormMatSelectionListOption" 
+                [ngClass]="field.classMatSelectionListOption"
+                [existingStyles]="field?.styleMatSelectionListOption" 
+                >
+                <div
+                    ngxDroppable="builder-design"
+                    [ngCustomStyle]="customStyleMatSelectionListOption" 
+                    [model]="field.value"
+                    (drop)="onDrop($event)"
+                    (mouseup)="setMoveOnMouseUp()"
+                    direction="mixed"
+                    [ngClass]="{'dnd-container-label-tab':preview}"
+                    >
+                        <div
+                        *ngFor="let MatSelectionListOptionChild of field.value"
+                        ngxDraggable
+                        [dropZones]="['builder-design']"
+                        [moves]="i < 1 ? true :false"
+                        [model]="MatSelectionListOptionChild"
+                        (click)="selectControl(MatSelectionListOptionChild)"
+                        (contextmenu)="onRightClick($event,MatSelectionListOptionChild)"
+                        (mouseup)="setMoveOnMouseUp()"
+                        [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[MatSelectionListOptionChild.id]}"
+                        (click)="selectControl(MatSelectionListOptionChild)"
+                        [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[MatSelectionListOptionChild.id]}"
+                        [ngCustomStyle]="{ 
+                            'position':MatSelectionListOptionChild?.position,
+                            'clear':MatSelectionListOptionChild?.clear,
+                            'float':MatSelectionListOptionChild?.float,
+                            'margin-left': service.determineWidgetBasedProperty(MatSelectionListOptionChild,'marginLeft'),
+                            'margin-top': service.determineWidgetBasedProperty(MatSelectionListOptionChild,'marginTop'),
+                            'margin-right': service.determineWidgetBasedProperty(MatSelectionListOptionChild,'marginRight'),
+                            'margin-bottom': service.determineWidgetBasedProperty(MatSelectionListOptionChild,'marginBottom'),                  
+                            'margin': service.determineWidgetBasedProperty(MatSelectionListOptionChild,'margin')?service.determineWidgetBasedProperty(MatSelectionListOptionChild,'margin'):'  ',
+                            'min-width': MatSelectionListOptionChild?.minWidth,
+                            'max-width': MatSelectionListOptionChild?.maxWidth,
+                            'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(MatSelectionListOptionChild.type) ? '100%' : MatSelectionListOptionChild.width
+                          }"
+                        >
+                            <div *ngIf="from!=='preview'"
+                            [ngClass]="{'field-selected rectangle': (resize[MatSelectionListOptionChild.id] && i<1)}"
+                            class="rectangle"
+                            mwlResizable
+                            [enableGhostResize]="true"
+                            (resizeEnd)="onResizeEnd($event, MatSelectionListOptionChild)"
+                            >
+                            
+                            <div
+                            [ngClass]="{'resize-handle-top': resize[MatSelectionListOptionChild.id]  && service.determineResizableHeight(MatSelectionListOptionChild)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{top: resize[MatSelectionListOptionChild.id] && service.determineResizableHeight(MatSelectionListOptionChild)}"
+                            ></div>
+                            <div
+                            [ngClass]="{'resize-handle-left': resize[MatSelectionListOptionChild.id] && service.determineResizableWidth(MatSelectionListOptionChild)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{left: resize[MatSelectionListOptionChild.id] && service.determineResizableWidth(MatSelectionListOptionChild)}"
+                            ></div>
+                            <div
+                            [ngClass]="{'resize-handle-right': resize[MatSelectionListOptionChild.id] && service.determineResizableWidth(MatSelectionListOptionChild)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{right: resize[MatSelectionListOptionChild.id] && service.determineResizableWidth(MatSelectionListOptionChild)}"
+                            ></div>
+                            <div
+                            [ngClass]="{'resize-handle-bottom': resize[MatSelectionListOptionChild.id] && service.determineResizableHeight(MatSelectionListOptionChild)}"
+                            mwlResizeHandle
+                            [resizeEdges]="{bottom: resize[MatSelectionListOptionChild.id] && service.determineResizableHeight(MatSelectionListOptionChild)}"
+                            ></div>
+                            
+                            <div 
+                            appLoadComponent
+                                [field]="bindIteratorValue(MatSelectionListOptionChild,listOption)"
+                                [group]="group"
+                                [from]="from"
+                                [sizeViewport]="sizeViewport"
+                                class="draggable-item" >
+                            </div>
+                            </div>
+                            <div *ngIf="from=='preview'"
+                            >
+                            
+                            <div 
+                            appLoadComponent
+                                [field]="bindIteratorValue(MatSelectionListOptionChild,listOption)"
+                                [group]="group"
+                                [from]="from"
+                                [sizeViewport]="sizeViewport"
+                                class="draggable-item" >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </mat-list-option>
+            </ng-container>
+        </ng-container>
+        <div *ngIf="!(field.options && field.options.length>0)"
+            >
+            <mat-list-option [checkboxPosition]="field.checkboxPosition?field.checkboxPosition:'after'"
+                [value]="field.valueMatSelectionListOption"
+                [disabled]="field.disabledMatSelectionListOption"
+                [attr.accesskey]="field?.accesskeyMatSelectionListOption"
+                [title]="field.titleMatSelectionListOption" 
+                [disableRipple]="field.disablerippleMatSelectionListOption" 
+                [lang]="field.langMatSelectionListOption" 
+                [tabindex]="field.tabindexMatSelectionListOption" 
+                [dir]="field.dirMatSelectionListOption"
+                [attr.dirname]="field.dirnameMatSelectionListOption" 
+                [attr.form]="field.forFormMatSelectionListOption" 
+                [ngCustomStyle]="customStyleMatSelectionListOption" 
+                [ngClass]="field.classMatSelectionListOption"
+                [existingStyles]="field?.styleMatSelectionListOption" 
+                id="draggable1"
+                ngxDroppable="builder-design"
+                [model]="field?.value"
+                (drop)="onDrop($event)"
+                >
+                <div *ngFor="let controlField of field?.value; let i = index"
+                    ngxDraggable
+                    [dropZones]="['builder-design']"
+                    [model]="controlField"
+                    (click)="selectControl(controlField)"
+                    
+                    [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                    >
+                    <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                    </div>
+                </div>
+                <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                    {{ field.iconListItemIcon }}
+                </mat-icon>
+                <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                Item 1 
+            </mat-list-option>
+            <mat-list-option [checkboxPosition]="field.checkboxPosition?field.checkboxPosition:'after'"
+            [value]="field.valueMatSelectionListOption"
+            [disabled]="field.disabledMatSelectionListOption"
+            [attr.accesskey]="field?.accesskeyMatSelectionListOption"
+            [title]="field.titleMatSelectionListOption" 
+            [disableRipple]="field.disablerippleMatSelectionListOption" 
+            [lang]="field.langMatSelectionListOption" 
+            [tabindex]="field.tabindexMatSelectionListOption" 
+            [dir]="field.dirMatSelectionListOption"
+            [attr.dirname]="field.dirnameMatSelectionListOption" 
+            [attr.form]="field.forFormMatSelectionListOption" 
+            [ngCustomStyle]="customStyleMatSelectionListOption" 
+            [ngClass]="field.classMatSelectionListOption"
+            [existingStyles]="field?.styleMatSelectionListOption" 
+            id="draggable1"
+            ngxDroppable="builder-design"
+            [model]="field?.value"
+            (drop)="onDrop($event)"
+            >
+            <div *ngFor="let controlField of field?.value; let i = index"
+                ngxDraggable
+                [dropZones]="['builder-design']"
+                [model]="controlField"
+                (click)="selectControl(controlField)"
+                
+                [ngClass]="{'dnd-item':preview}"
+                [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                >
+                <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                </div>
+            </div> 
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            Item 2</mat-list-option>
+            <mat-list-option [checkboxPosition]="field.checkboxPosition?field.checkboxPosition:'after'"
+            [value]="field.valueMatSelectionListOption"
+            [disabled]="field.disabledMatSelectionListOption"
+            [attr.accesskey]="field?.accesskeyMatSelectionListOption"
+            [title]="field.titleMatSelectionListOption" 
+            [disableRipple]="field.disablerippleMatSelectionListOption" 
+            [lang]="field.langMatSelectionListOption" 
+            [tabindex]="field.tabindexMatSelectionListOption" 
+            [dir]="field.dirMatSelectionListOption"
+            [attr.dirname]="field.dirnameMatSelectionListOption" 
+            [attr.form]="field.forFormMatSelectionListOption" 
+            [ngCustomStyle]="customStyleMatSelectionListOption" 
+            [ngClass]="field.classMatSelectionListOption"
+            [existingStyles]="field?.styleMatSelectionListOption" 
+            id="draggable1"
+            ngxDroppable="builder-design"
+            [model]="field?.value"
+            (drop)="onDrop($event)"
+            >
+            <div *ngFor="let controlField of field?.value; let i = index"
+                ngxDraggable
+                [dropZones]="['builder-design']"
+                [model]="controlField"
+                (click)="selectControl(controlField)"
+                
+                [ngClass]="{'dnd-item':preview}"
+                [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                >
+                <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                </div>
+            </div>
+            <img *ngIf="checkListAvatar(field.listItemImage)&& field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage)&& field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            Item 3</mat-list-option>
+        </div>
+</mat-selection-list>
+
+<mat-nav-list  [class.h-100-w-100]="true" *ngIf="service.checkNgIFPresent(field,'ngIFMatNavList') && field.objectType==='navigation'"
+    style="width: -webkit-fill-available !important"
+    [position]="field.positionMatNavList" 
+    [disableRipple]="field.disablerippleMatNavList" 
+    [attr.dense]="field?.denseMatNavList" 
+    [attr.accesskey]="field?.accesskeyMatNavList"
+    [title]="field.titleMatNavList" 
+    [lang]="field.langMatNavList" 
+    [tabindex]="field.tabindexMatNavList" 
+    [dir]="field.dirMatNavList"
+    [attr.dirname]="field.dirnameMatNavList" 
+    [attr.form]="field.forFormMatNavList" 
+    [ngCustomStyle]="customStyleMatNavList" 
+    [ngClass]="field.classMatNavList"
+    [existingStyles]="field?.styleMatNavList" 
+    >
+        <div *ngIf="field.advancedMatNavListItem && field.options && field.options.length>0"
+            >
+            <ng-container *ngFor="let listItem of field?.options ;let i=index">
+                <a *ngIf="service.checkNgIFPresent(field,'ngIFMatNavListItem')"
+                mat-list-item
+                [disabled]="evaluate(listItem, field.disabled) ? evaluate(listItem, field.disabled) : false"
+                [disableRipple]="field.disablerippleMatNavListItem"
+                [attr.accesskey]="field?.accesskeyMatNavListItem"
+                [title]="field.titleMatNavListItem" 
+                [lang]="field.langMatNavListItem" 
+                [tabindex]="field.tabindexMatNavListItem" 
+                [dir]="field.dirMatNavListItem"
+                [attr.dirname]="field.dirnameMatNavListItem" 
+                [attr.form]="field.forFormMatNavListItem" 
+                [ngClass]="field.classMatNavListItem"
+                [ngxDroppable]="i<1?'builder-design':''"
+                [ngCustomStyle]="customStyleMatNavListItem" 
+                [existingStyles]="field?.styleMatNavListItem" 
+                [model]="field.value"
+                (drop)="onDrop($event)"
+                (mouseup)="setMoveOnMouseUp()"
+                direction="mixed"
+                [ngClass]="{'dnd-container-label-tab':preview}"
+                [routerLink]=""
+                >
+                    <div
+                    *ngFor="let matListItemChild of field.value"
+                    ngxDraggable
+                    [dropZones]="'builder-design'"
+                    [moves]="i < 1 ? true :false"
+                    [model]="matListItemChild"
+                    (click)="selectControl(matListItemChild)"
+                    (contextmenu)="onRightClick($event,matListItemChild)"
+                    (mouseup)="setMoveOnMouseUp()"
+                    [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[matListItemChild.id]}"
+                    (click)="selectControl(matListItemChild)"
+                    [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[matListItemChild.id]}"
+                    [ngCustomStyle]="childCustomStyleList[matListItemChild?.id]"
+                    >
+                        <div *ngIf="from!=='preview'"
+                        [ngClass]="{'field-selected rectangle': (resize[matListItemChild.id] && i<1)}"
+                        class="rectangle"
+                        mwlResizable
+                        [enableGhostResize]="true"
+                        (resizeEnd)="onResizeEnd($event, matListItemChild)"
+                        >
+                        
+                        <div
+                        [ngClass]="{'resize-handle-top': resize[matListItemChild.id]  && service.determineResizableHeight(matListItemChild)}"
+                        mwlResizeHandle
+                        [resizeEdges]="{top: resize[matListItemChild.id] && service.determineResizableHeight(matListItemChild)}"
+                        ></div>
+                        <div
+                        [ngClass]="{'resize-handle-left': resize[matListItemChild.id] && service.determineResizableWidth(matListItemChild)}"
+                        mwlResizeHandle
+                        [resizeEdges]="{left: resize[matListItemChild.id] && service.determineResizableWidth(matListItemChild)}"
+                        ></div>
+                        <div
+                        [ngClass]="{'resize-handle-right': resize[matListItemChild.id] && service.determineResizableWidth(matListItemChild)}"
+                        mwlResizeHandle
+                        [resizeEdges]="{right: resize[matListItemChild.id] && service.determineResizableWidth(matListItemChild)}"
+                        ></div>
+                        <div
+                        [ngClass]="{'resize-handle-bottom': resize[matListItemChild.id] && service.determineResizableHeight(matListItemChild)}"
+                        mwlResizeHandle
+                        [resizeEdges]="{bottom: resize[matListItemChild.id] && service.determineResizableHeight(matListItemChild)}"
+                        ></div>
+                        
+                        <div 
+                        appLoadComponent
+                            [field]="bindIteratorValue(matListItemChild,listItem)"
+                            [group]="group"
+                            [from]="from"
+                            [sizeViewport]="sizeViewport"
+                            [selectedViewport]="viewport"
+                            class="draggable-item" >
+                        </div>
+                        </div>
+                        <div *ngIf="from=='preview'"
+                        >
+                        
+                        <div 
+                        appLoadComponent
+                            [field]="bindIteratorValue(matListItemChild,listItem)"
+                            [group]="group"
+                            [from]="from"
+                            [sizeViewport]="sizeViewport"
+                            [selectedViewport]="viewport"
+                            class="draggable-item" >
+                            </div>
+                        </div>
+                    </div>
+                    <mat-divider [class]="field.classDivider" *ngIf="(i+1) < field.options.length && field.addDivider"
+                                [ngCustomStyle]="customStyleDivider"></mat-divider>
+                </a>
+            </ng-container>
+        </div>
+        <div *ngIf="!field.advancedMatNavListItem && field.options && field.options.length>0">
+            <a mat-list-item  
+                *ngFor="let item of field.options let itemIndex = index"
+                [disabled]="evaluate(item, field.disabled) ? evaluate(item, field.disabled) : false"
+                [disableRipple]="field.disablerippleMatNavListItem" 
+                [attr.accesskey]="field?.accesskeyMatNavListItem"
+                [title]="field.titleMatNavListItem" 
+                [lang]="field.langMatNavListItem" 
+                [tabindex]="field.tabindexMatNavListItem" 
+                [dir]="field.dirMatNavListItem"
+                [attr.dirname]="field.dirnameMatNavListItem" 
+                [attr.form]="field.forFormMatNavListItem" 
+                [ngCustomStyle]="customStyleMatNavListItem" 
+                [ngClass]="evaluate(item, field.classMatNavListItem) ? evaluate(item, field.classMatNavListItem) : field.classMatNavListItem"
+                [routerLink]="evaluate(item, field.routerLink)"
+                [existingStyles]="field?.styleMatNavListItem" 
+                id="draggable1"
+                ngxDroppable="builder-design"
+                [model]="field?.value"
+                (drop)="onDrop($event)">
+                <ng-container *ngIf="isItemEmpty(item); else navDataContainer">
+                    <mat-divider [class]="field.classDivider" [ngCustomStyle]="customStyleDivider"></mat-divider>
+                </ng-container>
+                <ng-template #navDataContainer>
+                    <img *ngIf="checkListAvatar(field.listItemImage, 'nav') && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'after')" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    <mat-icon 
+                    [ngClass]="evaluate(item, field.classListItemIcon) ? evaluate(item, field.classListItemIcon) : field.classListItemIcon"
+                    matListIcon *ngIf="objectListItemIcon.icon || objectListItemIcon.fontSet || objectListItemIcon.svgIcon || evaluate(item, field.iconListItemIcon)" [field]="objectListItemIcon">
+                        {{evaluate(item, field.iconListItemIcon) ? evaluate(item, field.iconListItemIcon) : objectListItemIcon.icon}}
+                    </mat-icon>
+                    <img *ngIf="checkListAvatar(field.listItemImage, 'nav') && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'before')" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    {{field.value && field['value'].length>0 ? '': optionDisplayValue[itemIndex]}}
+                    <mat-divider [class]="field.classDivider" *ngIf="(itemIndex+1) < field.options.length && field.addDivider"
+                        [ngCustomStyle]="customStyleDivider"></mat-divider>   
+                </ng-template>
+                <div *ngFor="let controlField of field?.value; let i = index"
+                    ngxDraggable
+                    [dropZones]="['builder-design']"
+                    [model]="controlField"
+                    (click)="selectControl(controlField)"
+                    
+                    [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                    >
+                    <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                    </div>
+                </div> 
+            </a>
+        </div>
+        <div *ngIf="!(field.options && field.options.length>0)"
+            >
+            <a mat-list-item  
+            [disabled]="field.disabledMatNavListItem"
+            [disableRipple]="field.disablerippleMatNavListItem" 
+            [attr.accesskey]="field?.accesskeyMatNavListItem"
+            [title]="field.titleMatNavListItem" 
+            [lang]="field.langMatNavListItem" 
+            [tabindex]="field.tabindexMatNavListItem" 
+            [dir]="field.dirMatNavListItem"
+            [attr.dirname]="field.dirnameMatNavListItem" 
+            [attr.form]="field.forFormMatNavListItem" 
+            [ngCustomStyle]="customStyleMatNavListItem" 
+            [ngClass]="field.classMatNavListItem"
+            [existingStyles]="field?.styleMatNavListItem" 
+            id="draggable1"
+            ngxDroppable="builder-design"
+            [model]="field?.value"
+            (drop)="onDrop($event)"
+            >
+            <div *ngFor="let controlField of field?.value; let i = index"
+                        ngxDraggable
+                        [dropZones]="['builder-design']"
+                        [model]="controlField"
+                        (click)="selectControl(controlField)"
+                        
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                        >
+                        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                        </div>
+            </div>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            link 1</a>
+            <a mat-list-item
+            [disabled]="field.disabledMatNavListItem"
+            [disableRipple]="field.disablerippleMatNavListItem" 
+            [attr.accesskey]="field?.accesskeyMatNavListItem"
+            [title]="field.titleMatNavListItem" 
+            [lang]="field.langMatNavListItem" 
+            [tabindex]="field.tabindexMatNavListItem" 
+            [dir]="field.dirMatNavListItem"
+            [attr.dirname]="field.dirnameMatNavListItem" 
+            [attr.form]="field.forFormMatNavListItem" 
+            [ngCustomStyle]="customStyleMatNavListItem" 
+            [ngClass]="field.classMatNavListItem"
+            [existingStyles]="field?.styleMatNavListItem" 
+            id="draggable1"
+            ngxDroppable="builder-design"
+            [model]="field?.value"
+            (drop)="onDrop($event)"
+            >
+            <div *ngFor="let controlField of field?.value; let i = index"
+                        ngxDraggable
+                        [dropZones]="['builder-design']"
+                        [model]="controlField"
+                        (click)="selectControl(controlField)"
+                        
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                        fxGrow="0">
+                        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                        </div>
+                    </div>
+                    <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                        {{ field.iconListItemIcon }}
+                    </mat-icon>
+                    <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            link 2</a>
+            <a mat-list-item
+            [disabled]="field.disabledMatNavListItem" 
+            [disableRipple]="field.disablerippleMatNavListItem" 
+            [attr.accesskey]="field?.accesskeyMatNavListItem"
+            [title]="field.titleMatNavListItem" 
+            [lang]="field.langMatNavListItem" 
+            [tabindex]="field.tabindexMatNavListItem" 
+            [dir]="field.dirMatNavListItem"
+            [attr.dirname]="field.dirnameMatNavListItem" 
+            [attr.form]="field.forFormMatNavListItem" 
+            [ngCustomStyle]="customStyleMatNavListItem" 
+            [ngClass]="field.classMatNavListItem"
+            [existingStyles]="field?.styleMatNavListItem" 
+            id="draggable1"
+            ngxDroppable="builder-design"
+            [model]="field?.value"
+            (drop)="onDrop($event)"
+            >
+            <div *ngFor="let controlField of field?.value; let i = index"
+                        ngxDraggable
+                        [dropZones]="['builder-design']"
+                        [model]="controlField"
+                        (click)="selectControl(controlField)"
+                        
+                        [ngClass]="{'dnd-item':preview}"
+                        [ngCustomStyle]="childCustomStyleList[controlField?.id]"
+                        >
+                        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [selectedViewport]="viewport">
+                        </div>
+            </div>
+            <img *ngIf="checkListAvatar(field.listItemImage)&& field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage)&& field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            link 3</a>
+        </div>
+</mat-nav-list>
+
+<mat-action-list [class.h-100-w-100]="true"  *ngIf="service.checkNgIFPresent(field,'ngIFMatActionList') && field.objectType==='action'"
+    style="width: -webkit-fill-available"
+    [position]="field.positionMatActionList" 
+    [disableRipple]="field.disablerippleMatActionList" 
+    [attr.dense]="field?.denseMatActionList" 
+    [attr.accesskey]="field?.accesskeyMatActionList"
+    [title]="field.titleMatActionList" 
+    [lang]="field.langMatActionList" 
+    [tabindex]="field.tabindexMatActionList" 
+    [dir]="field.dirMatActionList"
+    [attr.dirname]="field.dirnameMatActionList" 
+    [attr.form]="field.forFormMatActionList" 
+    [ngCustomStyle]="customStyleMatActionList" 
+    [ngClass]="field.classMatActionList"
+    [existingStyles]="field?.styleMatActionList" 
+>
+        <div *ngIf="!field.advancedMatActionListItem && field.options && field.options.length>0">
+                <button 
+                *ngFor="let item of field.options; let itemIndex = index"
+                mat-list-item 
+                [disabled]="evaluate(item, field.disabled) ? evaluate(item, field.disabled) : false"
+                [attr.accesskey]="field?.accesskeyMatActionListItem"
+                [disableRipple]="field.disablerippleMatActionListItem"
+                [title]="field.titleMatActionListItem" 
+                [lang]="field.langMatActionListItem" 
+                [tabindex]="field.tabindexMatActionListItem" 
+                [dir]="field.dirMatActionListItem"
+                [attr.dirname]="field.dirnameMatActionListItem" 
+                [attr.form]="field.forFormMatActionListItem" 
+                [ngCustomStyle]="childCustomStyleList[item?.id]"
+                [ngClass]="evaluate(item, field.classMatActionListItem) ? evaluate(item, field.classMatActionListItem) : field.classMatActionListItem"
+                [existingStyles]="field?.styleMatActionListItem" > 
+                <ng-container *ngIf="isItemEmpty(item); else actionDataContainer">
+                    <mat-divider [class]="field.classDivider" [ngCustomStyle]="customStyleDivider"></mat-divider>
+                </ng-container>
+                <ng-template #actionDataContainer>
+                    <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'after')" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    <mat-icon 
+                    [ngClass]="evaluate(item, field.classListItemIcon) ? evaluate(item, field.classListItemIcon) : field.classListItemIcon"
+                    matListIcon *ngIf="objectListItemIcon.icon || objectListItemIcon.fontSet || objectListItemIcon.svgIcon || evaluate(item, field.iconListItemIcon)" [field]="objectListItemIcon">
+                        {{evaluate(item, field.iconListItemIcon) ? evaluate(item, field.iconListItemIcon) : objectListItemIcon.icon}}
+                    </mat-icon>
+                    <img *ngIf="checkListAvatar(field.listItemImage) && checkIconPosition(evaluate(item,field.iconPosition) ? evaluate(item,field.iconPosition) : field.iconPosition, 'before')" 
+                        matListAvatar src="{{field?.listItemImage?.url?field.listItemImage.url:evaluate(item,field.listItemImage)}}"
+                        alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+                    {{field.value && field['value'].length>0 ? '': optionDisplayValue[itemIndex]}} 
+                </ng-template>
+                
+                <div *ngFor="let controlField of field?.value; let i = index"  (click)="selectControl(controlField)" [ngClass]="{'dnd-item':preview}"
+                    [ngCustomStyle]="childCustomStyleList[controlField?.id]" fxGrow="0">
+                    <div class="draggable-item" appLoadComponent [field]="bindIteratorValue(controlField,item)" [group]="group"
+                        [selectedViewport]="viewport">
+                    </div>
+                </div>
+                <mat-divider [class]="field.classDivider" *ngIf="(itemIndex+1) < field.options.length && field.addDivider"
+                    [ngCustomStyle]="customStyleDivider"></mat-divider>
+                </button>
+        </div>
+        <div *ngIf="field.advancedMatActionListItem && field.options && field.options.length>0"
+            >
+            <ng-container *ngFor="let listItem of field?.options ;let i=index">
+                <mat-list-item *ngIf="service.checkNgIFPresent(field,'ngIFMatActionListItem')"
+                [disabled]="field.disabledMatActionListItem"
+                [attr.accesskey]="field?.accesskeyMatActionListItem"
+                [title]="field.titleMatActionListItem" 
+                [lang]="field.langMatActionListItem" 
+                [disableRipple]="field.disablerippleMatActionListItem"
+                [tabindex]="field.tabindexMatActionListItem" 
+                [dir]="field.dirMatActionListItem"
+                [attr.dirname]="field.dirnameMatActionListItem" 
+                [attr.form]="field.forFormMatActionListItem" 
+                [ngClass]="field.classMatActionListItem"
+                [existingStyles]="field?.styleMatActionListItem" 
+                [ngCustomStyle]="customStyleMatActionListItem" 
+               
+                (mouseup)="setMoveOnMouseUp()"
+                direction="mixed"
+                [ngClass]="{'dnd-container-label-tab':preview}"
+                >
+            </mat-list-item>
+            </ng-container>
+        </div>
+        <div *ngIf="!(field.options && field.options.length>0)"
+            >
+            <button mat-list-item
+            *ngIf="service.checkNgIFPresent(field,'ngIFMatActionListItem')"
+                [disabled]="field.disabledMatActionListItem"
+                [attr.accesskey]="field?.accesskeyMatActionListItem"
+                [title]="field.titleMatActionListItem" 
+                [lang]="field.langMatActionListItem" 
+                [disableRipple]="field.disablerippleMatActionListItem"
+                [tabindex]="field.tabindexMatActionListItem" 
+                [dir]="field.dirMatActionListItem"
+                [attr.dirname]="field.dirnameMatActionListItem" 
+                [attr.form]="field.forFormMatActionListItem" 
+                [ngCustomStyle]="customStyleMatActionListItem" 
+                [ngClass]="field.classMatActionListItem"
+                [existingStyles]="field?.styleMatActionListItem" 
+            >
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            Action 1</button>
+            <button mat-list-item
+                *ngIf="service.checkNgIFPresent(field,'ngIFMatActionListItem')"
+                [disabled]="field.disabledMatActionListItem"
+                [attr.accesskey]="field?.accesskeyMatActionListItem"
+                [title]="field.titleMatActionListItem" 
+                [lang]="field.langMatActionListItem" 
+                [disableRipple]="field.disablerippleMatActionListItem"
+                [tabindex]="field.tabindexMatActionListItem" 
+                [dir]="field.dirMatActionListItem"
+                [attr.dirname]="field.dirnameMatActionListItem" 
+                [attr.form]="field.forFormMatActionListItem" 
+                [ngCustomStyle]="customStyleMatActionListItem" 
+                [ngClass]="field.classMatActionListItem"
+                [existingStyles]="field?.styleMatActionListItem"   
+            >
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            Action 2</button>
+            <button mat-list-item
+                *ngIf="service.checkNgIFPresent(field,'ngIFMatActionListItem')"
+                [disabled]="field.disabledMatActionListItem"
+                [attr.accesskey]="field?.accesskeyMatActionListItem"
+                [title]="field.titleMatActionListItem" 
+                [lang]="field.langMatActionListItem" 
+                [disableRipple]="field.disablerippleMatActionListItem"
+                [tabindex]="field.tabindexMatActionListItem" 
+                [dir]="field.dirMatActionListItem"
+                [attr.dirname]="field.dirnameMatActionListItem" 
+                [attr.form]="field.forFormMatActionListItem" 
+                [ngCustomStyle]="customStyleMatActionListItem" 
+                [ngClass]="field.classMatActionListItem"
+                [existingStyles]="field?.styleMatActionListItem" 
+            >
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='after'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            <mat-icon *ngIf="field.iconListItemIcon" matListIcon>
+                {{ field.iconListItemIcon }}
+            </mat-icon>
+            <img *ngIf="checkListAvatar(field.listItemImage) && field.iconPosition=='before'" matListAvatar src="{{field.listItemImage}}" alt="{{field.altListAvatar? field.altListAvatar: ''}}">
+            Action 3</button>
+        </div>
+    
+</mat-action-list>

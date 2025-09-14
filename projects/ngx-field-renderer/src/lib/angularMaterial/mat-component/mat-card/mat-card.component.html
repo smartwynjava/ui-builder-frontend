@@ -1,0 +1,59 @@
+<mat-card 
+
+role = 'field.role'
+[ngStyle]="{'max-width.px':field.maxWidth,'margin-left.px':field.marginLeft,'margin-top.px':field.marginTop,'margin-right.px':field.marginRight,'margin-bottom.px':field.marginBottom,'padding-left.px':field.paddingLeft,'padding-top.px':field.paddingTop,'padding-right.px':field.paddingRight,'padding-bottom.px':field.paddingBottom}">
+    <mat-card-header *ngIf="field.cardHeader">
+      <img mat-card-avatar *ngIf="field.cardAvatarImage" [src]="field.cardAvatarImage">
+      <mat-card-title *ngIf="field.cardTitle">{{field.cardTitle}}</mat-card-title>
+      <mat-card-subtitle *ngIf="field.cardSubTitle">{{field.cardSubTitle}}</mat-card-subtitle>
+    </mat-card-header>
+    <img mat-card-image [src]="field.src" [alt]="field.alt">
+    <!-- from === 'preview' ? '' :  -->
+    <mat-card-content *ngIf="field.cardContent" [ngStyle]="{'border': '1px dotted', 'height.px': field.contentHeight}">
+
+      <div ngxDroppable="builder-design" [model]="field.value"
+         class="grid-height dnd-container w-100" (drop)="onDrop($event)" (click)="selectControl(field.value[0])" direction="mixed">
+
+        <div *ngFor="let controlField of field.value[0].value; let i = index" ngxDraggable [dropZones]="['builder-design']" [model]="controlField"
+          (click)="selectControl(controlField)">
+          <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" >&#x2630;</span>
+          </div>
+          <!-- *ngIf="from !== 'preview'" -->
+          <div class="edit" >
+            <a href="javascript:;" (click)="deleteGridControl(field.value[0].value, controlField)">
+              <i class="fa fa-trash fa-lg"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions *ngIf="field.cardAction" [ngStyle]="{'border': '1px dotted', 'height.px': field.footerHeight}">
+      <!-- <button mat-button>LIKE</button>
+      <button mat-button>SHARE</button> -->
+      <div ngxDroppable="builder-design" [model]="field.value"
+         class="grid-height dnd-container w-100" direction="mixed" (drop)="onDrop($event)" (click)="selectControl(field.value[1])">
+
+        <div *ngFor="let controlField of field.value[1].value; let i = index" ngxDraggable [dropZones]="['builder-design']" [model]="controlField"
+          (click)="selectControl(controlField)">
+          <div class="draggable-item" appLoadComponent
+            [from]="from"
+            [field]="controlField"
+            [group]="group">
+            <!-- *ngIf="from !== 'preview'" -->
+            <span ngxDragHandle class="column-drag-handle" >&#x2630;</span>
+          </div>
+          <!-- *ngIf="from !== 'preview'" -->
+          <div class="edit" >
+            <a href="javascript:;" (click)="deleteGridControl(field.value[1].value, controlField)">
+              <i class="fa fa-trash fa-lg"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </mat-card-actions>
+  </mat-card>

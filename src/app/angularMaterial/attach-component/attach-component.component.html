@@ -1,0 +1,100 @@
+<div class="h-100">
+    <div mat-dialog-title>
+        <h2>
+            Attach a Component
+        </h2>
+    </div>
+    <mat-dialog-content>
+        <div fxLayout="row" fxLayoutAlign="space-between start" class="dialog-content">
+            <form fxLayout="column" fxLayoutAlign="start start" fxLayoutGap="13px" class="component-selection-section"
+                [formGroup]="attachComponent">
+                <mat-button-toggle-group formControlName="viewType" class="width-100">
+                    <mat-button-toggle class="width-100" value="dialog">Dialog</mat-button-toggle>
+                    <mat-button-toggle class="width-100" value="bottomSheet">BottomSheet</mat-button-toggle>
+                    <mat-button-toggle class="width-100" value="snackbar">Snackbar</mat-button-toggle>
+                </mat-button-toggle-group>
+                <mat-radio-group formControlName="existingFunction">
+                    <mat-radio-button [value]="false">Create New Function</mat-radio-button>
+                    <mat-radio-button [value]="true">Use Existing Function</mat-radio-button>
+                </mat-radio-group>
+                <mat-form-field class="full-width" appearance="fill"
+                    *ngIf="attachComponent.get('viewType').value!=='' && !attachComponent.get('existingFunction').value">
+                    <mat-label>Function</mat-label>
+                    <input matInput placeholder="openComponent" formControlName="functionName" required>
+                    <mat-error *ngIf="attachComponent.get('functionName').value===''">
+                        Please enter a valid function Name
+                    </mat-error>
+                    <mat-error *ngIf="attachComponent.get('functionName').hasError('existingFunctionError')">
+                        This function already exists.
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="full-width" appearance="fill"
+                    *ngIf="attachComponent.get('viewType').value!=='' && attachComponent.get('existingFunction').value">
+                    <mat-label>Function</mat-label>
+                    <mat-select formControlName="function" required [compareWith]="functionComparisonFunction">
+                        <mat-option>None</mat-option>
+                        <mat-option *ngFor="let item of filteredExistingFunctions"
+                            [value]="item">{{item.functionName}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="attachComponent.get('function').hasError('required')">
+                        Please select a Function
+                    </mat-error>
+                </mat-form-field>
+                <mat-radio-group formControlName="snackbarCustomComponent"
+                    *ngIf="attachComponent?.get('viewType')?.value === 'snackbar'">
+                    <mat-radio-button [value]="true">Custom Component</mat-radio-button>
+                    <mat-radio-button [value]="false">Default Snackbar Component</mat-radio-button>
+                </mat-radio-group>
+                <mat-form-field class="full-width" appearance="fill"
+                    *ngIf="['dialog','bottomSheet'].includes(attachComponent.get('viewType').value) || (attachComponent.get('viewType').value === 'snackbar' && attachComponent.get('snackbarCustomComponent').value)">
+                    <mat-label>Component</mat-label>
+                    <mat-select formControlName="componentName" required [compareWith]="componentComparisonFunction">
+                        <mat-option>None</mat-option>
+                        <mat-option *ngFor="let item of filteredComponents"
+                            [value]="item">{{item.pageName}}</mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="attachComponent.get('componentName').hasError('required')">
+                        Please select a Component
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="full-width" appearance="fill"
+                    *ngIf="attachComponent.get('viewType').value === 'snackbar' && !attachComponent.get('snackbarCustomComponent').value">
+                    <mat-label>Message</mat-label>
+                    <input matInput formControlName="snackbarMessage" required>
+                    <mat-error *ngIf="attachComponent?.get('snackbarMessage')?.value===''">
+                        Please enter a valid message
+                    </mat-error>
+                </mat-form-field>
+                <mat-form-field class="full-width" appearance="fill"
+                    *ngIf="attachComponent.get('viewType').value === 'snackbar' && !attachComponent.get('snackbarCustomComponent').value">
+                    <mat-label>Action Message</mat-label>
+                    <input matInput formControlName="snackbarAction" required>
+                    <mat-error *ngIf="attachComponent?.get('snackbarAction')?.value===''">
+                        Please enter a valid action message
+                    </mat-error>
+                </mat-form-field>
+            </form>
+            <mat-card class="comp-config"
+                *ngIf="((['dialog','bottomSheet'].includes(attachComponent.get('viewType').value) && attachComponent.get('componentName')?.value?.viewType) || (attachComponent.get('viewType').value === 'snackbar' && (attachComponent.get('componentName')?.value?.viewType || !attachComponent.get('snackbarCustomComponent')?.value)))">
+                <div mat-card-title>Selected Component's Configuration</div>
+                <mat-card-content class="config-height" fxLayout="column">
+                    <ng-container *ngFor="let field of componentConfig">
+                        <ng-container appLoadComponent [field]="field" [group]="form"
+                            (generateExternalOutput)="valueChanged($event)">
+                        </ng-container>
+                    </ng-container>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button type="button" mat-raised-button color="accent" mat-dialog-close>
+            cancel
+        </button>
+        <button type="button" mat-raised-button color="primary" (click)="saveConfig(attachComponent.get('existingFunction').value)"
+            [disabled]="saveDisabled"
+            >
+            Save
+        </button>
+    </mat-dialog-actions>
+</div>

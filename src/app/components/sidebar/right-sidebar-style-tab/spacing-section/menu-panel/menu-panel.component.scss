@@ -1,0 +1,52 @@
+.matMenuContainer {
+    width: 275px;
+    padding: 12px 5px;
+}
+
+.rangeContainer {
+    align-items: center;
+}
+
+.input-unitSelection {
+    height: 2em;
+}
+
+.buttonLine {
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.lineButtonMargin {
+    height: 2em;
+    width: 24px;
+    font-size: 12px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1%;
+    border-radius: 0;
+    background: #e7e7e7
+}
+.lineButtonPadding {
+    height: 2em;
+    width: 4vw;
+    font-size: 12px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1%;
+    border-radius: 0;
+    background: #e7e7e7
+}
+.autoButton {
+    width: 20%;
+    border-radius: 0;
+    background: #e7e7e7
+}
+
+.valueSelectionContainer {
+    width: 100%;
+}

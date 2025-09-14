@@ -1,0 +1,24 @@
+<form [formGroup]="effects">
+    <div fxLayout="column" fxLayoutGap="10px">
+        <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+            <mat-label fxFlex="22" class="subHeading">Outline</mat-label>
+            <app-toggle-button-selection fxFlex="78" [property]="effectsProp" (styleOutput)="changeVal($event)">
+            </app-toggle-button-selection>
+        </div>
+        <ng-container *ngIf="effects.value.outline !== 'clear'">
+            <div fxFlex="50" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="22" class="subHeading">Width</mat-label>
+                <app-input-and-unit-select fxFlex="28" propertyName="styles" formControlName="width">
+                </app-input-and-unit-select>
+                <mat-label fxFlex="20" class="subHeading label">Offset</mat-label>
+                <app-input-and-unit-select fxFlex="30" propertyName="styles" formControlName="offset">
+                </app-input-and-unit-select>
+            </div>
+            <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center">
+                <mat-label fxFlex="22" class="subHeading">Color</mat-label>
+                <app-color-picker fxFlex="78" formControlName="color" (blur)="onTouched()">
+                </app-color-picker>
+            </div>
+        </ng-container>
+    </div>
+</form>

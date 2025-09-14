@@ -1,0 +1,12 @@
+<div class="fixActionRow">
+    <h5 mat-dialog-title align="start" style="margin-top: 10px; margin-left: 20px;">Replace Image</h5>
+    <mat-dialog-content style="margin-left:25px;margin-right:0; ">
+        <br>
+        <p>Image(s) already exist in Assets. Do you want to replace? </p>
+        <br>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" fxLayoutGap="10px" style="margin-right: 12px; margin-bottom: 12px;">
+        <button mat-raised-button data-dismiss="modal" (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" cdkFocusInitial (click)="repalce()">Repalce</button>
+    </mat-dialog-actions>
+</div>

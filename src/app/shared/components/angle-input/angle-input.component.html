@@ -1,0 +1,11 @@
+<div fxFlex="100" fxLayout="row" fxLayoutAlign="end center">
+    <div fxFlex="50">
+        <button mat-icon-button (click)="setAngle('less')">
+            <mat-icon>undo</mat-icon>
+        </button>
+        <button mat-icon-button (click)="setAngle('add')">
+            <mat-icon>redo</mat-icon>
+        </button>
+    </div>
+    <app-input-and-unit-select fxFlex="36" [formControl]="angle" propertyName="angle"></app-input-and-unit-select>
+</div>

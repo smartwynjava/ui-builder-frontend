@@ -1,0 +1,174 @@
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'addData'">New Data</h2>
+<h2 mat-dialog-title class="title" *ngIf="data.pagecontent === 'editData'">Edit Data</h2>
+<mat-dialog-content>
+  <form [formGroup]="addNewDataForm">
+    <div class="modal-body" style="padding: 10px;">
+      <div class="new-data-info-container" fxLayout="row wrap">
+        <mat-form-field class="new-data-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new data">Name</mat-label>
+          <input matInput formControlName="dataName" required pattern="[^\s]+" [errorStateMatcher]="matcher">
+          <mat-error *ngIf="addNewDataForm.controls['dataName'].hasError('required')">
+            Text is required.
+          </mat-error>
+          <mat-error *ngIf="addNewDataForm.controls['dataName'].hasError('pattern')">
+            Text must not contain spaces.
+          </mat-error>
+          <mat-error *ngIf="addNewDataForm.controls['dataName'].hasError('alreadyExists')">
+            Service Name already exists.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="new-data-info-item" fxFlex.gt-sm="30" fxFlex="45"> 
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="dataService">
+            <mat-option value="model">Model</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="form-group">
+        <div *ngIf="['model', 'input'].includes(addNewDataForm.value.dataService)">
+          <div fxLayout="row wrap">
+            <mat-form-field fxFlex.gt-sm="30" fxFlex="45">
+              <mat-label fcHelp="Select the data type of static data, string, number, etc.
+                    Selecting a generated service type will create a static structure based on that type">
+                Datatype
+              </mat-label>
+              <mat-select formControlName="dataType" (selectionChange)="onDataTypeSelect()">
+                <mat-option value="string">String</mat-option>
+                <mat-option value="number">Number</mat-option>
+                <mat-option value="boolean">Boolean</mat-option>
+                <mat-option value="date">Date</mat-option>
+                <mat-option value="objectStructured">Key-Value</mat-option>
+                <mat-option value="objectJson">JSON</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <div class="checkbox-container" *ngIf="addNewDataForm.value.dataType !== 'objectJson'">
+              <mat-checkbox formControlName="isList" (change)="changeIsListValue()">
+                Is list
+              </mat-checkbox>
+              <span fcHelp="Check this if you want the data to be an array of selected type"></span>
+            </div>
+
+          </div>
+
+
+          <h6 *ngIf="addNewDataForm.value.dataType === 'objectStructured'">Object structure</h6>
+          <div *ngIf="addNewDataForm.value.dataType === 'objectStructured'">
+            <button class="add-button" mat-icon-button color="accent" (click)="addItemKeys('','string')">
+              <mat-icon>add</mat-icon>
+            </button>
+
+            <div formArrayName="objectKeys"
+              *ngFor="let item of addNewDataForm.get('objectKeys')['controls'];let i = index">
+              <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                <mat-form-field fxFlex="20">
+                  <input matInput formControlName="keyName" placeholder="Key Name" />
+                </mat-form-field>
+                <mat-form-field appearance="legacy" fxFlex="20">
+                  <mat-label>Choose the Value DataType</mat-label>
+                  <mat-select formControlName="keyType">
+                    <mat-option value="string">String</mat-option>
+                    <mat-option value="number">Number</mat-option>
+                    <mat-option value="boolean">Boolean</mat-option>
+                    <mat-option value="date">Date</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <button mat-icon-button color="accent" class="pull-right" (click)="removeItemKeys(i)"
+                  *ngIf="addNewDataForm.value.objectKeys.length > 1">
+                  <mat-icon>remove</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="addNewDataForm.value.dataType === 'objectJson'">
+            <mat-form-field fxFlex="110" appearance="none">
+              <div style="height: 200px">
+                <ngx-monaco-editor style="height: 100%;" name="jsoncode" [options]="editorOptionsJson"
+                  formControlName="jsonData" (ngModelChange)="changes($event)"></ngx-monaco-editor>
+
+              </div>
+              <textarea matInput hidden></textarea>
+
+
+            </mat-form-field>
+          </div>
+          <div class="t-a-right" align="right" *ngIf="addNewDataForm.value.dataType === 'objectStructured'">
+            <button color="accent" mat-flat-button (click)="applyKeys()">
+              Apply Keys
+            </button>
+          </div>
+          <h5 *ngIf="addNewDataForm.value.dataType && addNewDataForm.value.dataType !== 'objectJson' ">
+            Data
+            <span fcHelp="Here you can edit the structure of dataset your data holds,
+                  through text editor you can do so by editing the data json">
+            </span>
+          </h5>
+          <button class="add-button" mat-icon-button color="accent"
+            *ngIf="addNewDataForm.value.isList && addNewDataForm.value.dataType !== 'objectJson'"
+            (click)="addNewDataItem()">
+            <mat-icon>add</mat-icon>
+          </button>
+          <div formArrayName="newDataValue"
+            *ngFor="let item of addNewDataForm.get('newDataValue')['controls'];let i = index">
+            <div [formGroupName]="i" fxLayout="row wrap" *ngIf="addNewDataForm.value.dataType !== 'objectJson'">
+
+              <div *ngFor="let objKeys of item['controls'] | keyvalue; let innerIdx = index" fxLayout="row wrap"
+                fxFlex="100">
+                <div fxFlex="45">
+                  <mat-form-field id="input" *ngIf="evaluateInputType(addNewDataForm,objKeys,item['controls'])" fxFlex="100">
+                    <input matInput type="input" [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" />
+                  </mat-form-field>
+                  <mat-form-field id="inputNumber" *ngIf="evaluateOtherType(addNewDataForm,objKeys,item['controls'],'number')" fxFlex="100">
+                    <input matInput type="number" [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" />
+                  </mat-form-field>
+                  <mat-form-field id="date" *ngIf="evaluateOtherType(addNewDataForm,objKeys,item['controls'],'date')" fxFlex="100">
+                    <input matInput [formControlName]="objKeys?.key" [placeholder]="objKeys?.key" [matDatepicker]="picker" />
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                  <div id="checkbox" class="checkbox-container"
+                    *ngIf="evaluateOtherType(addNewDataForm,objKeys,item['controls'],'boolean')">
+                    <mat-checkbox [formControlName]="objKeys?.key">{{objKeys?.key}}</mat-checkbox>
+                  </div>
+                  
+                </div>
+                <button
+                  *ngIf="innerIdx === 0 && addNewDataForm.value.newDataValue.length > 1 && objKeys?.key!=='keyType'"
+                  mat-icon-button color="accent" (click)="removeNewDataItem(i)" tabindex="-1">
+                  <mat-icon>remove</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div fxLayout="row wrap" *ngIf="addNewDataForm.value.dataService === 'serviceData'">
+          <div fxFlex=50>
+            <div formArrayName="parameter"
+              *ngFor="let item of addNewDataForm.get('parameter')['controls'];let i = index">
+              <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                <app-expression-input fxFlex [formControl]="item.get('parameterValue')" [datas]="dataList"
+                  [label]="item.value.parameterName">
+                </app-expression-input>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<div class="spacer"></div>
+
+<mat-dialog-actions align="end">
+  <button color="accent" mat-raised-button data-dismiss="modal" (click)="onNoClick()">Cancel</button>
+  <button *ngIf="data.pagecontent==='addData'" [disabled]="addNewDataForm.get('dataName')?.value === ''"
+    color="primary" mat-raised-button (click)="addNewDataFunc()" id="add-new-data">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editData'" [disabled]="isSaveDisabled"
+    color="primary" mat-raised-button (click)="editDataFunc()" id="add-new-data">
+    Update
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,137 @@
+<h1 
+  *ngIf="field.type == 'h1' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  [ngClass]="field.class"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [lang]="field.lang"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  >{{field.text}}</h1>
+
+<h2 *ngIf="field.type == 'h2' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [ngClass]="field.class"
+  [title]="field.title"
+  [lang]="field.lang"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  >{{field.text}}</h2>
+
+<h3 *ngIf="field.type == 'h3' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [lang]="field.lang"
+  [ngClass]="field.class"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</h3>
+
+<h4 *ngIf="field.type == 'h4' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [lang]="field.lang"
+  [ngClass]="field.class"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</h4>
+
+<h5 *ngIf="field.type == 'h5' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [lang]="field.lang"
+  [ngClass]="field.class"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</h5>
+
+<h6 *ngIf="field.type == 'h6' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [ngClass]="field.class"
+  [lang]="field.lang"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</h6>
+
+<span *ngIf="field.type == 'span' && service.evaluate(field)"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [ngClass]="field.class"
+  [lang]="field.lang"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</span>
+
+<p *ngIf="field.type == 'p' && service.evaluate(field)"
+
+[fxFlex]="field?.fxFlex"
+          [fxFlexOrder]="field.fxFlexOrder"
+          [fxFlexOrder.xs]="field.fxFlexOrderXs"
+          [fxFlexOrder.sm]="field.fxFlexOrderSm"
+          [fxFlexOrder.md]="field.fxFlexOrderMd"
+          [fxFlexOrder.lg]="field.fxFlexOrderLg"
+          [fxFlexOrder.xl]="field.fxFlexOrderXl"
+          [fxFlexOrder.lt-sm]="field.fxFlexOrderLtSm"
+          [fxFlexOrder.lt-md]="field.fxFlexOrderLtMd"
+          [fxFlexOrder.lt-lg]="field.fxFlexOrderLtLg"
+          [fxFlexOrder.lt-xl]="field.fxFlexOrderLtXl"
+          [fxFlexOrder.gt-xs]="field.fxFlexOrderGtXs"
+          [fxFlexOrder.gt-sm]="field.fxFlexOrderGtSm"
+          [fxFlexOrder.gt-md]="field.fxFlexOrderGtMd"
+          [fxFlexOrder.gt-lg]="field.fxFlexOrderGtLg"
+
+          [fxFlexAlign]="field.fxFlexAlign"
+          [fxFlexAlign.xs]="field.fxFlexAlignXs"
+          [fxFlexAlign.sm]="field.fxFlexAlignSm"
+          [fxFlexAlign.md]="field.fxFlexAlignMd"
+          [fxFlexAlign.lg]="field.fxFlexAlignLg"
+          [fxFlexAlign.xl]="field.fxFlexAlignXl"
+          [fxFlexAlign.lt-sm]="field.fxFlexAlignLtSm"
+          [fxFlexAlign.lt-md]="field.fxFlexAlignLtMd"
+          [fxFlexAlign.lt-lg]="field.fxFlexAlignLtLg"
+          [fxFlexAlign.lt-xl]="field.fxFlexAlignLtXl"
+          [fxFlexAlign.gt-xs]="field.fxFlexAlignGtXs"
+          [fxFlexAlign.gt-sm]="field.fxFlexAlignGtSm"
+          [fxFlexAlign.gt-md]="field.fxFlexAlignGtMd"
+          [fxFlexAlign.gt-lg]="field.fxFlexAlignGtLg"
+  [ngCustomStyle]="customStyle"
+  #heading
+  [ngClass]="field.class"
+  [attr.accesskey]="field?.accesskey"
+  [title]="field.title"
+  [lang]="field.lang"
+  [tabindex]="field.tabindex"
+  [dir]="field.dir"
+  [attr.dirname]="field.dirname"
+  [attr.form]="field.forForm"
+  [existingStyles]="field?.style">{{field.text}}</p>

@@ -1,0 +1,39 @@
+<div [formGroup]="columnFormGroup" class="mainContainer" fxLayout="column" fxLayoutGap="5px">
+
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Gap</mat-label>
+        <div fxFlex="75">
+            <app-slider-input formControlName="columnGap" propertyName="textColumnGap"></app-slider-input>
+        </div>
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <span class="sectionHeading">Divider settings</span>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Style</mat-label>
+        <div fxFlex="75">
+            <app-toggle-button-selection [property]="columnRuleStyle" (styleOutput)="changeVal($event,'columnRuleStyle')">
+            </app-toggle-button-selection>
+        </div>
+    </div>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Width</mat-label>
+        <div fxFlex="75">
+            <app-slider-input formControlName="columnRuleWidth" propertyName="columnRuleWidth"></app-slider-input>
+        </div>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="space-between center">
+        <mat-label fxFlex="25" class="mainHeading">Color</mat-label>
+        <app-color-picker fxFlex="75" formControlName="columnRuleColor">
+        </app-color-picker>
+    </div>
+    <mat-divider style="margin: 5px 0px;"></mat-divider>
+    <span class="sectionHeading">Column Child</span>
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <mat-label fxFlex="25" class="mainHeading">Span</mat-label>
+        <div fxFlex="75">
+            <app-toggle-button-selection [property]="columnSpan" (styleOutput)="changeVal($event,'columnSpan')">
+            </app-toggle-button-selection>
+        </div>
+    </div>
+
+</div>

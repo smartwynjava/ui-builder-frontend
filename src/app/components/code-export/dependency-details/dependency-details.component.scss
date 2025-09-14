@@ -1,0 +1,73 @@
+@import "/src/assets/scss/colors.scss";
+
+.example-card {
+  max-width: 400px;
+}
+.title {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: $accent-color;
+  top: -20px;
+}
+
+.dependencies-title {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+.description {
+  font-size: 1em;
+  font-weight: 400;
+}
+.description-section{
+  margin-bottom: 0.5%;
+}
+.description-link {
+  font-size: 0.75em;
+  font-weight: 300;
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.icon {
+  font-size: 20px;
+  cursor: default;
+  align-items: center !important;
+  align-content: center !important;
+  margin-right: 2%;
+}
+.warning {
+  align-items: center !important;
+  align-content: center !important;
+}
+
+.width-100 {
+  width: 100%;
+}
+
+.widget-icon {
+  margin-right: 2%;
+}
+
+mat-icon {
+  height: 20px;
+  font-size: 20px;
+  width: 20px;
+}
+
+.alert {
+  position: relative;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  padding: 0.5rem 1.25rem;
+}
+
+
+.dependency {
+  padding: .2rem .75rem !important;
+  width: 50%;
+}
+

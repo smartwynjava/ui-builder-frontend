@@ -1,0 +1,150 @@
+<!-- <p>component-renderer works! {{field.pageName}}</p> -->
+<div
+[attr.accesskey]="field?.accesskey"
+[title]="field.title"
+[lang]="field.lang"
+[tabindex]="field.tabindex"
+[dir]="field.dir"
+[attr.dirname]="field.dirname"
+[attr.form]="field.forForm"
+>
+<div class="desktop-view">
+    <div class="desktop-img">
+      <div class="desktop-container">
+        <div class="white-bg tab-content"
+        [ngCustomStyle]="{
+          'overflow':field?.overflow,
+          'min-width.px': field?.minWidth,
+          'max-width.px': field?.maxWidth,
+          'margin-left.px': field?.marginLeft,
+          'margin-top.px': field?.marginTop,
+          'margin-right.px': field?.marginRight,
+          'margin-bottom.px': field?.marginBottom,
+          'margin.px':field?.margin,
+          'padding-left.px': field?.paddingLeft,
+          'padding-top.px': field?.paddingTop,
+          'padding-right.px': field?.paddingRight,
+          'padding-bottom.px': field?.paddingBottom,
+          'padding.px':field?.padding,
+          'display': field?.display,
+          'cursor': field?.cursor,
+          'border': field?.border + ' ',
+          'border-radius': field.borderRadius,
+          'border-color': field?.borderColor + ' ',
+          'border-width.px': field?.borderWidth,
+          'border-style': field?.borderStyle + ' ',
+          'background': field?.background + ' ',
+          'background-color': field?.backgroundcolor + ' ',
+          'background-image': field?.backgroundimage + ' ',
+          'background-size': field?.backgroundsize + ' ',
+          'background-repeat': field?.backgroundrepeat + ' ',
+          'background-attachment': field?.backgroundattachment + ' ',
+          'background-postion': field?.backgroundposition + ' ',
+          'height.px': field.height,
+          'min-height.px': field?.minHeight,
+          'max-height.px': field?.maxHeight,
+          'font-style': field.fontStyle,
+          'font-size.px': field?.fontSize,
+          'color': field?.fontColor,
+          'text-align': field.textAlign,
+          'font-family':field?.fontFamily
+        }"
+        [existingStyles]="field?.style"
+        >
+          <div *ngFor="let cfield of control; let i = index"
+            [class.dnd-item]="true"
+            [ngClass]="cfield.class"
+            [fxFlex]="cfield?.fxFlex"
+            [fxFlex.xs]="cfield.fxFlexXs"
+            [fxFlex.sm]="cfield.fxFlexSm"
+            [fxFlex.md]="cfield.fxFlexMd"
+            [fxFlex.lg]="cfield.fxFlexLg"
+            [fxFlex.xl]="cfield.fxFlexXl"
+            [fxFlex.lt-sm]="cfield.fxFlexLtSm"
+            [fxFlex.lt-md]="cfield.fxFlexLtMd"
+            [fxFlex.lt-lg]="cfield.fxFlexLtLg"
+            [fxFlex.lt-xl]="cfield.fxFlexLtXl"
+            [fxFlex.gt-xs]="cfield.fxFlexGtXs"
+            [fxFlex.gt-sm]="cfield.fxFlexGtSm"
+            [fxFlex.gt-md]="cfield.fxFlexGtMd"
+            [fxFlex.gt-lg]="cfield.fxFlexGtLg"
+
+            [fxFlexOrder]="cfield.fxFlexOrder"
+            [fxFlexOrder.xs]="cfield.fxFlexOrderXs"
+            [fxFlexOrder.sm]="cfield.fxFlexOrderSm"
+            [fxFlexOrder.md]="cfield.fxFlexOrderMd"
+            [fxFlexOrder.lg]="cfield.fxFlexOrderLg"
+            [fxFlexOrder.xl]="cfield.fxFlexOrderXl"
+            [fxFlexOrder.lt-sm]="cfield.fxFlexOrderLtSm"
+            [fxFlexOrder.lt-md]="cfield.fxFlexOrderLtMd"
+            [fxFlexOrder.lt-lg]="cfield.fxFlexOrderLtLg"
+            [fxFlexOrder.lt-xl]="cfield.fxFlexOrderLtXl"
+            [fxFlexOrder.gt-xs]="cfield.fxFlexOrderGtXs"
+            [fxFlexOrder.gt-sm]="cfield.fxFlexOrderGtSm"
+            [fxFlexOrder.gt-md]="cfield.fxFlexOrderGtMd"
+            [fxFlexOrder.gt-lg]="cfield.fxFlexOrderGtLg"
+
+            [fxFlexOffset]="cfield.fxFlexOffset"
+            [fxFlexOffset.xs]="cfield.fxFlexOffsetXs"
+            [fxFlexOffset.sm]="cfield.fxFlexOffsetSm"
+            [fxFlexOffset.md]="cfield.fxFlexOffsetMd"
+            [fxFlexOffset.lg]="cfield.fxFlexOffsetLg"
+            [fxFlexOffset.xl]="cfield.fxFlexOffsetXl"
+            [fxFlexOffset.lt-sm]="cfield.fxFlexOffsetLtSm"
+            [fxFlexOffset.lt-md]="cfield.fxFlexOffsetLtMd"
+            [fxFlexOffset.lt-lg]="cfield.fxFlexOffsetLtLg"
+            [fxFlexOffset.lt-xl]="cfield.fxFlexOffsetLtXl"
+            [fxFlexOffset.gt-xs]="cfield.fxFlexOffsetGtXs"
+            [fxFlexOffset.gt-sm]="cfield.fxFlexOffsetGtSm"
+            [fxFlexOffset.gt-md]="cfield.fxFlexOffsetGtMd"
+            [fxFlexOffset.gt-lg]="cfield.fxFlexOffsetGtLg"
+        
+            [fxFlexAlign]="cfield.fxFlexAlign?cfield.fxFlexAlign:'unset'"
+            [fxFlexAlign.xs]="cfield.fxFlexAlignXs?cfield.fxFlexAlignXs:'unset'"
+            [fxFlexAlign.sm]="cfield.fxFlexAlignSm?cfield.fxFlexAlignSm:'unset'"
+            [fxFlexAlign.md]="cfield.fxFlexAlignMd?cfield.fxFlexAlignMd:'unset'"
+            [fxFlexAlign.lg]="cfield.fxFlexAlignLg?cfield.fxFlexAlignLg:'unset'"
+            [fxFlexAlign.xl]="cfield.fxFlexAlignXl?cfield.fxFlexAlignXl:'unset'"
+            [fxFlexAlign.lt-sm]="cfield.fxFlexAlignLtSm?cfield.fxFlexAlignLtSm:'unset'"
+            [fxFlexAlign.lt-md]="cfield.fxFlexAlignLtMd?cfield.fxFlexAlignLtMd:'unset'"
+            [fxFlexAlign.lt-lg]="cfield.fxFlexAlignLtLg?cfield.fxFlexAlignLtLg:'unset'"
+            [fxFlexAlign.lt-xl]="cfield.fxFlexAlignLtXl?cfield.fxFlexAlignLtXl:'unset'"
+            [fxFlexAlign.gt-xs]="cfield.fxFlexAlignGtXs?cfield.fxFlexAlignGtXs:'unset'"
+            [fxFlexAlign.gt-sm]="cfield.fxFlexAlignGtSm?cfield.fxFlexAlignGtSm:'unset'"
+            [fxFlexAlign.gt-md]="cfield.fxFlexAlignGtMd?cfield.fxFlexAlignGtMd:'unset'"
+            [fxFlexAlign.gt-lg]="cfield.fxFlexAlignGtLg?cfield.fxFlexAlignGtLg:'unset'"
+
+            [fxLayoutGap]="cfield.fxLayoutGap ? cfield.fxLayoutGap : undefined"
+            [fxLayoutGap.xs]="cfield.fxLayoutGapXs ? cfield.fxLayoutGapXs : undefined"
+            [fxLayoutGap.sm]="cfield.fxLayoutGapSm ? cfield.fxLayoutGapSm : undefined"
+            [fxLayoutGap.md]="cfield.fxLayoutGapMd ? cfield.fxLayoutGapMd : undefined"
+            [fxLayoutGap.lg]="cfield.fxLayoutGapLg ? cfield.fxLayoutGapLg : undefined"
+            [fxLayoutGap.xl]="cfield.fxLayoutGapXl ? cfield.fxLayoutGapXl : undefined"
+            [fxLayoutGap.lt-sm]="cfield.fxLayoutGapLtSm ? cfield.fxLayoutGapLtSm : undefined"
+            [fxLayoutGap.lt-md]="cfield.fxLayoutGapLtMd ? cfield.fxLayoutGapLtMd : undefined"
+            [fxLayoutGap.lt-lg]="cfield.fxLayoutGapLtLg ? cfield.fxLayoutGapLtLg : undefined"
+            [fxLayoutGap.lt-xl]="cfield.fxLayoutGapLtXl ? cfield.fxLayoutGapLtXl : undefined"
+            [fxLayoutGap.gt-xs]="cfield.fxLayoutGapGtXs ? cfield.fxLayoutGapGtXs : undefined"
+            [fxLayoutGap.gt-sm]="cfield.fxLayoutGapGtSm ? cfield.fxLayoutGapGtSm : undefined"
+            [fxLayoutGap.gt-md]="cfield.fxLayoutGapGtMd ? cfield.fxLayoutGapGtMd : undefined"
+            [fxLayoutGap.gt-lg]="cfield.fxLayoutGapGtLg ? cfield.fxLayoutGapGtLg : undefined"
+
+            fxGrow="0"
+            [ngStyle]="{
+              'width.px': cfield?.width,
+              'min-width.px': cfield?.minWidth,
+              'max-width.px': cfield?.maxWidth,
+              'width': [ 'grid', 'matTable', 'form'].includes(cfield.type) ? '100%' : cfield?.width
+            }">
+            <!-- <div  *ngIf="cfield.type==='page'" class="rectangle">
+              <div id="pageR" class="draggable-item" appLoadComponent [field]="cfield" [group]="form">
+              </div>
+            </div> -->
+            <div id="simpleR" class="draggable-item" appLoadComponent [field]="cfield" [group]="form" [from]="'preview'" >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

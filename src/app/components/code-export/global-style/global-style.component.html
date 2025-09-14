@@ -1,0 +1,8 @@
+<div fxFlex="65">
+    <h2 mat-dialog-title>Select Global Styles to export</h2>
+    <mat-selection-list #list placeholder="Select Global Styles"  [(ngModel)]="selectedStyle" (selectionChange)="getStyle($event)">
+        <mat-list-option>
+            Global Styles
+        </mat-list-option>
+    </mat-selection-list>
+</div>

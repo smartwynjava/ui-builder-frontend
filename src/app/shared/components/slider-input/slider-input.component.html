@@ -1,0 +1,117 @@
+<form [formGroup]="inputForm">
+    <div fxFlex="100" fxLayoutAlign="start center">
+        <ng-container *ngIf="propertyName == 'size'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-20" max="20" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'transition'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="1000" step="5">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="['textShadowBlur','distance','styles'].includes(propertyName)">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="20" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="['op','textColumnGap','columnRuleWidth'].includes(propertyName)">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="100" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'settingDistance'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="2000" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== 'px' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-300" max="300" step="5">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== '%' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-200" max="200" step="5">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== 'em' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-20" max="20" step="0.3">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== 'rem' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-20" max="20" step="0.3">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== 'vw' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-100" max="100" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'move' && unit== 'vh' ">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-100" max="100" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'scale'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="2" step="0.1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'rotate'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-180" max="180" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'skew'&& unit== 'deg'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-80" max="80" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'skew' && unit== 'rad'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-80" max="80" step="0.3">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'skew' && unit== 'grad'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-80" max="80" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'skew' && unit== 'turn'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-80" max="80" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'skew' && unit== 'px'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="-80" max="80" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="['brightness','contrast','saturate'].includes(propertyName)">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="200" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="['grayscale','invert','sepia'].includes(propertyName)">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="100" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == 'blur'">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="20" step="1">
+            </mat-slider>
+        </ng-container>
+        <ng-container *ngIf="propertyName == ''">
+            <mat-slider fxFlex="50" formControlName="slider" fxLayoutAlign="start" (change)="getSliderRadius()"
+                class="slider" min="0" max="20" step="1">
+            </mat-slider>
+        </ng-container>
+       
+        <app-input-and-unit-select fxFlex="50" [propertyName]="propertyName" formControlName="value">
+        </app-input-and-unit-select>
+    </div>
+</form>

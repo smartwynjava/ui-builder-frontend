@@ -1,0 +1,1121 @@
+<mat-stepper #stepper *ngIf="service.evaluate(field) && from!=='preview'"
+  [color]="field?.color"
+  [disableRipple]="field.disableripple"
+  [labelPosition]="field.labelPosition"
+  [linear]="field.linear"
+  [orientation]="field.orientation"
+  [selected]="field?.selected"
+  [selectedIndex]="field?.selectedIndex"
+  [dir]="field.dir"
+  [hidden]="field.hidden"
+  [title]="field.title? field.title: ''"
+  [dirname]="field.dirname"
+  [autofocus]="field.autofocus"
+  [attr.contenteditable]="field.contenteditable"
+  [tabindex]="field.tabindex"
+  [spellcheck]="field.spellcheck"
+  [translate]="field.translate"
+  [draggable]="field.draggable"
+  [ngCustomStyle]="{
+    'overflow':field.overflow,
+    'height.px':field.height, 'width.px':field.width,
+    'min-height.px': field?.minHeight,
+    'max-height.px': field?.maxHeight,
+        'font-style': field.fontStyle,
+        'font-size.px': field?.fontSize,
+        'color': field?.fontColor,
+        'font-family':field?.fontFamily,
+        'min-width.px':field.minWidth,
+        'max-width.px':field.maxWidth,
+        'margin.px':field?.margin,
+        'margin-left.px': field?.marginLeft,
+        'margin-top.px': field?.marginTop,
+        'margin-right.px': field?.marginRight,
+        'margin-bottom.px': field?.marginBottom,
+        'padding.px':field?.padding,
+        'padding-left.px': field?.paddingLeft,
+        'padding-top.px': field?.paddingTop,
+        'padding-right.px': field?.paddingRight,
+        'padding-bottom.px': field?.paddingBottom,
+        'cursor': field?.cursor,
+        'border': field?.border + ' ',
+        'border-radius': field.borderRadius,
+        'border-color': field?.borderColor + ' ',
+          'border-width.px': field?.borderWidth,
+        'border-style': field?.borderStyle + ' ',
+        'background': field?.background + ' ',
+        'background-color': field?.backgroundcolor + ' ',
+        'background-image': field?.backgroundimage + ' ',
+        'background-size': field?.backgroundsize + ' ',
+        'background-repeat': field?.backgroundrepeat + ' ',
+        'background-attachment': field?.backgroundattachment + ' ',
+        'background-position': field?.backgroundposition + ' '}"
+      [existingStyles]="field?.style"
+      id="draggable1"
+      direction="mixed"
+      [ngClass]="dndClass"
+      [fxLayoutAlign]="fxlayoutalign"
+        [fxLayoutAlign.xs]="fxlayoutalignxs"
+        [fxLayoutAlign.sm]="fxlayoutalignsm"
+        [fxLayoutAlign.md]="fxlayoutalignmd"
+        [fxLayoutAlign.lg]="fxlayoutalignlg"
+        [fxLayoutAlign.xl]="fxlayoutalignxl"
+        [fxLayoutAlign.lt-sm]="fxlayoutalignltsm"
+        [fxLayoutAlign.lt-md]="fxlayoutalignltmd"
+        [fxLayoutAlign.lt-lg]="fxlayoutalignltlg"
+        [fxLayoutAlign.lt-xl]="fxlayoutalignltxl"
+        [fxLayoutAlign.gt-xs]="fxlayoutaligngtxs"
+        [fxLayoutAlign.gt-sm]="fxlayoutaligngtsm"
+        [fxLayoutAlign.gt-md]="fxlayoutaligngtmd"
+        [fxLayoutAlign.gt-lg]="fxlayoutaligngtlg"
+
+        [fxLayout] = "fxlayout"
+        [fxLayout.xs] = "fxlayoutxs"
+        [fxLayout.sm] = "fxlayoutsm"
+        [fxLayout.md] = "fxlayoutmd"
+        [fxLayout.lg] = "fxlayoutlg"
+        [fxLayout.xl] = "fxlayoutxl"
+        [fxLayout.lt-sm] = "fxlayoutltsm"
+        [fxLayout.lt-md] = "fxlayoutltmd"
+        [fxLayout.lt-lg] = "fxlayoutltlg"
+        [fxLayout.lt-xl] = "fxlayoutltxl"
+        [fxLayout.gt-xs] = "fxlayoutgtxs"
+        [fxLayout.gt-sm] = "fxlayoutgtsm"
+        [fxLayout.gt-md] = "fxlayoutgtmd"
+        [fxLayout.gt-lg] = "fxlayoutgtlg"
+
+
+        [fxLayoutGap]="field.fxLayoutGap ? field.fxLayoutGap : undefined"
+        [fxLayoutGap.xs]="field.fxLayoutGapXs ? field.fxLayoutGapXs : undefined"
+        [fxLayoutGap.sm]="field.fxLayoutGapSm ? field.fxLayoutGapSm : undefined"
+        [fxLayoutGap.md]="field.fxLayoutGapMd ? field.fxLayoutGapMd : undefined"
+        [fxLayoutGap.lg]="field.fxLayoutGapLg ? field.fxLayoutGapLg : undefined"
+        [fxLayoutGap.xl]="field.fxLayoutGapXl ? field.fxLayoutGapXl : undefined"
+        [fxLayoutGap.lt-sm]="field.fxLayoutGapLtSm ? field.fxLayoutGapLtSm : undefined"
+        [fxLayoutGap.lt-md]="field.fxLayoutGapLtMd ? field.fxLayoutGapLtMd : undefined"
+        [fxLayoutGap.lt-lg]="field.fxLayoutGapLtLg ? field.fxLayoutGapLtLg : undefined"
+        [fxLayoutGap.lt-xl]="field.fxLayoutGapLtXl ? field.fxLayoutGapLtXl : undefined"
+        [fxLayoutGap.gt-xs]="field.fxLayoutGapGtXs ? field.fxLayoutGapGtXs : undefined"
+        [fxLayoutGap.gt-sm]="field.fxLayoutGapGtSm ? field.fxLayoutGapGtSm : undefined"
+        [fxLayoutGap.gt-md]="field.fxLayoutGapGtMd ? field.fxLayoutGapGtMd : undefined"
+        [fxLayoutGap.gt-lg]="field.fxLayoutGapGtLg ? field.fxLayoutGapGtLg : undefined"
+    >
+    <div
+    *ngFor="let controlField of field.value; let i = index"
+    ngxDraggable
+    [dropZones]="['builder-design']"
+    (click)="selectControl(controlField)"
+    [model]="controlField"
+    [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}"
+    [moves]="false"
+    [ngStyle]="{
+      'width.px': controlField?.width,
+      'min-width.px': controlField?.minWidth,
+      'max-width.px': controlField?.maxWidth,
+      'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField.type) ? '100%' : ''
+          }"
+          >
+      <div
+      id="outerdiv"
+      [ngClass]="{'field-selected': resize[controlField.id]}"
+      class="rectangle"
+      mwlResizable
+      [enableGhostResize]="true"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+          
+        <div [ngClass]="{'resize-handle-top': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-left': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-right': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField.id] }">
+        </div>
+        <div [ngClass]="{'resize-handle-bottom': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField.id] }">
+        </div>
+
+        <mat-step
+        *ngIf="service.evaluate(controlField)"
+        [field]="controlField"
+        [group]="group"
+        class="rectangle"
+        [state]="controlField.state?controlField.state:undefined"
+        (click)="selectControl(controlField)"
+        [optional]="controlField.optional"
+        [editable]="controlField.editable"
+        [active]="controlField.active"
+        [color]="controlField.color"
+        [hasError]="controlField.hasError"
+        [errorMessage]="controlField.errorMessage"
+        [label]="controlField.matStepLabel?'':controlField.label"
+        [stepControl]="controlField.stepControl"
+        [ariaLabel]="controlField.ariaLabel"
+        [ariaLabelledby]="controlField.ariaLabelledby"
+        [dir]="controlField.dir"
+        [hidden]="controlField.hidden"
+        [title]="controlField.title? controlField.title: ''"
+        [dirname]="controlField.dirname"
+        [autofocus]="controlField.autofocus"
+        [attr.contenteditable]="controlField.contenteditable"
+        [tabindex]="controlField.tabindex"
+        [spellcheck]="controlField.spellcheck"
+        [translate]="controlField.translate"
+        [draggable]="controlField.draggable"
+        [ngCustomStyle]="customStyle" [ngClass]="controlField.class" [existingStyles]="controlField?.style"
+        
+        >
+          <!--with content-->
+          <ng-template matStepContent *ngIf="controlField.matStepContent">
+            <div id="ng1" (click)="selectControl(controlField)">
+            <div
+            ngxDroppable="builder-design"
+            [model]="controlField.value"
+            (drop)="onDrop($event)"
+            direction="mixed"
+            [ngClass]="{'dnd-container-no-space':preview,'rectangle-step':preview}"
+
+            >
+            <div
+            *ngFor="let controlField1 of controlField.value; let i = index"
+            ngxDraggable
+            [dropZones]="['builder-design']"
+                [model]="controlField1"
+                (click)="selectControl(controlField1)"
+                [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField1.id]}"
+                fxGrow="0"
+                [moves]="from!=='preview'"
+                [fxFlex]="controlField1?.fxFlex"
+                [fxFlex.xs]="controlField1?.fxFlexXs"
+                [fxFlex.sm]="controlField1?.fxFlexSm"
+                [fxFlex.md]="controlField1?.fxFlexMd"
+                [fxFlex.lg]="controlField1?.fxFlexLg"
+                [fxFlex.xl]="controlField1?.fxFlexXl"
+                [fxFlex.lt-sm]="controlField1?.fxFlexLtSm"
+                [fxFlex.lt-md]="controlField1?.fxFlexLtMd"
+                [fxFlex.lt-lg]="controlField1?.fxFlexLtLg"
+                [fxFlex.lt-xl]="controlField1?.fxFlexLtXl"
+                [fxFlex.gt-xs]="controlField1?.fxFlexGtXs"
+                [fxFlex.gt-sm]="controlField1?.fxFlexGtSm"
+                [fxFlex.gt-md]="controlField1?.fxFlexGtMd"
+                [fxFlex.gt-lg]="controlField1?.fxFlexGtLg"
+          
+                [fxFlexOrder]="controlField1?.fxFlexOrder"
+                [fxFlexOrder.xs]="controlField1?.fxFlexOrderXs"
+                [fxFlexOrder.sm]="controlField1?.fxFlexOrderSm"
+                [fxFlexOrder.md]="controlField1?.fxFlexOrderMd"
+                [fxFlexOrder.lg]="controlField1?.fxFlexOrderLg"
+                [fxFlexOrder.xl]="controlField1?.fxFlexOrderXl"
+                [fxFlexOrder.lt-sm]="controlField1?.fxFlexOrderLtSm"
+                [fxFlexOrder.lt-md]="controlField1?.fxFlexOrderLtMd"
+                [fxFlexOrder.lt-lg]="controlField1?.fxFlexOrderLtLg"
+                [fxFlexOrder.lt-xl]="controlField1?.fxFlexOrderLtXl"
+                [fxFlexOrder.gt-xs]="controlField1?.fxFlexOrderGtXs"
+                [fxFlexOrder.gt-sm]="controlField1?.fxFlexOrderGtSm"
+                [fxFlexOrder.gt-md]="controlField1?.fxFlexOrderGtMd"
+                [fxFlexOrder.gt-lg]="controlField1?.fxFlexOrderGtLg"
+          
+                [fxFlexOffset]="controlField1?.fxFlexOffset"
+                [fxFlexOffset.xs]="controlField1?.fxFlexOffsetXs"
+                [fxFlexOffset.sm]="controlField1?.fxFlexOffsetSm"
+                [fxFlexOffset.md]="controlField1?.fxFlexOffsetMd"
+                [fxFlexOffset.lg]="controlField1?.fxFlexOffsetLg"
+                [fxFlexOffset.xl]="controlField1?.fxFlexOffsetXl"
+                [fxFlexOffset.lt-sm]="controlField1?.fxFlexOffsetLtSm"
+                [fxFlexOffset.lt-md]="controlField1?.fxFlexOffsetLtMd"
+                [fxFlexOffset.lt-lg]="controlField1?.fxFlexOffsetLtLg"
+                [fxFlexOffset.lt-xl]="controlField1?.fxFlexOffsetLtXl"
+                [fxFlexOffset.gt-xs]="controlField1?.fxFlexOffsetGtXs"
+                [fxFlexOffset.gt-sm]="controlField1?.fxFlexOffsetGtSm"
+                [fxFlexOffset.gt-md]="controlField1?.fxFlexOffsetGtMd"
+                [fxFlexOffset.gt-lg]="controlField1?.fxFlexOffsetGtLg"
+          
+                [fxFlexAlign]="controlField1?.fxFlexAlign"
+                [fxFlexAlign.xs]="controlField1?.fxFlexAlignXs"
+                [fxFlexAlign.sm]="controlField1?.fxFlexAlignSm"
+                [fxFlexAlign.md]="controlField1?.fxFlexAlignMd"
+                [fxFlexAlign.lg]="controlField1?.fxFlexAlignLg"
+                [fxFlexAlign.xl]="controlField1?.fxFlexAlignXl"
+                [fxFlexAlign.lt-sm]="controlField1?.fxFlexAlignLtSm"
+                [fxFlexAlign.lt-md]="controlField1?.fxFlexAlignLtMd"
+                [fxFlexAlign.lt-lg]="controlField1?.fxFlexAlignLtLg"
+                [fxFlexAlign.lt-xl]="controlField1?.fxFlexAlignLtXl"
+                [fxFlexAlign.gt-xs]="controlField1?.fxFlexAlignGtXs"
+                [fxFlexAlign.gt-sm]="controlField1?.fxFlexAlignGtSm"
+                [fxFlexAlign.gt-md]="controlField1?.fxFlexAlignGtMd"
+                [fxFlexAlign.gt-lg]="controlField1?.fxFlexAlignGtLg"
+
+                [ngStyle]="{
+                  'width.px': controlField1?.width,
+                  'min-width.px': controlField1?.minWidth,
+                  'max-width.px': controlField1?.maxWidth,
+                  'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField1.type) ? '100%' : ''
+                }"
+                >
+                <div 
+                [ngClass]="{'field-selected': (resize[controlField1.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')}"
+                mwlResizable
+                [enableGhostResize]="(selectedControl[controlField1.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')"
+                (resizeEnd)="onResizeEnd($event, controlField1)"
+                >
+                  <div
+                  [ngClass]="{'resize-handle-top': resize[controlField1.id]}"
+                  mwlResizeHandle
+                  [resizeEdges]="{top: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-left': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{left: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-right': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{right: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{bottom: resize[controlField1.id]}"
+                  ></div>
+          
+          
+          
+                  <div class="draggable-item" appLoadComponent [field]="controlField1" [group]="group" [from]="from">
+                  </div>
+                  
+                  
+                  <div class="edit"  *ngIf="selectedControl[controlField1.id] && from!=='preview'">
+                    <a href="javascript:;" (click)="delete(controlField1);resetItems()">
+                      <i class="fa fa-trash fa-lg btn legendDel"></i>
+                    </a>
+                  </div>
+          
+                </div>
+              </div>
+            </div>
+            <div class="edit-step" *ngIf="from !== 'preview'">
+              <a href="javascript:;" (click)="delete(controlField)">
+                <i class="fa fa-trash fa-lg btn legendDel"></i>
+              </a>
+            </div>
+            <!-- <div>
+              <button mat-button matStepperPrevious *ngIf="controlField.matStepperPrevious!==''">{{controlField.matStepperPrevious}}</button>
+              <button mat-button matStepperNext *ngIf="controlField.matStepperNext!==''">{{controlField.matStepperNext}}</button>
+            </div> -->
+            </div>
+          </ng-template>
+          <!--without content-->
+          <div id="step1" 
+          [ngClass]="{'rectangle-step':preview}"
+          (click)="selectControl(controlField)" 
+          *ngIf="!controlField.matStepContent"
+          >
+          <div class="edit-step" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="delete(controlField)">
+              <i class="fa fa-trash fa-lg btn legendDel"></i>
+            </a>
+          </div>
+          
+          <div id="wrappthis1"
+          *ngIf="controlField.matStepContent===false"
+          ngxDroppable="builder-design"
+          [model]="controlField.value"
+          (drop)="onDrop($event)"
+          direction="mixed"
+          [ngClass]="{'dnd-container-no-space':preview}"
+      
+          [ngCustomStyle]="{
+            'overflow':controlField.overflow,
+            'height.px':controlField.height, 'width.px':controlField.width,
+            'min-height.px': controlField?.minHeight,
+            'max-height.px': controlField?.maxHeight,
+                'font-style': controlField.fontStyle,
+                'font-size.px': controlField?.fontSize,
+                'color': controlField?.fontColor,
+                'font-family':controlField?.fontFamily,
+                'min-width.px':controlField.minWidth,
+                'max-width.px':controlField.maxWidth,
+                'margin.px':controlField?.margin,
+                'margin-left.px': controlField?.marginLeft,
+                'margin-top.px': controlField?.marginTop,
+                'margin-right.px': controlField?.marginRight,
+                'margin-bottom.px': controlField?.marginBottom,
+                'padding.px':controlField?.padding,
+                'padding-left.px': controlField?.paddingLeft,
+                'padding-top.px': controlField?.paddingTop,
+                'padding-right.px': controlField?.paddingRight,
+                'padding-bottom.px': controlField?.paddingBottom,
+                'cursor': controlField?.cursor,
+                'border': controlField?.border + ' ',
+                'border-radius': controlField.borderRadius,
+                'border-color': controlField?.borderColor + ' ',
+                  'border-width.px': controlField?.borderWidth,
+                'border-style': controlField?.borderStyle + ' ',
+                'background': controlField?.background + ' ',
+                'background-color': controlField?.backgroundcolor + ' ',
+                'background-image': controlField?.backgroundimage + ' ',
+                'background-size': controlField?.backgroundsize + ' ',
+                'background-repeat': controlField?.backgroundrepeat + ' ',
+                'background-attachment': controlField?.backgroundattachment + ' ',
+                'background-position': controlField?.backgroundposition + ' '}"
+              [existingStyles]="controlField?.style"
+          >
+          <div
+          *ngFor="let controlField1 of controlField.value; let i = index"
+          ngxDraggable
+          [dropZones]="['builder-design']"
+              [model]="controlField1"
+              (click)="selectControl(controlField1)"
+              [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField1.id]}"
+              fxGrow="0"
+              [moves]="from!=='preview'"
+
+              [fxFlex]="controlField1?.fxFlex"
+              [fxFlex.xs]="controlField1?.fxFlexXs"
+              [fxFlex.sm]="controlField1?.fxFlexSm"
+              [fxFlex.md]="controlField1?.fxFlexMd"
+              [fxFlex.lg]="controlField1?.fxFlexLg"
+              [fxFlex.xl]="controlField1?.fxFlexXl"
+              [fxFlex.lt-sm]="controlField1?.fxFlexLtSm"
+              [fxFlex.lt-md]="controlField1?.fxFlexLtMd"
+              [fxFlex.lt-lg]="controlField1?.fxFlexLtLg"
+              [fxFlex.lt-xl]="controlField1?.fxFlexLtXl"
+              [fxFlex.gt-xs]="controlField1?.fxFlexGtXs"
+              [fxFlex.gt-sm]="controlField1?.fxFlexGtSm"
+              [fxFlex.gt-md]="controlField1?.fxFlexGtMd"
+              [fxFlex.gt-lg]="controlField1?.fxFlexGtLg"
+        
+              [fxFlexOrder]="controlField1?.fxFlexOrder"
+              [fxFlexOrder.xs]="controlField1?.fxFlexOrderXs"
+              [fxFlexOrder.sm]="controlField1?.fxFlexOrderSm"
+              [fxFlexOrder.md]="controlField1?.fxFlexOrderMd"
+              [fxFlexOrder.lg]="controlField1?.fxFlexOrderLg"
+              [fxFlexOrder.xl]="controlField1?.fxFlexOrderXl"
+              [fxFlexOrder.lt-sm]="controlField1?.fxFlexOrderLtSm"
+              [fxFlexOrder.lt-md]="controlField1?.fxFlexOrderLtMd"
+              [fxFlexOrder.lt-lg]="controlField1?.fxFlexOrderLtLg"
+              [fxFlexOrder.lt-xl]="controlField1?.fxFlexOrderLtXl"
+              [fxFlexOrder.gt-xs]="controlField1?.fxFlexOrderGtXs"
+              [fxFlexOrder.gt-sm]="controlField1?.fxFlexOrderGtSm"
+              [fxFlexOrder.gt-md]="controlField1?.fxFlexOrderGtMd"
+              [fxFlexOrder.gt-lg]="controlField1?.fxFlexOrderGtLg"
+        
+              [fxFlexOffset]="controlField1?.fxFlexOffset"
+              [fxFlexOffset.xs]="controlField1?.fxFlexOffsetXs"
+              [fxFlexOffset.sm]="controlField1?.fxFlexOffsetSm"
+              [fxFlexOffset.md]="controlField1?.fxFlexOffsetMd"
+              [fxFlexOffset.lg]="controlField1?.fxFlexOffsetLg"
+              [fxFlexOffset.xl]="controlField1?.fxFlexOffsetXl"
+              [fxFlexOffset.lt-sm]="controlField1?.fxFlexOffsetLtSm"
+              [fxFlexOffset.lt-md]="controlField1?.fxFlexOffsetLtMd"
+              [fxFlexOffset.lt-lg]="controlField1?.fxFlexOffsetLtLg"
+              [fxFlexOffset.lt-xl]="controlField1?.fxFlexOffsetLtXl"
+              [fxFlexOffset.gt-xs]="controlField1?.fxFlexOffsetGtXs"
+              [fxFlexOffset.gt-sm]="controlField1?.fxFlexOffsetGtSm"
+              [fxFlexOffset.gt-md]="controlField1?.fxFlexOffsetGtMd"
+              [fxFlexOffset.gt-lg]="controlField1?.fxFlexOffsetGtLg"
+        
+              [fxFlexAlign]="controlField1?.fxFlexAlign"
+              [fxFlexAlign.xs]="controlField1?.fxFlexAlignXs"
+              [fxFlexAlign.sm]="controlField1?.fxFlexAlignSm"
+              [fxFlexAlign.md]="controlField1?.fxFlexAlignMd"
+              [fxFlexAlign.lg]="controlField1?.fxFlexAlignLg"
+              [fxFlexAlign.xl]="controlField1?.fxFlexAlignXl"
+              [fxFlexAlign.lt-sm]="controlField1?.fxFlexAlignLtSm"
+              [fxFlexAlign.lt-md]="controlField1?.fxFlexAlignLtMd"
+              [fxFlexAlign.lt-lg]="controlField1?.fxFlexAlignLtLg"
+              [fxFlexAlign.lt-xl]="controlField1?.fxFlexAlignLtXl"
+              [fxFlexAlign.gt-xs]="controlField1?.fxFlexAlignGtXs"
+              [fxFlexAlign.gt-sm]="controlField1?.fxFlexAlignGtSm"
+              [fxFlexAlign.gt-md]="controlField1?.fxFlexAlignGtMd"
+              [fxFlexAlign.gt-lg]="controlField1?.fxFlexAlignGtLg"
+
+              [ngStyle]="{
+                'width.px': controlField1?.width,
+                'min-width.px': controlField1?.minWidth,
+                'max-width.px': controlField1?.maxWidth,
+                'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField1.type) ? '100%' : ''
+              }"
+              >
+              <div 
+                [ngClass]="{'field-selected': (resize[controlField1.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')}"
+                mwlResizable
+                [enableGhostResize]="(selectedControl[controlField1.id] && container(controlField1) && from!=='preview') || (!selectedControl[controlField1.id] && container(controlField1) && from!=='preview')  || (selectedControl[controlField1.id] && from!=='preview')"
+                (resizeEnd)="onResizeEnd($event, controlField1)"
+                >
+                  <div
+                  [ngClass]="{'resize-handle-top': resize[controlField1.id]}"
+                  mwlResizeHandle
+                  [resizeEdges]="{top: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-left': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{left: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-right': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{right: resize[controlField1.id]}"
+                  ></div>
+                  <div
+                  [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}"
+                    mwlResizeHandle
+                    [resizeEdges]="{bottom: resize[controlField1.id]}"
+                  ></div>
+          
+          
+          
+                  <div class="draggable-item" appLoadComponent [field]="controlField1" [group]="group" [from]="from">
+                  </div>
+                  
+                  
+                  <div class="edit"  *ngIf="selectedControl[controlField1.id] && from!=='preview'">
+                    <a href="javascript:;" (click)="delete(controlField1)">
+                      <i class="fa fa-trash fa-lg btn legendDel"></i>
+                    </a>
+                  </div>
+          
+                </div>
+            </div>
+            
+          </div>
+          <!-- <div *ngIf="controlField.matStepContent===false">
+            <button mat-button matStepperPrevious *ngIf="controlField.matStepperPrevious!==''">{{controlField.matStepperPrevious}}</button>
+            <button mat-button matStepperNext *ngIf="controlField.matStepperNext!==''">{{controlField.matStepperNext}}</button>
+          </div>
+          -->
+          </div>
+        <ng-template matStepLabel *ngIf="controlField.matStepLabel">{{controlField.label}}</ng-template>        
+        </mat-step>
+        <ng-template [matStepperIcon]="controlField.state" id="template" *ngIf="controlField.iconIconStep|| controlField.fontSetIconStep ||controlField.svgIconIconStep">
+          <app-form-field-icon  [field]="getObject(controlField)"></app-form-field-icon>
+        </ng-template>
+        <div class="edit" *ngIf="from !== 'preview'">
+          <a href="javascript:;" (click)="delete(controlField)">
+            <i class="fa fa-trash fa-lg"></i>
+          </a>
+        </div>
+      </div>
+      
+    </div>
+    
+    
+  </mat-stepper>
+<mat-stepper #stepper *ngIf="service.evaluate(field) && from==='preview'"
+[color]="field?.color"
+[disableRipple]="field.disableripple"
+[labelPosition]="field.labelPosition"
+[linear]="field.linear"
+[orientation]="field.orientation"
+[selected]="field?.selected"
+[selectedIndex]="field?.selectedIndex"
+[dir]="field.dir"
+[hidden]="field.hidden"
+[title]="field.title? field.title: ''"
+[dirname]="field.dirname"
+[autofocus]="field.autofocus"
+[attr.contenteditable]="field.contenteditable"
+[tabindex]="field.tabindex"
+[spellcheck]="field.spellcheck"
+[translate]="field.translate"
+[draggable]="field.draggable"
+[ngCustomStyle]="{
+  'overflow':field.overflow,
+  'height.px':field.height, 'width.px':field.width,
+  'min-height.px': field?.minHeight,
+  'max-height.px': field?.maxHeight,
+      'font-style': field.fontStyle,
+      'font-size.px': field?.fontSize,
+      'color': field?.fontColor,
+      'font-family':field?.fontFamily,
+      'min-width.px':field.minWidth,
+      'max-width.px':field.maxWidth,
+      'margin.px':field?.margin,
+      'margin-left.px': field?.marginLeft,
+      'margin-top.px': field?.marginTop,
+      'margin-right.px': field?.marginRight,
+      'margin-bottom.px': field?.marginBottom,
+      'padding.px':field?.padding,
+      'padding-left.px': field?.paddingLeft,
+      'padding-top.px': field?.paddingTop,
+      'padding-right.px': field?.paddingRight,
+      'padding-bottom.px': field?.paddingBottom,
+      'cursor': field?.cursor,
+      'border': field?.border + ' ',
+      'border-radius': field.borderRadius,
+      'border-color': field?.borderColor + ' ',
+        'border-width.px': field?.borderWidth,
+      'border-style': field?.borderStyle + ' ',
+      'background': field?.background + ' ',
+      'background-color': field?.backgroundcolor + ' ',
+      'background-image': field?.backgroundimage + ' ',
+      'background-size': field?.backgroundsize + ' ',
+      'background-repeat': field?.backgroundrepeat + ' ',
+      'background-attachment': field?.backgroundattachment + ' ',
+      'background-position': field?.backgroundposition + ' '}"
+    [existingStyles]="field?.style"
+    id="draggable1"
+    ngxDroppable="builder-design"
+    direction="mixed"
+    [ngClass]="dndClass"
+    [fxLayoutAlign]="fxlayoutalign"
+      [fxLayoutAlign.xs]="fxlayoutalignxs"
+      [fxLayoutAlign.sm]="fxlayoutalignsm"
+      [fxLayoutAlign.md]="fxlayoutalignmd"
+      [fxLayoutAlign.lg]="fxlayoutalignlg"
+      [fxLayoutAlign.xl]="fxlayoutalignxl"
+      [fxLayoutAlign.lt-sm]="fxlayoutalignltsm"
+      [fxLayoutAlign.lt-md]="fxlayoutalignltmd"
+      [fxLayoutAlign.lt-lg]="fxlayoutalignltlg"
+      [fxLayoutAlign.lt-xl]="fxlayoutalignltxl"
+      [fxLayoutAlign.gt-xs]="fxlayoutaligngtxs"
+      [fxLayoutAlign.gt-sm]="fxlayoutaligngtsm"
+      [fxLayoutAlign.gt-md]="fxlayoutaligngtmd"
+      [fxLayoutAlign.gt-lg]="fxlayoutaligngtlg"
+
+      [fxLayout] = "fxlayout"
+      [fxLayout.xs] = "fxlayoutxs"
+      [fxLayout.sm] = "fxlayoutsm"
+      [fxLayout.md] = "fxlayoutmd"
+      [fxLayout.lg] = "fxlayoutlg"
+      [fxLayout.xl] = "fxlayoutxl"
+      [fxLayout.lt-sm] = "fxlayoutltsm"
+      [fxLayout.lt-md] = "fxlayoutltmd"
+      [fxLayout.lt-lg] = "fxlayoutltlg"
+      [fxLayout.lt-xl] = "fxlayoutltxl"
+      [fxLayout.gt-xs] = "fxlayoutgtxs"
+      [fxLayout.gt-sm] = "fxlayoutgtsm"
+      [fxLayout.gt-md] = "fxlayoutgtmd"
+      [fxLayout.gt-lg] = "fxlayoutgtlg"
+
+
+      [fxLayoutGap]="field.fxLayoutGap ? field.fxLayoutGap : undefined"
+      [fxLayoutGap.xs]="field.fxLayoutGapXs ? field.fxLayoutGapXs : undefined"
+      [fxLayoutGap.sm]="field.fxLayoutGapSm ? field.fxLayoutGapSm : undefined"
+      [fxLayoutGap.md]="field.fxLayoutGapMd ? field.fxLayoutGapMd : undefined"
+      [fxLayoutGap.lg]="field.fxLayoutGapLg ? field.fxLayoutGapLg : undefined"
+      [fxLayoutGap.xl]="field.fxLayoutGapXl ? field.fxLayoutGapXl : undefined"
+      [fxLayoutGap.lt-sm]="field.fxLayoutGapLtSm ? field.fxLayoutGapLtSm : undefined"
+      [fxLayoutGap.lt-md]="field.fxLayoutGapLtMd ? field.fxLayoutGapLtMd : undefined"
+      [fxLayoutGap.lt-lg]="field.fxLayoutGapLtLg ? field.fxLayoutGapLtLg : undefined"
+      [fxLayoutGap.lt-xl]="field.fxLayoutGapLtXl ? field.fxLayoutGapLtXl : undefined"
+      [fxLayoutGap.gt-xs]="field.fxLayoutGapGtXs ? field.fxLayoutGapGtXs : undefined"
+      [fxLayoutGap.gt-sm]="field.fxLayoutGapGtSm ? field.fxLayoutGapGtSm : undefined"
+      [fxLayoutGap.gt-md]="field.fxLayoutGapGtMd ? field.fxLayoutGapGtMd : undefined"
+      [fxLayoutGap.gt-lg]="field.fxLayoutGapGtLg ? field.fxLayoutGapGtLg : undefined"
+  >
+  <div
+  *ngFor="let controlField of field.value; let i = index"
+  ngxDraggable
+  [dropZones]="['builder-design']"
+  (click)="selectControl(controlField)"
+  [model]="controlField"
+  [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField.id]}"
+  [moves]="false"
+  [ngStyle]="{
+    'width.px': controlField?.width,
+    'min-width.px': controlField?.minWidth,
+          'max-width.px': controlField?.maxWidth,
+          'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField.type) ? '100%' : ''
+        }"
+        >
+    <div
+    id="outerdiv"
+    [ngClass]="{'field-selected': resize[controlField.id]}"
+    class="rectangle"
+    mwlResizable
+    [enableGhostResize]="true"
+    (resizeEnd)="onResizeEnd($event, controlField)"
+    >
+        
+      <div [ngClass]="{'resize-handle-top': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-left': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-right': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField.id] }">
+      </div>
+      <div [ngClass]="{'resize-handle-bottom': resize[controlField.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField.id] }">
+      </div>
+
+      <mat-step 
+      *ngIf="service.evaluate(controlField)"
+      [field]="controlField"
+      [group]="group"
+      class="rectangle"
+      [state]="controlField.state?controlField.state:undefined"
+      (click)="selectControl(controlField)"
+      [optional]="controlField.optional"
+      [editable]="controlField.editable"
+      [active]="controlField.active"
+      [color]="controlField.color"
+      [hasError]="controlField.hasError"
+      [errorMessage]="controlField.errorMessage"
+      [label]="controlField.matStepLabel?'':controlField.label"
+      [stepControl]="controlField.stepControl"
+      [ariaLabel]="controlField.ariaLabel"
+      [ariaLabelledby]="controlField.ariaLabelledby"
+      [dir]="controlField.dir"
+      [hidden]="controlField.hidden"
+      [title]="controlField.title? controlField.title: ''"
+      [dirname]="controlField.dirname"
+      [autofocus]="controlField.autofocus"
+      [attr.contenteditable]="controlField.contenteditable"
+      [tabindex]="controlField.tabindex"
+      [spellcheck]="controlField.spellcheck"
+      [translate]="controlField.translate"
+      [draggable]="controlField.draggable"
+      [ngCustomStyle]="customStyle" [ngClass]="controlField.class" [existingStyles]="controlField?.style"
+      
+      >
+        <!--with content-->
+        <ng-template matStepContent *ngIf="controlField.matStepContent">
+          <div id="ng1" (click)="selectControl(controlField)">
+          <div
+          ngxDroppable="builder-design"
+          [model]="controlField.value"
+          (drop)="onDrop($event)"
+          direction="mixed"
+          [ngClass]="{'dnd-container-no-space':preview,'rectangle-step':preview}"
+
+          >
+          <div
+          *ngFor="let controlField1 of controlField.value; let i = index"
+          ngxDraggable
+          [dropZones]="['builder-design']"
+              [model]="controlField1"
+              (click)="selectControl(controlField1)"
+              [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField1.id]}"
+              fxGrow="0"
+              [moves]="from!=='preview'"
+              [fxFlex]="controlField1?.fxFlex"
+              [fxFlex.xs]="controlField1?.fxFlexXs"
+              [fxFlex.sm]="controlField1?.fxFlexSm"
+              [fxFlex.md]="controlField1?.fxFlexMd"
+              [fxFlex.lg]="controlField1?.fxFlexLg"
+              [fxFlex.xl]="controlField1?.fxFlexXl"
+              [fxFlex.lt-sm]="controlField1?.fxFlexLtSm"
+              [fxFlex.lt-md]="controlField1?.fxFlexLtMd"
+              [fxFlex.lt-lg]="controlField1?.fxFlexLtLg"
+              [fxFlex.lt-xl]="controlField1?.fxFlexLtXl"
+              [fxFlex.gt-xs]="controlField1?.fxFlexGtXs"
+              [fxFlex.gt-sm]="controlField1?.fxFlexGtSm"
+              [fxFlex.gt-md]="controlField1?.fxFlexGtMd"
+              [fxFlex.gt-lg]="controlField1?.fxFlexGtLg"
+        
+              [fxFlexOrder]="controlField1?.fxFlexOrder"
+              [fxFlexOrder.xs]="controlField1?.fxFlexOrderXs"
+              [fxFlexOrder.sm]="controlField1?.fxFlexOrderSm"
+              [fxFlexOrder.md]="controlField1?.fxFlexOrderMd"
+              [fxFlexOrder.lg]="controlField1?.fxFlexOrderLg"
+              [fxFlexOrder.xl]="controlField1?.fxFlexOrderXl"
+              [fxFlexOrder.lt-sm]="controlField1?.fxFlexOrderLtSm"
+              [fxFlexOrder.lt-md]="controlField1?.fxFlexOrderLtMd"
+              [fxFlexOrder.lt-lg]="controlField1?.fxFlexOrderLtLg"
+              [fxFlexOrder.lt-xl]="controlField1?.fxFlexOrderLtXl"
+              [fxFlexOrder.gt-xs]="controlField1?.fxFlexOrderGtXs"
+              [fxFlexOrder.gt-sm]="controlField1?.fxFlexOrderGtSm"
+              [fxFlexOrder.gt-md]="controlField1?.fxFlexOrderGtMd"
+              [fxFlexOrder.gt-lg]="controlField1?.fxFlexOrderGtLg"
+        
+              [fxFlexOffset]="controlField1?.fxFlexOffset"
+              [fxFlexOffset.xs]="controlField1?.fxFlexOffsetXs"
+              [fxFlexOffset.sm]="controlField1?.fxFlexOffsetSm"
+              [fxFlexOffset.md]="controlField1?.fxFlexOffsetMd"
+              [fxFlexOffset.lg]="controlField1?.fxFlexOffsetLg"
+              [fxFlexOffset.xl]="controlField1?.fxFlexOffsetXl"
+              [fxFlexOffset.lt-sm]="controlField1?.fxFlexOffsetLtSm"
+              [fxFlexOffset.lt-md]="controlField1?.fxFlexOffsetLtMd"
+              [fxFlexOffset.lt-lg]="controlField1?.fxFlexOffsetLtLg"
+              [fxFlexOffset.lt-xl]="controlField1?.fxFlexOffsetLtXl"
+              [fxFlexOffset.gt-xs]="controlField1?.fxFlexOffsetGtXs"
+              [fxFlexOffset.gt-sm]="controlField1?.fxFlexOffsetGtSm"
+              [fxFlexOffset.gt-md]="controlField1?.fxFlexOffsetGtMd"
+              [fxFlexOffset.gt-lg]="controlField1?.fxFlexOffsetGtLg"
+        
+              [fxFlexAlign]="controlField1?.fxFlexAlign"
+              [fxFlexAlign.xs]="controlField1?.fxFlexAlignXs"
+              [fxFlexAlign.sm]="controlField1?.fxFlexAlignSm"
+              [fxFlexAlign.md]="controlField1?.fxFlexAlignMd"
+              [fxFlexAlign.lg]="controlField1?.fxFlexAlignLg"
+              [fxFlexAlign.xl]="controlField1?.fxFlexAlignXl"
+              [fxFlexAlign.lt-sm]="controlField1?.fxFlexAlignLtSm"
+              [fxFlexAlign.lt-md]="controlField1?.fxFlexAlignLtMd"
+              [fxFlexAlign.lt-lg]="controlField1?.fxFlexAlignLtLg"
+              [fxFlexAlign.lt-xl]="controlField1?.fxFlexAlignLtXl"
+              [fxFlexAlign.gt-xs]="controlField1?.fxFlexAlignGtXs"
+              [fxFlexAlign.gt-sm]="controlField1?.fxFlexAlignGtSm"
+              [fxFlexAlign.gt-md]="controlField1?.fxFlexAlignGtMd"
+              [fxFlexAlign.gt-lg]="controlField1?.fxFlexAlignGtLg"
+
+              [ngStyle]="{
+                'width.px': controlField1?.width,
+                'min-width.px': controlField1?.minWidth,
+                'max-width.px': controlField1?.maxWidth,
+                'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField1.type) ? '100%' : ''
+              }"
+              >
+              <div *ngIf="from!=='preview' && container(controlField1)"
+              [ngClass]="{'field-selected': resize[controlField1.id]}"
+              class="rectangle"
+              mwlResizable
+              [enableGhostResize]="true"
+              (resizeEnd)="onResizeEnd($event, controlField1)"
+              >
+              <!-- [resizeEdges]="{ top: true, left: true, right: true, bottom: true }" -->
+            
+              <div [ngClass]="{'resize-handle-top': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-left': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-right': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField1.id] }">
+              </div>
+
+              <div 
+                appLoadComponent
+                [field]="controlField1"
+                [group]="group"
+                [from]="from"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+            <div *ngIf="from!=='preview' && selectedControl[controlField1.id] && !container(controlField1)"
+              [ngClass]="{'field-selected': resize[controlField1.id]}"
+              class="rectangle"
+              mwlResizable
+              [enableGhostResize]="true"
+              (resizeEnd)="onResizeEnd($event, controlField1)"
+              >
+              <!-- [resizeEdges]="{ top: true, left: true, right: true, bottom: true }" -->
+            
+              <div [ngClass]="{'resize-handle-top': resize[controlField1?.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-left': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-right': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField1.id] }">
+              </div>
+
+              <div 
+                appLoadComponent
+                [field]="controlField1"
+                [group]="group"
+                [from]="from"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+            <div *ngIf="from==='preview'"
+              >
+              <div 
+                appLoadComponent
+                [from]="from"
+                [field]="controlField1"
+                [group]="group"
+                class="draggable-item" >
+                <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+              </div>
+              <div class="edit" *ngIf="from !== 'preview'">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg"></i>
+                </a>
+              
+              </div>
+            </div>
+            <div *ngIf="from!=='preview' && !selectedControl[controlField1.id] && !container(controlField1)">
+              <div 
+                appLoadComponent
+                [from]="from"
+                [field]="controlField1"
+                [group]="group"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="edit-step" *ngIf="from !== 'preview'">
+            <a href="javascript:;" (click)="delete(controlField)">
+              <i class="fa fa-trash fa-lg btn legendDel"></i>
+            </a>
+          </div>
+          <!-- <div>
+            <button mat-button matStepperPrevious *ngIf="controlField.matStepperPrevious!==''">{{controlField.matStepperPrevious}}</button>
+            <button mat-button matStepperNext *ngIf="controlField.matStepperNext!==''">{{controlField.matStepperNext}}</button>
+          </div> -->
+          </div>
+        </ng-template>
+        <!--without content-->
+        <div id="step1" 
+        [ngClass]="{'rectangle-step':preview}"
+        (click)="selectControl(controlField)" 
+        *ngIf="!controlField.matStepContent"
+        >
+        <div class="edit-step" *ngIf="from !== 'preview'">
+          <a href="javascript:;" (click)="delete(controlField)">
+            <i class="fa fa-trash fa-lg btn legendDel"></i>
+          </a>
+        </div>
+        
+        <div id="wrappthis1"
+        *ngIf="controlField.matStepContent===false"
+        ngxDroppable="builder-design"
+        [model]="controlField.value"
+        (drop)="onDrop($event)"
+        direction="mixed"
+        [ngClass]="{'dnd-container-no-space':preview}"
+    
+        [ngCustomStyle]="{
+          'overflow':controlField.overflow,
+          'height.px':controlField.height, 'width.px':controlField.width,
+          'min-height.px': controlField?.minHeight,
+          'max-height.px': controlField?.maxHeight,
+              'font-style': controlField.fontStyle,
+              'font-size.px': controlField?.fontSize,
+              'color': controlField?.fontColor,
+              'font-family':controlField?.fontFamily,
+              'min-width.px':controlField.minWidth,
+              'max-width.px':controlField.maxWidth,
+              'margin.px':controlField?.margin,
+              'margin-left.px': controlField?.marginLeft,
+              'margin-top.px': controlField?.marginTop,
+              'margin-right.px': controlField?.marginRight,
+              'margin-bottom.px': controlField?.marginBottom,
+              'padding.px':controlField?.padding,
+              'padding-left.px': controlField?.paddingLeft,
+              'padding-top.px': controlField?.paddingTop,
+              'padding-right.px': controlField?.paddingRight,
+              'padding-bottom.px': controlField?.paddingBottom,
+              'cursor': controlField?.cursor,
+              'border': controlField?.border + ' ',
+              'border-radius': controlField.borderRadius,
+              'border-color': controlField?.borderColor + ' ',
+                'border-width.px': controlField?.borderWidth,
+              'border-style': controlField?.borderStyle + ' ',
+              'background': controlField?.background + ' ',
+              'background-color': controlField?.backgroundcolor + ' ',
+              'background-image': controlField?.backgroundimage + ' ',
+              'background-size': controlField?.backgroundsize + ' ',
+              'background-repeat': controlField?.backgroundrepeat + ' ',
+              'background-attachment': controlField?.backgroundattachment + ' ',
+              'background-position': controlField?.backgroundposition + ' '}"
+            [existingStyles]="controlField?.style"
+        >
+        <div
+        *ngFor="let controlField1 of controlField.value; let i = index"
+        ngxDraggable
+        [dropZones]="['builder-design']"
+            [model]="controlField1"
+            (click)="selectControl(controlField1)"
+            [ngClass]="{'dnd-item':preview,'fxflexfillClass': applyFxFlexFillMap[controlField1.id]}"
+            fxGrow="0"
+            [moves]="from!=='preview'"
+
+            [fxFlex]="controlField1?.fxFlex"
+            [fxFlex.xs]="controlField1?.fxFlexXs"
+            [fxFlex.sm]="controlField1?.fxFlexSm"
+            [fxFlex.md]="controlField1?.fxFlexMd"
+            [fxFlex.lg]="controlField1?.fxFlexLg"
+            [fxFlex.xl]="controlField1?.fxFlexXl"
+            [fxFlex.lt-sm]="controlField1?.fxFlexLtSm"
+            [fxFlex.lt-md]="controlField1?.fxFlexLtMd"
+            [fxFlex.lt-lg]="controlField1?.fxFlexLtLg"
+            [fxFlex.lt-xl]="controlField1?.fxFlexLtXl"
+            [fxFlex.gt-xs]="controlField1?.fxFlexGtXs"
+            [fxFlex.gt-sm]="controlField1?.fxFlexGtSm"
+            [fxFlex.gt-md]="controlField1?.fxFlexGtMd"
+            [fxFlex.gt-lg]="controlField1?.fxFlexGtLg"
+      
+            [fxFlexOrder]="controlField1?.fxFlexOrder"
+            [fxFlexOrder.xs]="controlField1?.fxFlexOrderXs"
+            [fxFlexOrder.sm]="controlField1?.fxFlexOrderSm"
+            [fxFlexOrder.md]="controlField1?.fxFlexOrderMd"
+            [fxFlexOrder.lg]="controlField1?.fxFlexOrderLg"
+            [fxFlexOrder.xl]="controlField1?.fxFlexOrderXl"
+            [fxFlexOrder.lt-sm]="controlField1?.fxFlexOrderLtSm"
+            [fxFlexOrder.lt-md]="controlField1?.fxFlexOrderLtMd"
+            [fxFlexOrder.lt-lg]="controlField1?.fxFlexOrderLtLg"
+            [fxFlexOrder.lt-xl]="controlField1?.fxFlexOrderLtXl"
+            [fxFlexOrder.gt-xs]="controlField1?.fxFlexOrderGtXs"
+            [fxFlexOrder.gt-sm]="controlField1?.fxFlexOrderGtSm"
+            [fxFlexOrder.gt-md]="controlField1?.fxFlexOrderGtMd"
+            [fxFlexOrder.gt-lg]="controlField1?.fxFlexOrderGtLg"
+      
+            [fxFlexOffset]="controlField1?.fxFlexOffset"
+            [fxFlexOffset.xs]="controlField1?.fxFlexOffsetXs"
+            [fxFlexOffset.sm]="controlField1?.fxFlexOffsetSm"
+            [fxFlexOffset.md]="controlField1?.fxFlexOffsetMd"
+            [fxFlexOffset.lg]="controlField1?.fxFlexOffsetLg"
+            [fxFlexOffset.xl]="controlField1?.fxFlexOffsetXl"
+            [fxFlexOffset.lt-sm]="controlField1?.fxFlexOffsetLtSm"
+            [fxFlexOffset.lt-md]="controlField1?.fxFlexOffsetLtMd"
+            [fxFlexOffset.lt-lg]="controlField1?.fxFlexOffsetLtLg"
+            [fxFlexOffset.lt-xl]="controlField1?.fxFlexOffsetLtXl"
+            [fxFlexOffset.gt-xs]="controlField1?.fxFlexOffsetGtXs"
+            [fxFlexOffset.gt-sm]="controlField1?.fxFlexOffsetGtSm"
+            [fxFlexOffset.gt-md]="controlField1?.fxFlexOffsetGtMd"
+            [fxFlexOffset.gt-lg]="controlField1?.fxFlexOffsetGtLg"
+      
+            [fxFlexAlign]="controlField1?.fxFlexAlign"
+            [fxFlexAlign.xs]="controlField1?.fxFlexAlignXs"
+            [fxFlexAlign.sm]="controlField1?.fxFlexAlignSm"
+            [fxFlexAlign.md]="controlField1?.fxFlexAlignMd"
+            [fxFlexAlign.lg]="controlField1?.fxFlexAlignLg"
+            [fxFlexAlign.xl]="controlField1?.fxFlexAlignXl"
+            [fxFlexAlign.lt-sm]="controlField1?.fxFlexAlignLtSm"
+            [fxFlexAlign.lt-md]="controlField1?.fxFlexAlignLtMd"
+            [fxFlexAlign.lt-lg]="controlField1?.fxFlexAlignLtLg"
+            [fxFlexAlign.lt-xl]="controlField1?.fxFlexAlignLtXl"
+            [fxFlexAlign.gt-xs]="controlField1?.fxFlexAlignGtXs"
+            [fxFlexAlign.gt-sm]="controlField1?.fxFlexAlignGtSm"
+            [fxFlexAlign.gt-md]="controlField1?.fxFlexAlignGtMd"
+            [fxFlexAlign.gt-lg]="controlField1?.fxFlexAlignGtLg"
+
+            [ngStyle]="{
+              'width.px': controlField1?.width,
+              'min-width.px': controlField1?.minWidth,
+              'max-width.px': controlField1?.maxWidth,
+              'width': [ 'grid', 'matTable', 'form','matExpansionPanel'].includes(controlField1.type) ? '100%' : ''
+            }"
+            >
+            <div *ngIf="from!=='preview' && container(controlField1)"
+              [ngClass]="{'field-selected': resize[controlField1.id]}"
+              class="rectangle"
+              mwlResizable
+              [enableGhostResize]="true"
+              (resizeEnd)="onResizeEnd($event, controlField1)"
+              >
+              <!-- [resizeEdges]="{ top: true, left: true, right: true, bottom: true }" -->
+            
+              <div [ngClass]="{'resize-handle-top': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-left': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-right': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField1.id] }">
+              </div>
+
+              <div 
+                appLoadComponent
+                [field]="controlField1"
+                [group]="group"
+                [from]="from"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+            <div *ngIf="from!=='preview' && selectedControl[controlField1.id] && !container(controlField1)"
+              [ngClass]="{'field-selected': resize[controlField1.id]}"
+              class="rectangle"
+              mwlResizable
+              [enableGhostResize]="true"
+              (resizeEnd)="onResizeEnd($event, controlField1)"
+              >
+              <!-- [resizeEdges]="{ top: true, left: true, right: true, bottom: true }" -->
+            
+              <div [ngClass]="{'resize-handle-top': resize[controlField1?.id]}" mwlResizeHandle [resizeEdges]="{ top: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-left': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ left: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-right': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ right: resize[controlField1.id] }">
+              </div>
+              <div [ngClass]="{'resize-handle-bottom': resize[controlField1.id]}" mwlResizeHandle [resizeEdges]="{ bottom: resize[controlField1.id] }">
+              </div>
+
+              <div 
+                appLoadComponent
+                [field]="controlField1"
+                [group]="group"
+                [from]="from"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+            <div *ngIf="from==='preview'"
+              >
+              <div 
+                appLoadComponent
+                [from]="from"
+                [field]="controlField1"
+                [group]="group"
+                class="draggable-item" >
+                <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span>
+              </div>
+              <div class="edit" *ngIf="from !== 'preview'">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg"></i>
+                </a>
+              
+              </div>
+            </div>
+            <div *ngIf="from!=='preview' && !selectedControl[controlField1.id] && !container(controlField1)">
+              <div 
+                appLoadComponent
+                [from]="from"
+                [field]="controlField1"
+                [group]="group"
+                class="draggable-item" >
+                <!-- <span ngxDragHandle class="column-drag-handle" *ngIf="from !== 'preview'">&#x2630;</span> -->
+              </div>
+              <div class="edit"  *ngIf="from !== 'preview' && selectedControl[controlField1.id]">
+                <a href="javascript:;" (click)="delete(controlField1)">
+                  <i class="fa fa-trash fa-lg btn legendDel"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        <!-- <div *ngIf="controlField.matStepContent===false">
+          <button mat-button matStepperPrevious *ngIf="controlField.matStepperPrevious!==''">{{controlField.matStepperPrevious}}</button>
+          <button mat-button matStepperNext *ngIf="controlField.matStepperNext!==''">{{controlField.matStepperNext}}</button>
+        </div>
+        -->
+        </div>
+        
+      <ng-template matStepLabel *ngIf="controlField.matStepLabel">{{controlField.label}}</ng-template>
+      </mat-step>
+      <ng-template [matStepperIcon]="controlField.state" id="template" *ngIf="controlField.iconIconStep|| controlField.fontSetIconStep ||controlField.svgIconIconStep">
+        <app-form-field-icon [field]="getObject(controlField)"></app-form-field-icon>
+      </ng-template>
+      
+      <div class="edit" *ngIf="from !== 'preview'">
+        <a href="javascript:;" (click)="delete(controlField)">
+          <i class="fa fa-trash fa-lg"></i>
+        </a>
+      </div>
+    </div>
+    
+  </div>
+  
+  
+</mat-stepper>

@@ -1,0 +1,18 @@
+<ng-container *ngIf="propertyName !== 'scale'">
+    <div class="input form-group" fxLayout="row" fxFlex="100" fxLayoutAlign="space-between">
+        <input matInput type="number" class="inputBox" [(ngModel)]="sizeValue" (ngModelChange)="setValue()"
+            (keyup.enter)="setValue()">
+        <button class="unitButton" matSuffix mat-button [matMenuTriggerFor]="menu">{{(unit ? unit : defaultUnit) |
+            uppercase}}</button>
+        <mat-menu #menu="matMenu">
+            <button class="menuItems" (click)="$event.stopPropagation();" *ngFor="let option of units" mat-menu-item
+                (click)="setUnit(option);"><span>{{option | uppercase}}</span></button>
+        </mat-menu>
+    </div>
+</ng-container>
+<ng-container *ngIf="propertyName == 'scale'">
+    <div class="input form-group" fxLayout="row" fxFlex="100" fxLayoutAlign="space-between">
+        <input matInput type="number" class="inputBox" [(ngModel)]="sizeValue" (blur)="setValue()"
+            (keyup.enter)="setValue()" (blur)="onTouched()">
+    </div>
+</ng-container>

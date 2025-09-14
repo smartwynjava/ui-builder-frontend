@@ -1,0 +1,134 @@
+#modal-content-wrapper {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  // color: white;
+}
+.mat-dialog-content{
+  height: calc(100% - 104px);
+  // width: 100%;
+  // height: max-content;
+  // max-height: unset !important;
+  // display: flex;
+  // overflow: auto;
+  // flex-wrap: nowrap;
+  // align-content: stretch;
+  // justify-content: space-between;
+  // -webkit-box-align: baseline;
+  // align-items: baseline;
+
+}
+.spacer {
+  flex-grow: 1;
+}
+#modal-title {
+  font-size: 22px;
+}
+.add-button {
+  margin-left: 55%;
+}
+
+#modal-footer {
+  justify-self: right;
+  align-self: center;
+}
+
+#modal-action-button {
+  margin-right: 30px;
+  background-color: #4499a4;
+  color: white;
+  position: fixed;
+}
+
+#modal-cancel-button {
+  background-color: #eaebec;
+  // color: white;
+}
+
+// UIChanges: start
+.mbt-20 {
+  margin-bottom: 20px;
+}
+.custom-selectbox {
+  margin-top: 20px;
+  margin-bottom: 40px;
+  background-color: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border-radius: 0px;
+  border-width: 0 0 1px;
+  width: 100%;
+  border-color: #595c67;
+  padding-bottom: 8px;
+  // color: #ffffff;
+  background-image: url("/assets/images/down-arrow.png");
+  -webkit-appearance: none;
+  background-size: 12px;
+  background-repeat: no-repeat;
+  background-position: right;
+}
+// UIChanges: end
+.bb-1 {
+  border-bottom: 1px solid #d0d0d0!important;
+}
+.m-16-10 {
+  margin: 16px 10px;
+}
+
+.theme-btn {
+  border-radius: 17.5px;
+  background-image: -webkit-gradient(
+    linear,
+    right top,
+    left top,
+    from(#ff6e04),
+    to(#f58338)
+  );
+  background-image: linear-gradient(-90deg, #ff6e04 0%, #f58338 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  padding: 0.375rem 0.75rem;
+  line-height: 25px;
+  min-height: 25px;
+}
+button.theme-btn:hover {
+  background: #00733a;
+}
+.space-btw {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 19px;
+}
+.formfield-Position {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 19px;
+}
+
+.selected-node {
+  background-color: #b4babd78;
+}
+
+.mat-tree-node-leaf {
+  margin-left: 9px;
+}
+
+.mat-tree-node {
+  cursor: pointer;
+  min-height: 36px;
+  padding: 3px;
+  width: 100%;
+  padding-top: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.mat-form-field {
+  display: block;
+  position: relative;
+  flex: auto;
+  min-width: 0;
+  width: 100%;
+}

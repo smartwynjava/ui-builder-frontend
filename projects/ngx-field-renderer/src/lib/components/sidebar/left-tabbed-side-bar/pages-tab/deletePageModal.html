@@ -1,0 +1,13 @@
+
+<div class="fixActionRow">
+<h5 mat-dialog-title align="start" style="margin-top: 10px; margin-left: 20px;">Delete {{pageOrForm}}</h5>
+<mat-dialog-content style="margin-left:25px;margin-right:0; ">
+    <br>
+    <p>Are you sure, you want to delete this {{pageOrForm}}?</p>
+    <br>
+</mat-dialog-content>
+<mat-dialog-actions align="end" fxLayoutGap="10px" style="margin-right: 12px; margin-bottom: 12px;">
+    <button mat-raised-button color="accent" data-dismiss="modal" (click)="onNoClick()">No</button>
+    <button mat-raised-button color="primary" cdkFocusInitial (click)="deleteYes()">Yes</button>
+</mat-dialog-actions>
+</div>

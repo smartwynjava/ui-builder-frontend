@@ -1,0 +1,288 @@
+*,
+::after,
+::before {
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+a {
+	text-decoration: none;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+nav,
+section,
+summary {
+	display: block;
+}
+
+audio,
+canvas,
+video {
+	display: inline-block;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 15px;
+	height: 100%;
+}
+
+.btn.focus,
+.btn:focus {
+	outline: 0;
+	box-shadow: unset;
+}
+
+dl,
+menu,
+ol,
+ul {
+	margin: 0;
+	list-style: none;
+}
+
+dd {
+	margin: 0;
+}
+
+menu,
+ol,
+ul {
+	padding: 0;
+}
+
+nav ol,
+nav ul {
+	list-style: none;
+	list-style-image: none;
+}
+
+img {
+	border: 0;
+	-ms-interpolation-mode: bicubic;
+}
+
+form,
+figure,
+legend {
+	margin: 0;
+}
+
+legend {
+	white-space: normal;
+}
+
+a:focus,
+a:hover {
+	color: #23527c;
+	outline: none;
+	text-decoration: inherit!important;
+	box-shadow: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+	font-size: 100%;
+	margin: 0;
+	vertical-align: baseline;
+	outline: 0
+}
+
+button,
+input {
+	line-height: normal;
+	font-family: 'Montserrat', sans-serif;
+}
+
+button,
+html input[type=button],
+input[type=reset],
+input[type=submit] {
+	-webkit-appearance: button;
+	cursor: pointer;
+	font-family: 'Montserrat', sans-serif;
+}
+
+button[disabled],
+input[disabled] {
+	cursor: default
+}
+
+input[type=checkbox],
+input[type=radio] {
+	padding: 0
+}
+
+input[type=search] {
+	-webkit-appearance: textfield
+}
+
+input[type=search]::-webkit-search-cancel-button,
+input[type=search]::-webkit-search-decoration {
+	-webkit-appearance: none
+}
+
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+	border: 0;
+	padding: 0;
+}
+
+textarea {
+	overflow: auto;
+	vertical-align: top;
+}
+
+
+button:focus {
+	outline: 1px dotted;
+	outline: 0 !important;
+}
+
+
+
+
+
+.vd-container {
+    max-width: 100%;
+    padding: 0px 150px;
+}
+
+
+
+
+
+
+.control-group {
+  display: inline-block;
+  vertical-align: top;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  padding: 30px;
+  width: 200px;
+  height: 210px;
+  margin: 10px;
+}
+.control {
+    display: block;
+    position: relative;
+    padding-left: 60px;
+    margin-bottom: 35px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+}
+.control input {
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+}
+.control__indicator {
+	position: absolute;
+    top: 0;
+    left: 0;
+    height: 28px;
+    border-radius: 100px;
+    width: 28px;
+	background-color: #e7e7e7;
+}
+.control--radio .control__indicator {
+  border-radius: 50%;
+}
+// .control:hover input ~ .control__indicator,
+// .control input:focus ~ .control__indicator {
+//     background: #c8d8ec;
+// }
+.control input:checked ~ .control__indicator {
+    background: #017afc;
+}
+// .control:hover input:not([disabled]):checked ~ .control__indicator,
+// .control input:checked:focus ~ .control__indicator {
+// 	background: #017afc;
+// }
+.control input:disabled ~ .control__indicator {
+  background: #e6e6e6;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.control__indicator:after {
+  content: '';
+  position: absolute;
+
+}
+.control input:checked ~ .control__indicator:after {
+  display: block;
+}
+.control--checkbox .control__indicator:after {
+    left: 10px;
+    top: 6px;
+    width: 7px;
+    height: 12px;
+    border: solid #fff;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+.control--checkbox input:disabled ~ .control__indicator:after {
+  border-color: #7b7b7b;
+}
+.control--radio .control__indicator:after {
+    left: 8px;
+    top: 8px;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+.control--radio input:disabled ~ .control__indicator:after {
+  background: #7b7b7b;
+}
+
+.deploying-info {
+    display: flex;
+}
+
+.info-rightside {
+    padding-left: 20px;
+    padding-top: 40px;
+    flex: 2;
+}
+
+
+.info-rightside ul {
+    float: right;
+}
+div#publish-page .modal-body {
+    padding: 20px 70px;
+}
+
+.control--radio input:checked ~ .control__indicator{
+	background-color: #eff6ff;
+
+}
+
+.control--radio input:checked ~  .control__indicator:after{
+	background: #017afc;
+}
+
+
+

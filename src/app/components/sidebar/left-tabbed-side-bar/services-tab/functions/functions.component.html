@@ -1,0 +1,238 @@
+<h2 mat-dialog-title class="title">{{data?.pagecontent === 'addFunction' ? "New Function" : "Edit Function"}}</h2>
+
+<mat-dialog-content [formGroup]="addNewServiceForm">
+    <div class="modal-body" style="padding: 10px;">
+      <div class="new-service-info-container" fxLayout="row wrap">
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new service">Name</mat-label>
+          <input matInput formControlName="functionName" required pattern="[^\s]+">
+          <mat-error *ngIf="addNewServiceForm.controls['functionName'].hasError('required')">
+            Text is required.
+          </mat-error>
+          <mat-error *ngIf="addNewServiceForm.controls['functionName'].hasError('pattern')">
+            Text must not contain spaces.
+          </mat-error>
+          <mat-error *ngIf="addNewServiceForm.controls['functionName'].hasError('alreadyExists')">
+            Service Name already exists.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new service">Description</mat-label>
+          <input matInput formControlName="functionDescription">
+        </mat-form-field>
+
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="functionService">
+            <mat-option value="model">Model</mat-option>
+            <mat-option value="restApi">Rest API</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="new-service-info-item" fxFlex.gt-sm="20" fxFlex="45">
+          <mat-label fcHelp="Enter name of the new service">Return Type</mat-label>
+          <mat-select formControlName="functionType" (selectionChange)="onReturnTypeSelect()">
+            <mat-option value="string">String</mat-option>
+            <mat-option value="number">Number</mat-option>
+            <mat-option value="boolean">Boolean</mat-option>
+            <mat-option value="date">Date</mat-option>
+            <mat-option value="objectStructured">Key-Value</mat-option>
+            <mat-option value="objectJson">JSON</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="checkbox-container">
+          <mat-checkbox formControlName="isList" (change)="changeIsListValue()">
+            Is list
+          </mat-checkbox>
+          <span fcHelp="Check this if you want the data to be an array of selected type"></span>
+        </div>
+
+        <mat-form-field class="new-service-info-item data-set" fxFlex.gt-sm="30" fxFlex="45">
+          <mat-label fcHelp="Select Mock Data">Select Mock Dataset</mat-label>
+          <mat-select formControlName="dataSet" (selectionChange)="onReturnTypeSelect($event)">
+            <mat-option *ngFor="let dataSet of data['dataSets']" [value]="dataSet">{{dataSet['dataSet']}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+      </div>
+
+      <div class="form-group">
+        <h5
+          *ngIf="addNewServiceForm.value.serviceService !== 'serviceService' && addNewServiceForm.value.serviceService !== 'output' && addNewServiceForm.value.functionService !== 'restApi'">
+          Properties</h5>
+        <div fxLayout="row wrap" *ngIf="addNewServiceForm.value.functionService !== 'restApi'">
+          <div class="req-url ">
+            <mat-tab-group>
+              <mat-tab label="Parameters">
+                <button class="pull-right" mat-icon-button color="accent" (click)="addNewParameter({name:'',type:''})">
+                  <mat-icon>add</mat-icon>
+                </button>
+                <div formArrayName="requestParameters"
+                  *ngFor="let item of addNewServiceForm.get('requestParameters')['controls'];let i = index">
+                  <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                    <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+                      <input matInput [formControl]="item.get('name')" placeholder="Name" />
+                    </mat-form-field>
+                    <mat-form-field class="new-service-info-item" fxFlex.gt-sm="30" fxFlex="45">
+                      <mat-label fcHelp="Enter Return type">Type</mat-label>
+                      <mat-select [formControl]="item.get('type')" (selectionChange)="parameterSelection(i)">
+                        <mat-option value="string">String</mat-option>
+                        <mat-option value="number">Number</mat-option>
+                        <mat-option value="boolean">Boolean</mat-option>
+                        <mat-option value="date">Date</mat-option>
+                        <mat-option value="objectStructured">Key-Value</mat-option>
+                        <mat-option value="objectJson">JSON</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <button mat-icon-button color="accent" (click)="removeParameter(i)">
+                      <mat-icon>remove</mat-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <div *ngIf="addNewServiceForm.value.addExpressionParam">
+                  <app-expression-input fxFlex formControlName="expressionParam" [services]="serviceList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+
+        </div>
+        <h5 *ngIf="addNewServiceForm.value.functionService === 'restApi'">
+          Rest API</h5>
+        <div fxLayout="row wrap" *ngIf="addNewServiceForm.value.functionService === 'restApi'">
+          <div fxLayout class="req-url">
+            <mat-form-field class="new-variable-info-item" fxFlex.sm="25" fxFlex="20">
+              <mat-label>Request Method</mat-label>
+              <mat-select formControlName="requestMethod">
+                <mat-option value="get">GET</mat-option>
+                <mat-option value="post">POST</mat-option>
+                <mat-option value="put">PUT</mat-option>
+                <mat-option value="delete">DELETE</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="new-variable-info-item" fxFlex.sm="30" fxFlex="80">
+              <input formControlName="apiUrl" matInput placeholder="Url" />
+            </mat-form-field>
+          </div>
+
+          <div class="req-url ">
+            <mat-tab-group>
+              <mat-tab label="Params">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionParam">Expression</mat-slide-toggle>
+                </div>
+                <button class="pull-right" mat-icon-button color="accent"
+                        (click)="addRequestKeys('params',{key:'',value:''})">
+                        <mat-icon>add</mat-icon>
+                </button>
+                
+                  <div formArrayName="requestParams"
+                    *ngFor="let item of addNewServiceForm.get('requestParams')['controls'];let i = index">
+                    
+                    <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('key')" placeholder="Key Name" />
+                      </mat-form-field>
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('value')" placeholder="Key Value" />
+                      </mat-form-field>
+                      <button mat-icon-button color="accent" class="pull-right" (click)="removeRequestKeys('params',i)"
+                        *ngIf="addNewServiceForm.value.requestParams.length >= 1 ">
+                        <mat-icon>remove</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                
+                <div *ngIf="addNewServiceForm.value.addExpressionParam">
+                  <app-expression-input fxFlex formControlName="expressionParam" [services]="serviceList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+              <mat-tab *ngIf="addNewServiceForm.value.functionService === 'restApi'" label="Headers">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionHeader">Expression
+                  </mat-slide-toggle>
+                </div>
+                <button class="pull-right" mat-icon-button color="accent"
+                        (click)="addRequestKeys('headers', {key:'',value:''})">
+                        <mat-icon>add</mat-icon>
+                      </button>
+                <div *ngIf="!addNewServiceForm.value.addExpressionHeader">
+                  <div formArrayName="requestHeaders"
+                    *ngFor="let item of addNewServiceForm.get('requestHeaders')['controls'];let i = index">
+                    
+                    <div [formGroupName]="i" fxLayout="row wrap" fxLayoutGap="10px">
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('key')" placeholder="Key Name" />
+                      </mat-form-field>
+
+                      <mat-form-field fxFlex="40">
+                        <input matInput [formControl]="item.get('value')" placeholder="Key Value" />
+                      </mat-form-field>
+
+                      <button mat-icon-button color="accent" class="pull-right" (click)="removeRequestKeys('headers',i)"
+                        *ngIf="requestHeaders.length >= 1 ">
+                        <mat-icon>remove</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="addNewServiceForm.value.addExpressionHeader">
+                  <app-expression-input fxFlex formControlName="expressionHeader" [services]="serviceList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+              <mat-tab label="Body" *ngIf="addNewServiceForm.value.requestMethod == 'post' || addNewServiceForm.value.requestMethod == 'put'">
+                <div fxLayout="row" fxLayoutAlign="end center">
+                  <mat-slide-toggle formControlName="addExpressionBody">Expression</mat-slide-toggle>
+                </div>
+                <div *ngIf="!addNewServiceForm.value.addExpressionBody">
+                  <mat-form-field fxFlex="110" appearance="none">
+                    <div style="height: 200px">
+                      <ngx-monaco-editor style="height: 100%;" name="jsonrequestbody" [options]="editorOptionsJson"
+                        formControlName="requestBody" (ngModelChange)="changes($event)"></ngx-monaco-editor>
+                    </div>
+                    <textarea matInput hidden></textarea>
+
+
+                  </mat-form-field>
+                </div>
+                <div *ngIf="addNewServiceForm.value.addExpressionBody">
+                  <app-expression-input fxFlex formControlName="expressionBody" [services]="serviceList">
+                  </app-expression-input>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  <!-- </form> -->
+</mat-dialog-content>
+<div class="spacer"></div>
+<mat-dialog-actions align="end">
+  <button color="accent" mat-raised-button data-dismiss="modal" (click)="onNoClick()">Cancel</button>
+  <button *ngIf="data.pagecontent==='addFunction' && addNewServiceForm.value.serviceType==='objectJson'" color="primary"
+  [disabled]="isSaveDisabled" mat-raised-button [disabled]="addNewServiceForm.get('functionName')?.value === ''" (click)="addNewServiceFunc()" id="add-new-service">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editFunction' && addNewServiceForm.value.serviceType==='objectJson'"
+    color="primary" mat-raised-button [disabled]="isSaveDisabled" (click)="editServiceFunc()" id="add-new-service">
+    Update
+  </button>
+  <button *ngIf="data.pagecontent==='addFunction' && addNewServiceForm.value.serviceType!=='objectJson'" color="primary"
+  [disabled]="addNewServiceForm.get('functionName')?.value === ''" mat-raised-button (click)="addNewServiceFunc()" id="add-new-service">
+    Save
+  </button>
+  <button *ngIf="data.pagecontent==='editFunction' && addNewServiceForm.value.serviceType!=='objectJson'"
+  [disabled]="isSaveDisabled" color="primary" mat-raised-button (click)="editServiceFunc()" id="add-new-service">
+    Update
+  </button>
+</mat-dialog-actions>

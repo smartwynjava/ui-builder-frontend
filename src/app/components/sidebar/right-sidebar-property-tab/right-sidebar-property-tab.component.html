@@ -1,0 +1,847 @@
+<div class="tab-pane" id="properties" role="tabpanel" aria-labelledby="profile-tab">
+    <div class="propertie-option-wrap">
+
+      <app-search (searchValueEmitter)="onSearch($event)"></app-search>
+        <div class="ui-properties-option">
+            <div class="option-1 brder-btm properties-container">
+                <div class="form-group color_picker_box ">
+                    <form [formGroup]="form" autocomplete="off">
+                      <div *ngIf="selectiveProperty && selectiveProperty.length" style="margin-left: 45px" >
+                        <ng-container *ngFor="let field of selectiveProperty"  appLoadComponent [field]="field" [group]="form">
+                        </ng-container>
+                      </div>
+                      
+                      <mat-accordion multi  *ngIf="selectedField">
+                        <ng-container *ngFor="let panel of selectedPanels">
+                          
+                          <mat-expansion-panel *ngIf="panel.flexPanel && !checkEmpty(panel)">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" >{{panel.name}}</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-template matExpansionPanelContent>
+                              <ng-container *ngFor="let proptype of panel.propTypes">
+                                <ng-container *ngIf="proptype === 'flexChangerProp' || proptype==='flexProps'"
+                                  appLoadComponent [field]="panel.value[proptype][0]" [group]="form">
+                                </ng-container>
+                                <app-flex-child-props-renderer *ngIf="panel.value[proptype].length>0 && proptype !== 'flexChangerProp' && proptype!=='flexProps'" [flexArray]="panel.value[proptype]"></app-flex-child-props-renderer>
+                              </ng-container>
+                            </ng-template>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="!panel.flexPanel && panel.propType!=='nested' && panel.value.length>0">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" >{{panel.name}}</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-template matExpansionPanelContent>
+                              <ng-container *ngFor="let field of panel?.value">
+                                <ng-container *ngIf="checkSpanOrIcon(field)">
+                                  <ng-container appLoadComponent [field]="field" [group]="form" [propsToAdd]="propService.getColDefProps(field.id)">
+                                  </ng-container>
+                                </ng-container>
+                                <a style="display: flex; margin: 8px 0; line-height: 0; justify-content: end;color: blue;background-color: transparent;text-decoration: underline; cursor: pointer;" color="primary" *ngIf="displayAdv(field)" (click)="openPanelNested(selectedField,field.tag)">Advanced</a>
+                              </ng-container>
+                              <a style="display: flex; line-height: 0;margin:8px 0; justify-content: end;color: blue;background-color: transparent;text-decoration: underline; cursor: pointer;" color="primary" *ngIf="panel.advanced" (click)="openPanelNested(selectedField,panel.tag)">Advanced</a>
+                            </ng-template>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="!panel.flexPanel && panel.propType=='nested' && panel.nestedPanels.length>0">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" >{{panel.name}}</label>
+                              </mat-panel-title>
+                              <!-- <button mat-raised-button style="margin-right:3%;height:10%" color="primary" *ngIf="panel.name === 'Grid Properties'" (click)="openPanel(panel)">Advanced</button> -->
+                            </mat-expansion-panel-header>
+                            <ng-template matExpansionPanelContent>
+                              <ng-container *ngFor="let nPanel of panel.nestedPanels">
+                                <mat-expansion-panel *ngIf="nPanel.value.length>0 && !nPanel.hidden">
+                                  <mat-expansion-panel-header>
+                                    <mat-panel-title class="expTitle">
+                                      <label class="valid-font" >{{nPanel.name}}</label>
+                                    </mat-panel-title>
+                                  </mat-expansion-panel-header>
+                                    <ng-template matExpansionPanelContent>
+                                      <ng-container *ngFor="let field of nPanel.value"  appLoadComponent [field]="field" [group]="form">
+                                      </ng-container>
+                                      <a style="display: flex; line-height: 0;margin:8px 0; justify-content: end; color: blue;background-color: transparent;text-decoration: underline;" color="primary" *ngIf="nPanel.advanced" (click)="openPanelNested(selectedField,nPanel.tag)">Advanced</a>
+                                    </ng-template>
+                                </mat-expansion-panel>
+                              </ng-container>
+                            </ng-template>
+
+                            <!-- <ng-container *ngFor="let field of panel.value"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container> -->
+                          </mat-expansion-panel>
+                        </ng-container>
+
+                        <ng-container *ngFor="let panel of selectedGridPanels">
+                          <mat-expansion-panel *ngIf="panel.propType!=='nested' && panel.value.length>0">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" >{{panel.name}}</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-template matExpansionPanelContent>
+                              <ng-container *ngIf="panel.name==='Columns'">
+                                <ng-container *ngFor="let field of panel.value" 
+                                [propsToAdd]="propService.getColDefProps(field.id)"
+                                 appLoadComponent [field]="field" [group]="form"
+                                  >
+                                </ng-container>
+                              </ng-container>
+                              <ng-container *ngIf="panel.name!=='Columns'">
+                                <ng-container *ngFor="let field of panel.value"  appLoadComponent [field]="field" [group]="form">
+                                </ng-container>
+                              </ng-container>
+                            </ng-template>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="panel.propType=='nested' && panel.nestedPanels.length>0">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" >{{panel.name}}</label>
+                              </mat-panel-title>
+                              <!-- <button mat-raised-button style="margin-right:3%;height:10%" color="primary" *ngIf="panel.name === 'Grid Properties'" (click)="openPanel(panel)">Advanced</button> -->
+                            </mat-expansion-panel-header>
+                            <ng-template matExpansionPanelContent>
+                              <ng-container *ngIf="panel.name === 'Grid Properties'">
+                                <ng-container *ngFor="let nPanel of panel.nestedPanels">
+                                  <ng-container *ngFor="let field of nPanel.value">
+                                    <ng-container *ngIf="field.frequent"  appLoadComponent [field]="field" [group]="form">
+                                    </ng-container>                                    
+                                  </ng-container>
+                                </ng-container>
+                                <a style="margin-left:77%; color: blue;background-color: transparent;text-decoration: underline;" color="primary"  (click)="openPanel(panel)">Advanced</a>
+                              </ng-container>
+                              <ng-container *ngIf="panel.name !== 'Grid Properties'">
+                                <ng-container *ngFor="let nPanel of panel.nestedPanels">
+                                  <mat-expansion-panel *ngIf="nPanel.value.length>0 && !nPanel.hidden">
+                                    <mat-expansion-panel-header>
+                                      <mat-panel-title class="expTitle">
+                                        <label class="valid-font" >{{nPanel.name}}</label>
+                                      </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                      <ng-template matExpansionPanelContent>
+                                        <ng-container *ngFor="let field of nPanel.value"  appLoadComponent [field]="field" [group]="form">
+                                        </ng-container>
+                                      </ng-template>
+                                  </mat-expansion-panel>
+                                </ng-container>
+                              </ng-container>
+                            </ng-template>
+
+                            <!-- <ng-container *ngFor="let field of panel.value"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container> -->
+                          </mat-expansion-panel>
+                        </ng-container>
+                        <mat-expansion-panel *ngIf="selectedInputs && selectedInputs.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedInputs && selectedInputs.length">Inputs</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedInputs"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatInputProps && selectedmatInputProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedmatInputProps && selectedmatInputProps.length ">Mat Input</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedmatInputProps" >
+                              <ng-container *ngIf="field.label!=='Value'"  appLoadComponent [field]="field" [group]="form">
+                              </ng-container>
+                            </ng-container>
+                        </mat-expansion-panel>
+                        
+                        <mat-expansion-panel *ngIf="selectedTableProps && selectedTableProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedTableProps && selectedTableProps.length ">Mat Table</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedTableProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedPaginationProps && selectedPaginationProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedPaginationProps && selectedPaginationProps.length ">Mat Paginator</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedPaginationProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedadditionalHeadersFooters && selectedadditionalHeadersFooters.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedadditionalHeadersFooters && selectedadditionalHeadersFooters.length ">Extra Headers/Footers</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedadditionalHeadersFooters"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatHeaderRowDef && selectedmatHeaderRowDef.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedmatHeaderRowDef && selectedmatHeaderRowDef.length ">matHeaderRowDef</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          
+                          <ng-container *ngFor="let field of selectedmatHeaderRowDef"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatFooterRowDef && selectedmatFooterRowDef.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedmatFooterRowDef && selectedmatFooterRowDef.length ">matFooterRowDef</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedmatFooterRowDef"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                    <mat-expansion-panel *ngIf="selectedmatNoDataRow && selectedmatNoDataRow.length">
+                      <mat-expansion-panel-header>
+                        <mat-panel-title class="expTitle">
+                          <label class="valid-font" *ngIf="selectedmatNoDataRow && selectedmatNoDataRow.length ">matNoDataRow</label>
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+
+                      <ng-container *ngFor="let field of selectedmatNoDataRow"  appLoadComponent [field]="field" [group]="form">
+                      </ng-container>
+                    </mat-expansion-panel>
+                        
+                        <mat-expansion-panel *ngIf="(selectedDatePickerProps && selectedDatePickerProps.length) || (selectedmatToggleProps && selectedmatToggleProps.length) || (selectedmatDatePickerProps && selectedmatDatePickerProps.length) || (selectedactionButtonProps && selectedactionButtonProps.length)">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="((selectedDatePickerProps && selectedDatePickerProps.length) || (selectedmatToggleProps && selectedmatToggleProps.length) || (selectedmatDatePickerProps && selectedmatDatePickerProps.length)) && (selectiveProperty && selectiveProperty[0].value==='datePicker') ">Simple DatePicker</label>
+                              <label class="valid-font" *ngIf="((selectedDatePickerProps && selectedDatePickerProps.length) || (selectedmatToggleProps && selectedmatToggleProps.length) || (selectedmatDatePickerProps && selectedmatDatePickerProps.length)) && (selectiveProperty && selectiveProperty[0].value==='dateRangePicker') ">Range DatePicker</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <mat-expansion-panel *ngIf="selectedDatePickerProps && selectedDatePickerProps.length ">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="(selectedDatePickerProps && selectedDatePickerProps.length) && (selectiveProperty && selectiveProperty[0].value==='datePicker')">DatePicker Input</label>
+                                <label class="valid-font" *ngIf="(selectedDatePickerProps && selectedDatePickerProps.length) && (selectiveProperty && selectiveProperty[0].value==='dateRangePicker')">Range Picker Input</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedDatePickerProps"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="selectedstartDateProps && selectedstartDateProps.length && this.selectiveProperty[0].value==='dateRangePicker' ">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="(selectedstartDateProps && selectedstartDateProps.length)">Start Date</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedstartDateProps"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel> 
+                          <mat-expansion-panel *ngIf="selectedendDateProps && selectedendDateProps.length && this.selectiveProperty[0].value==='dateRangePicker' ">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="(selectedendDateProps && selectedendDateProps.length)">End Date</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedendDateProps"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>                           
+                          
+                          
+                          <mat-expansion-panel *ngIf="selectedmatDatePickerProps && selectedmatDatePickerProps.length">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="(selectedmatDatePickerProps && selectedmatDatePickerProps.length ) && (selectiveProperty && selectiveProperty[0].value==='datePicker')"> Mat DatePicker</label>
+                                <label class="valid-font" *ngIf="(selectedmatDatePickerProps && selectedmatDatePickerProps.length ) && (selectiveProperty && selectiveProperty[0].value==='dateRangePicker')"> Mat RangePicker</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedmatDatePickerProps"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="selectedmatToggleProps && selectedmatToggleProps.length">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="(selectedmatToggleProps && selectedmatToggleProps.length) ">Mat Toggle</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedmatToggleProps"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="selectedactionButtonProps && selectedactionButtonProps.length">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="selectedactionButtonProps  && selectedactionButtonProps.length ">Apply Button</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedactionButtonProps "  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>
+                          <mat-expansion-panel *ngIf="selectedcancelButtonProps && selectedcancelButtonProps.length">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title class="expTitle">
+                                <label class="valid-font" *ngIf="selectedcancelButtonProps  && selectedcancelButtonProps.length ">Cancel Button</label>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <ng-container *ngFor="let field of selectedcancelButtonProps "  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </mat-expansion-panel>
+                        </mat-expansion-panel>
+                        
+                        <mat-expansion-panel *ngIf="selectedmatAutoCompleteProps && selectedmatAutoCompleteProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedmatAutoCompleteProps && selectedmatAutoCompleteProps.length ">Mat Autocomplete</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatAutoCompleteProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedbasicchiplistProps && selectedbasicchiplistProps.length ">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedbasicchiplistProps && selectedbasicchiplistProps.length">Mat-Chip-List</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedbasicchiplistProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedchipProps && selectedchipProps.length ">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedchipProps && selectedchipProps.length">Mat-Chip</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <!-- <br *ngIf="selectedchipProps && selectedchipProps.length"> -->
+
+                          <ng-container *ngFor="let field of selectedchipProps"  appLoadComponent [field]="field" [group]="form">
+                            <!-- <br> -->
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedchipInputProps && selectedchipInputProps.length ">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedchipInputProps && selectedchipInputProps.length">Mat-chip-input</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <!-- <br *ngIf="selectedchipInputProps && selectedchipInputProps.length"> -->
+
+                          <ng-container *ngFor="let field of selectedchipInputProps"  appLoadComponent [field]="field" [group]="form">
+                            <!-- <br> -->
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedTextAreaProps && selectedTextAreaProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedTextAreaProps && selectedTextAreaProps.length ">Mat Input</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedTextAreaProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <!-- <mat-expansion-panel *ngIf="selectedmatButtonProps && selectedmatButtonProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Button</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container  *ngFor="let field of selectedmatButtonProps">
+                            <ng-container *ngIf="field.changeableKey!=='matStepperPrevious' &&  field.changeableKey!=='matStepperNext' "  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                            <ng-container *ngIf="( field.changeableKey=='matStepperNext' || field.changeableKey=='matStepperPrevious') && field.insideStep"  appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                        </mat-expansion-panel> -->
+                        <mat-expansion-panel *ngIf="selectedheadingProps && selectedheadingProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">{{selectedField.displayName}}</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container  *ngFor="let field of selectedheadingProps">
+                            <ng-container appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatExpansionPanelProps && selectedmatExpansionPanelProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Expansion Panel</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatExpansionPanelProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedmatStepperProps && selectedmatStepperProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Stepper</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatStepperProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        
+                        <mat-expansion-panel *ngIf="selectedmatStepProps && selectedmatStepProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Step</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatStepProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatTabGroupProps && selectedmatTabGroupProps.length ">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label *ngIf="selectedField.tabOrNav=='tabGroup'" class="valid-font">Tab Group</label>
+                              <label *ngIf="selectedField.tabOrNav=='tabNav'" class="valid-font">Tab Nav</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-template matExpansionPanelContent>
+                          <ng-container  *ngIf="selectedField.tabOrNav=='tabGroup'">
+
+                            <ng-container *ngFor="let field of selectedmatTabGroupProps" appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                          <ng-container *ngIf="selectedField.tabOrNav=='tabNav'">
+                            
+                            <ng-container *ngFor="let field of selectedmatNavGroupProps" appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                        </ng-template>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatTabProps && selectedmatTabProps.length  && selectedField.childType=='tab'">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Tab</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatTabProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedmatNavPanelProps && selectedmatNavPanelProps.length && selectedField.tabOrNav=='tabNav'">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Tab Link Panel</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatNavPanelProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedmatNavProps && selectedmatNavProps.length && selectedField.childType=='nav'">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Tab Link</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatNavProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedmatStepPropsIcons && selectedmatStepPropsIcons.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Step Icon</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatStepPropsIcons" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedmatSelectProps && selectedmatSelectProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Select</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedmatSelectProps" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedMatDividerProps && selectedMatDividerProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Divider</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedMatDividerProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="selectedMatSpinnerProps && selectedMatSpinnerProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Spinner</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedMatSpinnerProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        
+                        <!-- <mat-expansion-panel *ngIf="selectedMatIconProps && selectedMatIconProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Icon</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedMatIconProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel> -->
+
+
+
+                        <mat-expansion-panel *ngIf="selectedMatCardProps && selectedMatCardProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Card</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-container *ngFor="let field of selectedMatCardProps" appLoadComponent [field]="field" [group]="form">
+                          <!-- <ng-container *ngIf="field.propType !== 'attribute' && field.name !== 'customId'" ></ng-container> -->
+                        </ng-container>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel *ngIf="selectedMatSlideToggleProps && selectedMatSlideToggleProps.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font">Mat Slide Toggle</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container *ngFor="let field of selectedMatSlideToggleProps"  appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </mat-expansion-panel>
+                        
+                        <mat-expansion-panel *ngIf="selectedformFieldProperties && selectedformFieldProperties.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle1">
+                              <label class="valid-font" *ngIf="selectedformFieldProperties && selectedformFieldProperties.length">Mat Form Field</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-template matExpansionPanelContent>
+                            <ng-container *ngFor="let field of selectedformFieldProperties " appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-template>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel
+                          *ngIf="(selectedFlexProperties && selectedFlexProperties.length) && (this.selectedFxLayoutDir1.length > 0 || this.selectedFxLayoutWrapping1.length > 0 || this.selectedFxLayoutAlignH1.length > 0 || this.selectedFxLayoutAlignV1.length > 0 || this.selectedFxLayoutGap1.length > 0)">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle1">
+                              <label class="valid-font" *ngIf="selectedFlexProperties && selectedFlexProperties.length">Flex Container</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+
+                          <ng-container appLoadComponent [field]="selectedFlexProperties[0]" [group]="form">
+                          </ng-container>
+                          
+                          <div *ngIf="flexprops1 && flexprops1.length" fxLayout="column" fxLayoutAlign="start start">
+                          <ng-container *ngFor="let field of flexprops1 " appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                          </div>
+                          <div class="w100" *ngIf="(selectedFxLayoutDir1 ) && (selectedFxLayoutDir1 ).length">
+                          <div class="w95" *ngIf="(selectedFxLayoutDir1 ) && (selectedFxLayoutDir1 ).length">
+                            <ng-container appLoadComponent [field]="selectedFxLayoutDir1[0]" [group]="form">
+                            </ng-container>
+                          </div>
+                          <div class="w5" *ngIf="(selectedFxLayoutDir1 ) && (selectedFxLayoutDir1 ).length">
+                          <button   class="fx-button" mat-button (click)="addfxlayoutdirProps1()"><mat-icon>expand_more</mat-icon></button>
+                        </div>
+                        </div>
+                          <div class="w90" *ngIf=" (selectedFxLayoutDir1 ) && (selectedFxLayoutDir1 ).length && fxlayoutdirprops1 && fxlayoutdirprops1.length">
+                            <ng-container *ngFor="let field of fxlayoutdirprops1 " appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </div>
+
+                        <div class="w100" *ngIf="(selectedFxLayoutWrapping1 ) && (selectedFxLayoutWrapping1 ).length">
+                          <div class="w95" *ngIf="(selectedFxLayoutWrapping1 ) && (selectedFxLayoutWrapping1 ).length">
+                            <ng-container appLoadComponent [field]="selectedFxLayoutWrapping1[0]" [group]="form">
+                            </ng-container>
+                          </div>
+                          <div class="w5" *ngIf="(selectedFxLayoutWrapping1 ) && (selectedFxLayoutWrapping1 ).length">
+                          <button   class="fx-button" mat-button (click)="addfxlayoutwrappingProps1()"><mat-icon>expand_more</mat-icon></button>
+                        </div>
+                        </div>
+
+                          <div class="w90" *ngIf="(selectedFxLayoutWrapping1 ) && (selectedFxLayoutWrapping1 ).length && fxlayoutwrappingprops1 && fxlayoutwrappingprops1.length">
+                          <ng-container *ngFor="let field of fxlayoutwrappingprops1 " appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                          </div>
+                          <div class="w100"  *ngIf="(selectedFxLayoutAlignH1) && (selectedFxLayoutAlignH1).length">
+                          <div class="w95" *ngIf="(selectedFxLayoutAlignH1) && (selectedFxLayoutAlignH1).length">
+                            <ng-container appLoadComponent [field]="selectedFxLayoutAlignH1[0]" [group]="form">
+                            </ng-container>
+                          </div>
+                          <div class="w5" *ngIf="(selectedFxLayoutAlignH1) && (selectedFxLayoutAlignH1).length">
+                          <button   class="fx-button" mat-button (click)="addfxlayoutalignhProps1()"><mat-icon>expand_more</mat-icon></button>
+                        </div>
+                        </div>
+                          <div class="w90" *ngIf=" (selectedFxLayoutAlignH1 ) && (selectedFxLayoutAlignH1).length && fxlayoutalignhprops1 && fxlayoutalignhprops1.length">
+                            <ng-container *ngFor="let field of fxlayoutalignhprops1 " appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                            </div>
+                            <div *ngIf=" (selectedFxLayoutAlignH1 ) && (selectedFxLayoutAlignH1).length && fxlayoutalignhprops1 && fxlayoutalignhprops1.length" fxLayout="column" fxLayoutAlign="start start">
+                              <ng-container *ngFor="let field of fxlayoutalignhprops1 " appLoadComponent [field]="field" [group]="form">
+                              </ng-container>
+                            </div>
+
+                          <div class="w100" *ngIf="(selectedFxLayoutAlignV1 ) && (selectedFxLayoutAlignV1).length">
+                          <div class="w95" *ngIf="(selectedFxLayoutAlignV1 ) && (selectedFxLayoutAlignV1).length">
+                            <ng-container appLoadComponent [field]="selectedFxLayoutAlignV1[0]" [group]="form">
+                            </ng-container>
+                          </div>
+                          <div class="w5" *ngIf="(selectedFxLayoutAlignV1 ) && (selectedFxLayoutAlignV1).length">
+                          <button   class="fx-button" mat-button (click)="addfxlayoutalignvProps1()"><mat-icon>expand_more</mat-icon></button>
+                        </div>
+                      </div>
+                          <div class="w90" *ngIf=" (selectedFxLayoutAlignV1 ) && (selectedFxLayoutAlignV1).length && fxlayoutalignvprops1 && fxlayoutalignvprops1.length">
+                            <ng-container *ngFor="let field of fxlayoutalignvprops1 " appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </div>
+                  
+                          <div class="w100" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap1 ).length">
+                          <div class="w95" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap1 ).length">
+                            <ng-container appLoadComponent [field]="selectedFxLayoutGap1[0]" [group]="form">
+                            </ng-container>
+                          </div>
+                          <div class="w5" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap1 ).length">
+                          <button    class="fx-button" mat-button (click)="addfxlayoutgapProps1()"><mat-icon>expand_more</mat-icon></button>
+                        </div>
+                        </div>
+                        <div class="w90"
+                          *ngIf=" (selectedFxLayoutGap ) && (selectedFxLayoutGap1).length && fxlayoutgapprops1 && fxlayoutgapprops1.length">
+                          <ng-container *ngFor="let field of fxlayoutgapprops1 " appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </div>
+                        </mat-expansion-panel>
+
+                        <mat-expansion-panel *ngIf="(selectedField.type!=='span') && selectedTooltipAttributeArray.length">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="(selectedField.type!=='span') && selectedTooltipAttributeArray.length">Mat Tooltip</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-template matExpansionPanelContent>
+                            <div *ngIf="top && top.length" style="margin: 20px;margin-top: 0 !important;">                
+                              <ng-container appLoadComponent [field]="top[0]" [group]="form" >                              
+                              </ng-container>
+                            </div>
+                            <ng-container  *ngFor="let field of selectedTooltipAttributeArray">
+                            <ng-container  *ngIf="field.propType !== 'cardProps'" appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                          </ng-template>            
+                      </mat-expansion-panel>
+                      <mat-expansion-panel *ngIf="(selectedField.type!=='span') && selectedbadgeattributeArray.length">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="expTitle">
+                            <label class="valid-font" *ngIf="(selectedField.type!=='span') && selectedbadgeattributeArray.length">Mat Badge</label>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ng-template matExpansionPanelContent>
+                          <div *ngIf="top && top.length" style="margin: 20px;margin-top: 0 !important;">                
+                            <ng-container appLoadComponent [field]="top[0]" [group]="form" >                              
+                            </ng-container>
+                          </div>                          
+                          <ng-container  *ngFor="let field of selectedbadgeattributeArray">
+                          <ng-container  *ngIf="field.propType !== 'cardProps'" appLoadComponent [field]="field" [group]="form">
+                          </ng-container>
+                        </ng-container>
+                        </ng-template>            
+                     </mat-expansion-panel>
+                       <mat-expansion-panel *ngIf="selectedattributeArray && selectedattributeArray.length && !['table','card','dialog','bottomSheet','snackbar'].includes(selectedField.type)">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font" *ngIf="selectedattributeArray && selectedattributeArray.length">General</label>
+
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-template matExpansionPanelContent>
+                            <div *ngIf="top && top.length" style="margin: 20px;margin-top: 0 !important;">
+                
+                              <ng-container appLoadComponent [field]="top[0]" [group]="form" >
+                              
+                              </ng-container>
+                            </div>
+                            <ng-container  *ngFor="let field of selectedattributeArray">
+                            <ng-container  *ngIf="field.propType !== 'cardProps'" appLoadComponent [field]="field" [group]="form">
+                            </ng-container>
+                          </ng-container>
+                            <ng-container *ngFor="let field of selectedmatInputProps" >
+                              <ng-container *ngIf="field.label=='Value'"  appLoadComponent [field]="field" [group]="form">
+                              </ng-container>
+                            </ng-container>    
+                          </ng-template>            
+                      </mat-expansion-panel>
+                      <mat-expansion-panel
+                        *ngIf="(selectedField.type=='flexLayout' || selectedField.type=='radioButton' || selectedField.type=='stepper') && ( this.selectedFxLayoutDir.length > 0 || this.selectedFxLayoutWrapping.length > 0 || this.selectedFxLayoutAlignH.length > 0 || this.selectedFxLayoutAlignV.length > 0 || this.selectedFxLayoutGap.length > 0)">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="expTitle">
+                            <label *ngIf="selectedField.type=='flexLayout'" class="valid-font">Flex Container</label>
+                            <label *ngIf="selectedField.type=='radioButton' || selectedField.type=='stepper'" class="valid-font">Flex Layout</label>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <ng-container  *ngFor="let field of selectedattributeArray"></ng-container>
+
+                                      <div class="w100" *ngIf="(selectedFxLayoutDir ) && (selectedFxLayoutDir ).length">
+                                      <div class="w95" *ngIf="(selectedFxLayoutDir ) && (selectedFxLayoutDir ).length">
+                                        <ng-container appLoadComponent [field]="selectedFxLayoutDir[0]" [group]="form">
+                                        </ng-container>
+                                      </div>
+
+                                      <div class="w5">
+                                      <button mat-button class="fx-button" (click)="addfxlayoutdirProps()"><mat-icon>expand_more</mat-icon></button>
+                                    </div>
+                                    </div>
+                                      <div class="w90" *ngIf=" (selectedFxLayoutDir ) && (selectedFxLayoutDir ).length && fxlayoutdirprops && fxlayoutdirprops.length">
+                                        <ng-container *ngFor="let field of fxlayoutdirprops " appLoadComponent [field]="field" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      
+                                      <div class="w100" *ngIf="(selectedFxLayoutWrapping ) && (selectedFxLayoutWrapping ).length">
+                                      <div class="w95" *ngIf="(selectedFxLayoutWrapping ) && (selectedFxLayoutWrapping ).length">
+                                        <ng-container appLoadComponent [field]="selectedFxLayoutWrapping[0]" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w5">
+                                      <button mat-button class="fx-button" (click)="addfxlayoutwrappingProps()"><mat-icon>expand_more</mat-icon></button>
+                                    </div>
+                                    </div>
+                                    <div class="w90">
+                                      <div *ngIf="(selectedFxLayoutWrapping ) && (selectedFxLayoutWrapping ).length && fxlayoutwrappingprops && fxlayoutwrappingprops.length">
+                                      <ng-container *ngFor="let field of fxlayoutwrappingprops " appLoadComponent [field]="field" [group]="form">
+                                      </ng-container>
+                                      </div>
+                                    </div>
+                                    <div class="w100" *ngIf="(selectedFxLayoutAlignH ) && (selectedFxLayoutAlignH).length">
+
+                                      <div class="w95" *ngIf="(selectedFxLayoutAlignH ) && (selectedFxLayoutAlignH).length">
+                                        <ng-container appLoadComponent [field]="selectedFxLayoutAlignH[0]" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w5">
+                                      <button mat-button class="fx-button" (click)="addfxlayoutalignhProps()"><mat-icon>expand_more</mat-icon></button>
+                                    </div>
+                                    </div>
+
+                                      <div class="w90" *ngIf="(selectedFxLayoutAlignH ) && (selectedFxLayoutAlignH).length && fxlayoutalignhprops && fxlayoutalignhprops.length">
+                                        <ng-container *ngFor="let field of fxlayoutalignhprops " appLoadComponent [field]="field" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w100" *ngIf="(selectedFxLayoutAlignV ) && (selectedFxLayoutAlignV).length">
+                                      <div class="w95" *ngIf="(selectedFxLayoutAlignV ) && (selectedFxLayoutAlignV).length">
+                                        <ng-container appLoadComponent [field]="selectedFxLayoutAlignV[0]" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w5">
+                                      <button mat-button class="fx-button" (click)="addfxlayoutalignvProps()"><mat-icon>expand_more</mat-icon></button>
+                                    </div>
+                                    </div>
+                                      <div class="w90" *ngIf=" (selectedFxLayoutAlignV ) && (selectedFxLayoutAlignV).length && fxlayoutalignvprops && fxlayoutalignvprops.length">
+                                        <ng-container *ngFor="let field of fxlayoutalignvprops " appLoadComponent [field]="field" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w100" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap ).length">
+                                      <div class="w95" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap ).length">
+                                        <ng-container appLoadComponent [field]="selectedFxLayoutGap [0]" [group]="form">
+                                        </ng-container>
+                                      </div>
+                                      <div class="w5">
+                                      <button mat-button class="fx-button" (click)="addfxlayoutgapProps()"><mat-icon>expand_more</mat-icon></button>
+                                    </div>
+                                    </div>
+                                    
+                                      <div class="w90" *ngIf="(selectedFxLayoutGap ) && (selectedFxLayoutGap ).length && fxlayoutgapprops && fxlayoutgapprops.length">
+                                      <ng-container *ngFor="let field of fxlayoutgapprops " appLoadComponent [field]="field" [group]="form">
+                                      </ng-container>
+                                      </div>
+
+
+                         </mat-expansion-panel>
+                        <mat-expansion-panel class="flex-child-exp"
+                          *ngIf="flexChildWiidgets(selectedField) && (this.selectedFxFlex.length > 0 || this.selectedFxFlexFill.length > 0 || this.selectedFxFlexOrder.length > 0 || this.selectedFxFlexOffset.length > 0 || this.selectedFxFlexAlign.length > 0)">
+                          <mat-expansion-panel-header>
+                            <mat-panel-title class="expTitle">
+                              <label class="valid-font"> Flex Child</label>
+                            </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <ng-template matExpansionPanelContent>
+                           <div *ngIf="flexTop && flexTop.length" style="margin: 20px;margin-top: 0 !important;">
+               
+                            <ng-container appLoadComponent [field]="flexTop[0]" [group]="form" >
+                            
+                            </ng-container>
+                          </div>
+                            <app-flex-child-props-renderer [flexArray]="selectedFxFlex"></app-flex-child-props-renderer>
+                            <app-flex-child-props-renderer [flexArray]="selectedFxFlexFill"></app-flex-child-props-renderer>
+                            <app-flex-child-props-renderer [flexArray]="selectedFxFlexOrder"></app-flex-child-props-renderer>
+                            <app-flex-child-props-renderer [flexArray]="selectedFxFlexOffset"></app-flex-child-props-renderer>
+                            <app-flex-child-props-renderer [flexArray]="selectedFxFlexAlign"></app-flex-child-props-renderer>
+                          
+                               
+                          </ng-template>
+
+                      </mat-expansion-panel>
+                      <mat-expansion-panel *ngIf="(selectedbehaviorArray ) && (selectedbehaviorArray).length">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="expTitle">
+                            <label class="valid-font" *ngIf="selectedbehaviorArray && selectedbehaviorArray.length">Behavior</label>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ng-container *ngFor="let field of selectedbehaviorArray " >
+                          <ng-container appLoadComponent *ngIf="field.name !== 'step'" [field]="field" [group]="form"></ng-container>
+                          <ng-container appLoadComponent *ngIf="field.name === 'step' && selectedField.inputType === 'number'" [field]="field" [group]="form"></ng-container>
+                        </ng-container>
+                      </mat-expansion-panel>
+                      <mat-expansion-panel *ngIf="(selectedvalidationArray && selectedvalidationArray.length)">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="expTitle">
+                            <label class="valid-font" *ngIf="(selectedvalidationArray && selectedvalidationArray.length)">Validations</label>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ng-template matExpansionPanelContent>
+                          <ng-container *ngFor="let field of selectedvalidationArray ">
+                            <ng-container *ngIf="validValidationArray.includes(selectedField.inputType)" appLoadComponent [field]="field" [group]="form"></ng-container>
+                            <ng-container *ngIf="!validValidationArray.includes(selectedField.inputType) && !(field.name === 'min' || field.name === 'max')" appLoadComponent [field]="field" [group]="form"></ng-container>
+                          </ng-container>
+                        </ng-template>
+                      </mat-expansion-panel>
+
+                      <mat-expansion-panel *ngIf="(selectedaccessibilityArray && selectedaccessibilityArray.length)">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="expTitle">
+                            <label class="valid-font" *ngIf="(selectedaccessibilityArray && selectedaccessibilityArray.length)" > Accessibility </label>
+                          </mat-panel-title>
+                        </mat-expansion-panel-header>
+
+                        <div *ngIf="accessibilityChanger && accessibilityChanger.length" style="margin: 20px;margin-top: 0 !important;">
+               
+                          <ng-container appLoadComponent [field]="accessibilityChanger[0]" [group]="form" >
+                          
+                          </ng-container>
+                        </div>
+                        <ng-container *ngFor="let field of selectedaccessibilityArray" appLoadComponent [field]="field" [group]="form">
+                        </ng-container>
+                      </mat-expansion-panel>
+
+                    </mat-accordion>
+                  </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ngx-spinner bdColor="rgba(51, 51, 51, 0.8)" size="default" type="ball-spin-clockwise">  
+  <p style="color: white">Please Wait. </p>  
+  </ngx-spinner> 

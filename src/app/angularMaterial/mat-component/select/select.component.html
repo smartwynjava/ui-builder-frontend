@@ -1,0 +1,190 @@
+<div fxLayout="row" fxLayoutAlign="start center" [class.h-100-w-100]="true">
+  <mat-form-field [class.h-100-w-100]="true" *ngIf="(field.from!=='rightSideBar' && service.checkNgIFPresent(field,'ngIFMatFormField')) || (field.from==='rightSideBar' && !field.linkVariable)"
+    class="demo-full-width margin-top"
+    [color]="field.matFormFieldColor"
+    [hintLabel]="field.hintLabel"
+    [appearance]="field.appearance"
+    [hideRequiredMarker]="field.requireMarker"
+    [floatLabel]="field.floatLabel"
+    [draggable]="field.draggable"
+    [hidden]="field.hidden"
+    [ngCustomStyle]="customStyleMatFormField"
+    [existingStyles]="field?.styleMatFormField"
+    [ngClass]="field.classMatFormField"
+    [formGroup]="group">
+    <mat-label
+    [appIcon]="field.enterprise"
+    [ngCustomStyle]="customStyleLabel"
+    [existingStyles]="field?.styleLabel"
+    [ngClass]="field.classLabel"
+    [uiHelp]="field.toolTip">{{field.label}}</mat-label>
+    <mat-select-trigger 
+    [ngCustomStyle]="customStyleTrigger"
+    [existingStyles]="field?.styleTrigger"
+    [ngClass]="field.classTrigger"
+    *ngIf="field?.matSelectTrigger">{{field?.matSelectTrigger}}</mat-select-trigger>
+    <mat-select
+      #select1
+      [title]="field.title? field.title: ''"
+      [accesskey]="field.accesskey"
+      [form]="field.forForm"
+      [dirname]="field.dirname"
+      [required]="field.required"
+      [readonly]="field.readonly"
+      [autofocus]="field.autofocus"
+      [attr.aria-label]="field.ariaLabel"
+      [attr.aria-labelledby]="field.ariaLabelledby"
+      [attr.aria-describedby]="field.ariaDescribedby"
+      [attr.role]="field.role"
+      [formControlName]="returnFormControl(field)"
+      [disableOptionCentering]="field.disableOptionCentering"
+      [disableRipple]="field.disableripple"
+      [multiple]="field.multiple"
+      [typeaheadDebounceInterval]="field.typeaheadDebounceInterval"
+      [panelClass]="field.panelClass"
+      [dir]="field.dir"
+      (ngModelChange)="changeVal($event, field)"
+      [(value)]="field.value"
+      [placeholder]="field.placeholder"
+      [disabled]="field.disabled"
+      [ngCustomStyle]="customStyle"
+      [existingStyles]="field?.style"
+      [ngClass]="field.class"      
+    >
+      <ng-container *ngIf="field.matOptGroup && field.matOptGroup.length>0">
+        <mat-optgroup 
+        [ngCustomStyle]="customStyleOptGroup"
+        [existingStyles]="field?.styleOptGroup"
+        [ngClass]="field.classOptGroup"
+        *ngFor=" let group of field.matOptGroup" [label]="evaluate(group,field.optGroupLabel)" [disabled]="evaluate(group,field.optGroupDisable)">
+          <mat-option
+          [ngCustomStyle]="customStyleOptions"
+          [existingStyles]="field?.styleOptions"
+          [ngClass]="field.classOptions" 
+          [id]="evaluate(item,field.customIdOptions)"
+          [disabled]="evaluate(item,field.disabledOptions)"
+          *ngFor="let item of field.options;let i = index"
+          [value]="field.selectedValueKey ? evaluate(item, field.selectedValueKey) : item"> 
+          {{field.optionDisplayKey  ? evaluate(item, field.optionDisplayKey) :item}}
+        </mat-option>
+      </mat-optgroup>
+    </ng-container>
+    <ng-container *ngIf="!field.matOptGroup || (field.matOptGroup && field.matOptGroup.length<=0)">
+
+      <mat-option
+      [ngCustomStyle]="customStyleOptions"
+      [existingStyles]="field?.styleOptions"
+      [ngClass]="field.classOptions"
+      *ngFor="let item of field.options;let i = index"
+      [id]="evaluate(item,field.customIdOptions)"
+      [disabled]="evaluate(item,field.disabledOptions)"
+      [value]="field.selectedValueKey ? evaluate(item, field.selectedValueKey) : item"> 
+      {{field.optionDisplayKey  ? evaluate(item, field.optionDisplayKey) :item}}
+    </mat-option>
+  </ng-container>
+    </mat-select>
+    <mat-hint 
+    [ngCustomStyle]="customStyleMatHint"
+    [existingStyles]="field?.styleMatHint"
+    [ngClass]="field.classMatHint"
+    *ngIf="field.hintMessage && (field.hintMessageAlignment==='start')">{{field.hintMessage}}</mat-hint>
+    <mat-hint 
+    [ngCustomStyle]="customStyleMatHint"
+    [existingStyles]="field?.styleMatHint"
+    [ngClass]="field.classMatHint"
+    *ngIf="field.hintMessage && (field.hintMessageAlignment==='end')" align="end">{{field.hintMessage}}</mat-hint>
+    <span
+    [ngCustomStyle]="customStyleSpanPrefix"
+    [existingStyles]="field?.styleSpanPrefix"
+    [ngClass]="field.classSpanPrefix"
+    matPrefix *ngIf="field.prefixMessage && field.prefixType=='span'" [innerHTML]="field.prefixMessage"></span>
+    <span
+    [ngCustomStyle]="customStyleSpanSuffix"
+    [existingStyles]="field?.styleSpanSuffix"
+    [ngClass]="field.classSpanSuffix"
+    matSuffix *ngIf="field.suffixMessage && field.suffixType=='span'" [innerHTML]="field.suffixMessage"></span>
+    <app-form-field-icon *ngIf="objectIconPrefix.icon || objectIconPrefix.fontSet || objectIconPrefix.svgIcon" matPrefix [field]="objectIconPrefix"></app-form-field-icon>
+    <app-form-field-icon *ngIf="objectIconSuffix.icon || objectIconSuffix.fontSet || objectIconSuffix.svgIcon" matSuffix [field]="objectIconSuffix"></app-form-field-icon>
+    <mat-error 
+    [ngCustomStyle]="customStyleError"
+    [existingStyles]="field?.styleError"
+    [ngClass]="field.classError"
+    *ngFor="let validation of field.validation; let i=index">
+      <div *ngIf="validation.name==='required'">
+        <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+          <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+        <ng-template #other_content>
+          <div *ngIf="field.from==='rightSideBar'">
+            <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </mat-error>
+  
+  </mat-form-field>
+  <!--end of formfield1-->
+  <mat-form-field [class.h-100-w-100]="true"
+  [ngCustomStyle]="customStyleMatFormField"
+  [existingStyles]="field?.styleMatFormField"
+  [ngClass]="field.classMatFormField"
+  *ngIf="field.linkVariable && !field.readonly" class="demo-full-width margin-top"
+    [ngStyle]="{'width': field.width,'background': field?.color,'font-size': field?.fontSize}"
+     [formGroup]="group">
+    <mat-label  [appIcon]="field.enterprise"
+    [ngCustomStyle]="customStyleLabel"
+    [existingStyles]="field?.styleLabel"
+    [ngClass]="field.classLabel"
+    [uiHelp]="field.toolTip">{{field.label}}</mat-label>
+    <mat-select 
+    [ngCustomStyle]="customStyle"
+    [existingStyles]="field?.style"
+    [ngClass]="field.class"
+    [placeholder]="field.label" 
+    [disabled]="field.readonly"
+      [formControlName]="returnFormControl(field)" (ngModelChange)="changeVal($event, field)">
+      <!-- <mat-option *ngFor="let item of field.options" [value]="item">{{item}}</mat-option> -->
+      <mat-option 
+      [ngCustomStyle]="customStyleOptions"
+      [existingStyles]="field?.styleOptions"
+      [ngClass]="field.classOptions"
+      *ngFor="let item of field.options;let i = index" [value]="field.bindKey ? item[field.bindKey] : item">
+        {{field.bindKey ? item[field.bindKey] : item}}</mat-option>
+    </mat-select>
+    <mat-error 
+    [ngCustomStyle]="customStyleError"
+    [existingStyles]="field?.styleError"
+    [ngClass]="field.classError"
+    *ngFor="let validation of field.validation; let i=index">
+      <div *ngIf="validationArray.includes(validation.name)">
+        <div *ngIf="validation.value">
+          <div
+            *ngIf="group.get(field.formControl? field.formControl : field.name).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+      </div>
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field *ngIf="field.readonly && field.linkVariable" [class.h-100-w-100]="true">
+    <mat-label [uiHelp]="field.toolTip" [appIcon]="field.enterprise">{{field.label}}</mat-label>
+    <input matInput readonly [(ngModel)]="variableBind" />
+  </mat-form-field>
+
+  <button class="linkbtn" (click)="connectVariable()" *ngIf="field.linkVariable">
+    <i class="material-icons">
+      link
+    </i>
+  </button>
+  <button class="linkbtn" (click)="clearBinding()" *ngIf="field.readonly && field.linkVariable">
+    <i class="material-icons">
+      link_off
+    </i>
+  </button>
+</div>

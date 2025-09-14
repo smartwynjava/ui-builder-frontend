@@ -1,0 +1,105 @@
+
+<div fxLayout='column' style="padding: 24px; height: 100% !important;" >
+    <h1 mat-dialog-title>{{pageType === 'page' ? 'New Page' : 'New Form'}}</h1>
+    <mat-dialog-content style=" max-height:55vh !important ; overflow-y: auto;margin: 0px; padding: 0;">
+      <form [formGroup]="addPageForm">
+
+        <mat-form-field style="width: 340px;" *ngIf="pageType === 'page'">
+          <input matInput formControlName="pageName" (keypress)="stopEvent($event)" placeholder="Enter page name" />
+          <mat-error *ngIf="addPageForm.get('pageName')?.errors?.required">
+            Please enter page name.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('pageName')?.errors?.minlength">
+            Minimum length must be 2.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('pageName')?.errors?.maxlength">
+            Maximum length should not more than 50.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('pageName')?.errors?.pattern">
+            Invalid page name.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field style="width: 340px;" *ngIf="pageType === 'form'">
+          <input matInput formControlName="formName" (keypress)="stopEvent($event)" placeholder="Enter form name" />
+          <mat-error *ngIf="addPageForm.get('formName')?.errors?.required">
+            Please enter form name.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('formName')?.errors?.minlength">
+            Minimum length must be 2.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('formName')?.errors?.maxlength">
+            Maximum length should not more than 50.
+          </mat-error>
+          <mat-error *ngIf="addPageForm.get('formName')?.errors?.pattern">
+            Invalid page name.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-button-toggle-group [ngModelOptions]="{standalone: true}" [(ngModel)]="pageType"
+          style="margin-left: 40px" appearance="legacy">
+          <mat-button-toggle value="page" (click)="changePageType('page')">Page</mat-button-toggle>
+          <mat-button-toggle value="form" (click)="changePageType('form')">Form</mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <div *ngIf="pageType==='page'">
+          <!-- <div class="form-group row mb-0">
+          <label for="staticEmail" class="col-form-label">Page Name:</label>
+          <div class="col-sm-10">
+            <input type="text" formControlName="pageName" (keypress)="stopEvent($event)" class="form-control"
+              placeholder="Enter page name" />
+            <div class="mh-22">
+              <div class="text-danger" *ngIf="
+                addPageForm.get('pageName').dirty ||
+                addPageForm.get('pageName').touched
+              ">
+                <span *ngIf="addPageForm.get('pageName').hasError('required')">
+                  Please enter page name.
+                </span>
+                <span *ngIf="
+                  addPageForm.get('pageName').hasError('minlength') &&
+                  !addPageForm.get('pageName').hasError('pattern')
+                ">
+                  Minimum length must be 2.
+                </span>
+                <span *ngIf="addPageForm.get('pageName').hasError('maxlength')">
+                  Maximum length should not more than 50.
+                </span>
+                <span *ngIf="addPageForm.get('pageName').hasError('pattern')">
+                  Invalid page name.
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div> -->
+          <div class="section-layout-heading">
+            <h4>Layout Selection</h4>
+          </div>
+          <div class="new-page-setting">
+            <ul class="section-options-list">
+              <li *ngFor="let data of pageLayouts" (click)="changeLayout(data)">
+                <div class="sec-wrap" [ngClass]="selectedLayout === data?.layoutName ? 'active' : 'in-active'">
+                  <figure>
+                    <img [src]="data?.image" alt="" />
+                  </figure>
+                  <span>
+                    {{ data?.text }}
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </mat-dialog-content>
+    <mat-dialog-actions style="margin-top: 20px;" class="fc-text-right" align="end">
+      <button mat-raised-button color="accent" data-dismiss="modal" (click)="onNoClick()">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" [disabled]="createPageDisable" id="create-page"
+        (click)="createPage()">
+        <i class="fa fa-refresh fa-spin" *ngIf="createPageDisable"></i>Create
+      </button>
+    </mat-dialog-actions>
+  </div>

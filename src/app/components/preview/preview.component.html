@@ -1,0 +1,11 @@
+<div class="black-bg" *ngIf="control?.length > 0; else spinner">
+  <div class="custom-container tab-content">
+    <div *ngFor="let field of control; let i = index" [ngCustomStyle]="childCustomStyle[field.id]">
+      <ng-container class="draggable-item" appLoadComponent [field]="field" [group]="form" [from]="'preview'" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+      </ng-container>
+    </div>
+  </div>
+</div>
+<ng-template #spinner>
+  <mat-spinner></mat-spinner>
+</ng-template>

@@ -1,0 +1,68 @@
+<div id="vd-nav-right" class="custom-right-sidebar">
+    <div class="tab-wrap">
+        <div fxLayout="row" fxLayoutAlign="center center">
+            <app-search (searchValueEmitter)="onSearch($event)" fxFlex="90"></app-search>
+            <mat-icon (click)="close(data)" fxFlex=20>close</mat-icon>
+        </div>
+        <div class="propertie-option-wrap">
+            <div class="ui-properties-option">
+                <div class="option-1 brder-btm properties-container-extended">
+                    <div class="form-group color_picker_box ">
+                        <form [formGroup]="form" autocomplete="off">
+                            <span *ngIf="data.name">{{data.name}}</span>
+                            <div *ngIf="selectiveProperty && selectiveProperty.length" >
+                                <ng-container *ngFor="let field of selectiveProperty"  appLoadComponent [field]="field" [group]="form">
+                                </ng-container>
+                            </div>
+                            <mat-accordion multi *ngIf="data.panels.length>0">
+                                <ng-container *ngFor="let panel of currentPropPanels">
+                                    <mat-expansion-panel *ngIf="panel.flexPanel && !checkEmpty(panel)">
+                                        <mat-expansion-panel-header>
+                                          <mat-panel-title class="expTitle">
+                                            <label class="valid-font" style="color:black;" >{{panel.name}}</label>
+                                          </mat-panel-title>
+                                        </mat-expansion-panel-header>
+                                        <ng-template matExpansionPanelContent>
+                                          <ng-container *ngFor="let proptype of panel.propTypes">
+                                            <app-flex-child-props-renderer *ngIf="panel.value[proptype].length>0" [flexArray]="panel.value[proptype]"></app-flex-child-props-renderer>
+                                          </ng-container>
+                                        </ng-template>
+                                      </mat-expansion-panel>
+                                    <mat-expansion-panel *ngIf="!panel.flexPanel && panel.value.length>0">
+                                        <mat-expansion-panel-header>
+                                            <mat-panel-title class="expTitle">
+                                                <label class="valid-font" style="color:black;">{{panel.name}}</label>
+                                            </mat-panel-title>
+                                        </mat-expansion-panel-header>
+                                        <ng-template matExpansionPanelContent>
+                                            <ng-container *ngFor="let prop of panel.value">
+                                                <ng-container appLoadComponent  [field]="prop" [group]="formGroupMap"
+                                                [functions]="data.functionArray"
+                                                 [propsToAdd]="data.propsToAdd" [index]="data.index"
+                                                 (generateOutputExtended)="setProperty($event)"
+                                                  (getNestedOutput)="setPropertyNested($event)" 
+                                                  (removeField)="removeField($event)"
+                                                  (changeNestedAdvancedProp)="changeNestedAdvancedProp($event)"
+                                                  (attachVariable)="attachVariable($event)"
+                                                  (getVariableBinding)="returnVariableBindValue($event)"
+                                                  (clearVariableBinding)="clearVariableBinding($event)"
+                                                  >
+                                                </ng-container>
+                                            </ng-container>
+                                        </ng-template>
+                                    </mat-expansion-panel>
+                                </ng-container>
+                            </mat-accordion>
+                            <ng-container *ngIf="data.panels.length<=0">
+                                <ng-container *ngFor="let prop of data.props">
+                                    <ng-container appLoadComponent  [field]="prop" [group]="formGroupMap">
+                                    </ng-container>
+                                </ng-container>
+                            </ng-container>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+<form
+  *ngIf="service.checkNgIFPresent(field,'ngIF')"
+  [class.h-100-w-100]="true"
+  [formGroup]="group"
+  [dir]="field.dir"
+  [attr.aria-label]="field.ariaLabel"    
+  [attr.aria-labelledby]="field.ariaLabelledby"
+  [ngCustomStyle]="customStyle"
+  [existingStyles]="field?.style"
+  [ngClass]="field?.class" 
+  ngxDroppable="builder-design"
+  [model]="field.value"
+  (drop)="onDrop($event)"
+  direction="mixed"
+  (mouseup)="setMoveOnMouseUp()"
+  [ngClass]="dndClass"
+  >
+
+  <div *ngFor="let controlField of field.value; let i = index"
+   ngxDraggable
+    [dropZones]="['builder-design']"
+    [model]="controlField" 
+    (click)="selectControl(controlField)"
+    (mouseup)="setMoveOnMouseUp()"
+    [moves]="moveItem"
+    (contextmenu)="onRightClick($event,controlField)"
+    [ngClass]="{'dnd-item':preview}"
+    [ngCustomStyle]="customStyleChild[controlField.id]">
+    <div  
+      (mouseup)="setMoveOnMouseUp()"
+      [ngClass]="{'h-100-w-100':true,'hoverEffect':true,'field-selected': (resize[controlField.id] && from!=='preview'),'rectangle':(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')}"
+      mwlResizable (contextmenu)="onRightClick($event,controlField)"
+      [enableGhostResize]="(selectedControl[controlField.id] && container(controlField) && from!=='preview') || (!selectedControl[controlField.id] && container(controlField) && from!=='preview')  || (selectedControl[controlField.id] && from!=='preview')"
+      (resizeEnd)="onResizeEnd($event, controlField)"
+      >
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-top': resize[controlField.id]  && service.determineResizableHeight(controlField)}"
+        mwlResizeHandle
+        [resizeEdges]="{top: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-left': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+          mwlResizeHandle
+          [resizeEdges]="{left: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-right': resize[controlField.id] && service.determineResizableWidth(controlField)}"
+          mwlResizeHandle
+          [resizeEdges]="{right: resize[controlField.id] && service.determineResizableWidth(controlField)}"
+        ></div>
+        <div (mousedown)="setMoveOnMouseDown()" (mouseup)="setMoveOnMouseUp()"
+        [ngClass]="{'resize-handle-bottom': resize[controlField.id] && service.determineResizableHeight(controlField)}"
+          mwlResizeHandle
+          [resizeEdges]="{bottom: resize[controlField.id] && service.determineResizableHeight(controlField)}"
+        ></div>
+
+
+
+        <div class="draggable-item" appLoadComponent [field]="controlField" [group]="group" [from]="from" [sizeViewport]="sizeViewport" [selectedViewport]="viewport">
+        </div>
+      </div>
+  </div>
+</form>

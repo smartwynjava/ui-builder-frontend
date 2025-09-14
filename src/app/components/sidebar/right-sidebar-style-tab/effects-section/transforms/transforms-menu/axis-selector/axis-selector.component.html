@@ -1,0 +1,24 @@
+<div class="matMenuContainer" (click)="$event.stopPropagation();" fxLayout="column" fxLayoutGap="5px">
+    <ng-container *ngIf="axis && axis[propertyName]">
+        <ng-container *ngIf="propertyName !== 'scale'">
+            <form [formGroup]="axis[propertyName]" fxLayout="column">
+                <div fxFlex="100" fxLayout="row" fxLayoutAlign="start center"
+                    *ngFor="let axis of axis[propertyName]['controls'] | keyvalue" fxLayoutAlign="start center">
+                    <ng-container *ngFor="let transform of transformCategoriesMap; let i=index">
+                        <div *ngIf="transform.name == propertyName && transform.icons[axis.key]">
+                            <app-slider-input-unit fxFlex="100" [formControlName]="axis.key"
+                                [propertyName]="propertyName" [allUnits]="transform.units"
+                                [icons]="transform.icons[axis.key]">
+                            </app-slider-input-unit>
+                        </div>
+                    </ng-container>
+                </div>
+            </form>
+        </ng-container>
+        <ng-container *ngIf="propertyName === 'scale' && axis[propertyName]">
+            <app-scale-axis-selector [propertyName]="propertyName" [values]="axis[propertyName].value"
+                (change)="onScaleChanges($event)">
+            </app-scale-axis-selector>
+        </ng-container>
+    </ng-container>
+</div>

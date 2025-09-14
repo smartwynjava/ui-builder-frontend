@@ -1,0 +1,29 @@
+button#add-note-btn:disabled {
+  background: #7cb1ea;
+  cursor: not-allowed;
+}
+.alert-danger {
+  word-break: break-all;
+}
+.media-body p {
+  text-align: right;
+}
+.note-data {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.note-card-content{
+  display: flex;
+  column-gap: 10px;
+  margin: 0;
+}
+.notes-list-container {
+  display: flex;
+  row-gap: 5px;
+  flex-direction: column;
+}
+.media{
+  div.mat-card-header-text{
+    width: -webkit-fill-available !important;
+  }
+}

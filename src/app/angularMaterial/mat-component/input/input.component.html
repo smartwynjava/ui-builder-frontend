@@ -1,0 +1,162 @@
+<div fxLayout="row" fxLayoutAlign="start center" [class.h-100-w-100]="true">
+  <mat-form-field #formfield1 [class.h-100-w-100]="true" id="canvas"  *ngIf="(field.from!=='rightSideBar' && service.checkNgIFPresent(field,'ngIFMatFormField')) || (field.from==='rightSideBar' && !field.linkVariable)"
+    [color]="field.matFormFieldColor"
+    [hintLabel]="field.hintLabel"
+    [appearance]="field.appearance"
+    [hideRequiredMarker]="field.requireMarker"
+    [floatLabel]="field.floatLabel"
+    [draggable]="field.draggable"
+    [hidden]="field.hidden"
+    [ngCustomStyle]="customStyleMatFormField"
+    [existingStyles]="field?.styleMatFormField"
+    [ngClass]="field.classMatFormField"
+    [class.h-100-w-100]="true"
+    [formGroup]="group">
+    <mat-label     [ngCustomStyle]="customStyleLabel"  [existingStyles]="field?.styleLabel"    [ngClass]="field.classLabel"
+      [uiHelp]="field.toolTip" [appIcon]="field.enterprise" > {{field.label}}</mat-label>
+    <input 
+      matInput
+      #input1
+      (ngModelChange)="onFieldChange($event, field)"
+      [errorStateMatcher]="matcher"
+      [attr.accesskey]="field?.accesskey"
+      [max]="field.max"
+      [min]="field.min"
+      [step]="field.step"
+      [attr.contenteditable]="field.contenteditable"
+      [tabindex]="field.tabindex"
+      [spellcheck]="field.spellcheck"
+      [placeholder]="field.placeholder || setUsername(field)"
+      [dir]="field.dir"
+      [attr.form]="field.forForm"
+      [attr.dirname]="field.dirname"
+      [value]="field.value"
+      [readonly]="field.readonly"
+      [formControlName]="returnFormControl(field)"
+      [type]="field.inputType"
+      [autocomplete]="field.autocomplete"
+      [autofocus]="field.autofocus"
+      [title]="field.title"
+      [required]="field?.required"
+      [attr.aria-label]="field.ariaLabel"
+      [attr.aria-labelledby]="field.ariaLabelledby"
+      [ngCustomStyle]="customStyle"
+      [existingStyles]="field?.style"
+      [ngClass]="field.class"
+      >
+    <mat-hint [ngCustomStyle]="customStyleMatHintLeft"     [existingStyles]="field?.styleMatHint"       [ngClass]="field.classMatHint"
+    *ngIf="field.hintMessage && (field.hintMessageAlignment==='start')">{{field.hintMessage}}</mat-hint>
+    <mat-hint [ngCustomStyle]="customStyleMatHintRight"     [existingStyles]="field?.styleMatHint"       [ngClass]="field.classMatHint"
+    *ngIf="field.hintMessage && (field.hintMessageAlignment==='end')" align="end">{{field.hintMessage}}
+    </mat-hint>
+    <span matPrefix [ngCustomStyle]="customStyleSpanPrefix" [existingStyles]="field?.styleSpanPrefix"  [ngClass]="field.classSpanPrefix" *ngIf="field.prefixMessage && field.prefixType=='span'" [innerHTML]="field.prefixMessage"></span>
+    <span matSuffix [ngCustomStyle]="customStyleSpanSuffix" [existingStyles]="field?.styleSpanSuffix" [ngClass]="field.classSpanSuffix" *ngIf="field.suffixMessage && field.suffixType=='span'" [innerHTML]="field.suffixMessage"></span>
+    <app-form-field-icon *ngIf="objectIconPrefix.icon || objectIconPrefix.fontSet || objectIconPrefix.svgIcon" matPrefix [field]="objectIconPrefix"></app-form-field-icon>
+    <app-form-field-icon *ngIf="objectIconSuffix.icon || objectIconSuffix.fontSet || objectIconSuffix.svgIcon" matSuffix [field]="objectIconSuffix"></app-form-field-icon>
+    <mat-error *ngFor="let validation of field.validation; let i=index" [ngCustomStyle]="customStyleError" [existingStyles]="field?.styleError" [ngClass]="field.classError">
+      <div *ngIf="validationArray.includes(validation.name)">
+        <div *ngIf="(validation.value && field.from!=='rightSideBar');else other_content">
+          <div *ngIf="group.get(field.formControl).hasError(validation.name.toLowerCase())">
+            {{field.validation[i+1].value}}
+          </div>
+        </div>
+        <ng-template #other_content>
+          <div *ngIf="field.from==='rightSideBar'">
+            <div *ngIf="group.get(field.name).hasError(validation.name.toLowerCase())">
+              {{field.validation[i+1].value}}
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field id="rs" [class.h-100-w-100]="true"  *ngIf="field.linkVariable && !field.readonly"
+  [color]="field.matFormFieldColor"
+  [hintLabel]="field.hintLabel"
+  [appearance]="field.appearance"
+  [hideRequiredMarker]="field.requireMarker"
+  [floatLabel]="field.floatLabel"
+  [draggable]="field.draggable"
+  [hidden]="field.hidden"
+  [ngStyle]="{
+    'margin-left.px': field?.marginLeft,
+    'margin-top.px': field?.marginTop,
+    'margin-right.px': field?.marginRight,
+    'margin-bottom.px': field?.marginBottom,
+    'padding-left.px': field?.paddingLeft,
+    'padding-top.px': field?.paddingTop,
+    'padding-right.px': field?.paddingRight,
+    'padding-bottom.px': field?.paddingBottom,
+    'display': field?.display,
+    'cursor': field?.cursor,
+    'margin.px': field?.margin,
+    'padding.px':field?.padding
+  }"
+  [formGroup]="group">
+  <!-- <mat-label *ngIf="field.customLabel" [uiHelp]="field.toolTip" > {{field.customLabel}}</mat-label> -->
+  <mat-label  [uiHelp]="field.toolTip" [appIcon]="field.enterprise"> {{field.label}}</mat-label>
+  <input 
+    matInput
+    #input1
+    [existingStyles]="field?.style"
+    [errorStateMatcher]="matcher"
+    [attr.accesskey]="field?.accesskey"
+    [max]="field.max"
+    [min]="field.min"
+    [step]="field.step"
+    [attr.contenteditable]="field.contenteditable"
+    [tabindex]="field.tabindex"
+    [spellcheck]="field.spellcheck"
+    [placeholder]="field.placeholder"
+    [dir]="field.dir"
+    form="field.forForm"
+    [attr.dirname]="field.dirname"
+    [value]="field?.isImageSource || field.label=='Url' ? getUrlValue(field) : field.value"
+    [readonly]="field.readonly"
+    [formControlName]="returnFormControl(field)"
+    (ngModelChange)="onFieldChange($event, field)"
+    [type]="field.inputType"
+    [autocomplete]="field.autocomplete"
+    [autofocus]="field.autofocus"
+    [title]="field.title"
+    [ngCustomStyle]="{
+      'height.px': field.height,
+      'min-height.px': field?.minHeight,
+      'max-height.px': field?.maxHeight,
+      'font-style': field.fontStyle,
+      'font-size.px': field?.fontSize,
+      'color': field?.fontColor,
+      'text-align': field.textAlign,
+      'background': field?.background,
+      'background-color': field?.backgroundcolor,
+      'background-image':field?.backgroundimage,
+      'background-size':field?.backgroundsize,
+      'background-repeat':field?.backgroundrepeat,
+      'background-attachment': field?.backgroundattachment,
+      'background-position': field?.backgroundposition,
+      'border-radius': field.borderRadius,
+      'border': field?.border,
+      'border-color': field?.borderColor,
+      'border-width': field?.borderWidth,
+      'border-style': field?.borderStyle,
+      'font-family':field?.fontFamily}">
+</mat-form-field>
+<mat-form-field [class.h-100-w-100]="true" id="rsreadonly" *ngIf="field.readonly && field.linkVariable">
+  <mat-label [uiHelp]="field.toolTip" [appIcon]="field.enterprise">{{field.label}}</mat-label>
+  <input matInput readonly [(ngModel)]="variableBind" />
+</mat-form-field>
+  <!-- <mat-icon style="color:rgb(143, 25, 25)" *ngIf="field.enterprise">business</mat-icon> -->
+
+  <button class="linkbtn" (click)="connectVariable()" *ngIf="field.linkVariable">
+    <i class="material-icons">
+      link
+    </i>
+  </button>
+  <button class="linkbtn" (click)="clearBinding()" *ngIf="field.readonly && field.linkVariable && field?.variable?.variableData">
+    <i class="material-icons">
+      link_off
+    </i>
+  </button>
+  
+</div>
